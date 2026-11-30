@@ -30,10 +30,14 @@ function monsterCard(m) {
   const tags = [badge(m.element, m.element === "愚者" ? "S" : "")];
   if (m.isBoss) tags.push(badge("首领", "hidden-tag"));
   tags.push(badge(`${m.appearances.length} 处出现`));
+  const levels = m.appearances.map((a) => Number(a.lv)).filter((n) => Number.isFinite(n));
+  const levelLabel = levels.length
+    ? (Math.min(...levels) === Math.max(...levels) ? `等级 ${Math.min(...levels)}` : `Lv.${Math.min(...levels)}~${Math.max(...levels)}`)
+    : `初始等级 ${esc(m.initialLevel)}`;
   return `<a class="index-card monster-card" href="#/${m.id}">
     <span class="index-art"><img src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.remove()"></span>
     <span class="index-name">${esc(m.name)}</span>
-    <span class="index-sub">${esc(m.element)} · ${m.isBoss ? "首领" : "等级 " + esc(m.initialLevel)}</span>
+    <span class="index-sub">${esc(m.element)} · ${m.isBoss ? "首领" : levelLabel}</span>
   </a>`;
 }
 

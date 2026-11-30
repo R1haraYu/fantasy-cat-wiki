@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.18"
-      TAG: "v0.8.18"
+      VERSION: "0.8.19"
+      TAG: "v0.8.19"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        数据排行改用计算器 V1.7.3 RankEngine.dpsFight
-        排行与计算器单角色 DPS 全量对齐
-        排行移除旧 RankCore 浏览器回退
-        计算器数据同步新角色面板
+        P0 移动端底部导航与更多菜单
+        搜索索引扩展：技能/装备词条/卡池/养成
+        搜索类型筛选与别名
+        修复地图页脚、怪物等级显示
     steps:
       - uses: actions/checkout@v4
 

@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.18";
+  const WIKI_VERSION = "0.8.19";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
@@ -36,4 +36,71 @@
   markLazyImages();
   new MutationObserver(markLazyImages).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("load", markLazyImages, { once: true });
+
+  // Mobile bottom navigation. The desktop top navigation is hidden on phones;
+  // the last tab opens a sheet with the remaining pages, so no page is lost in
+  // a horizontally-clipped nav.
+  if (!here.startsWith("character_detail")) {
+    document.body.classList.add("has-mobile-nav");
+    const main = [
+      { href: "index.html", label: "角色", icon: "◈" },
+      { href: "equipment.html", label: "装备", icon: "⚔" },
+      { href: "items.html", label: "道具", icon: "◫" },
+      { href: "ranking.html", label: "排行", icon: "▥" },
+    ];
+    const more = [
+      { href: "monsters.html", label: "怪物" },
+      { href: "stages.html", label: "关卡" },
+      { href: "map.html", label: "地图" },
+      { href: "story.html", label: "剧情" },
+      { href: "quests.html", label: "任务" },
+      { href: "systems.html", label: "系统" },
+      { href: "search.html", label: "搜索" },
+    ];
+    const current = (href) => here === href;
+    const moreActive = more.some((x) => current(x.href));
+    const nav = document.createElement("nav");
+    nav.className = "mobile-nav";
+    nav.setAttribute("aria-label", "页面导航");
+    nav.innerHTML = main.map((x) =>
+      `<a class="mn-item${current(x.href) ? " on" : ""}" href="${x.href}"${current(x.href) ? ' aria-current="page"' : ""}><i aria-hidden="true">${x.icon}</i><span>${x.label}</span></a>`
+    ).join("") + `<button class="mn-item mn-more${moreActive ? " on" : ""}" type="button" aria-expanded="false" aria-controls="mobile-more-sheet"><i aria-hidden="true">⋯</i><span>更多</span></button>`;
+    const sheet = document.createElement("div");
+    sheet.className = "mobile-sheet";
+    sheet.id = "mobile-more-sheet";
+    sheet.hidden = true;
+    sheet.innerHTML = `<div class="mobile-sheet-card" role="dialog" aria-modal="true" aria-label="全部页面">
+      <div class="mobile-sheet-head"><b>全部页面</b><button type="button" class="mobile-sheet-close" aria-label="关闭">×</button></div>
+      <div class="mobile-sheet-grid">${more.map((x) =>
+        `<a href="${x.href}"${current(x.href) ? ' class="on" aria-current="page"' : ""}>${x.label}</a>`
+      ).join("")}</div>
+      <p class="mobile-sheet-tip">这里可以打开怪物、关卡、地图、剧情、任务和系统</p>
+    </div>`;
+    document.body.appendChild(nav);
+    document.body.appendChild(sheet);
+    const moreBtn = nav.querySelector(".mn-more");
+    const closeSheet = () => {
+      sheet.hidden = true;
+      moreBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("sheet-open");
+    };
+    const openSheet = () => {
+      sheet.hidden = false;
+      moreBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("sheet-open");
+      const close = sheet.querySelector(".mobile-sheet-close");
+      if (close) close.focus();
+    };
+    moreBtn.addEventListener("click", () => {
+      if (sheet.hidden) openSheet();
+      else closeSheet();
+    });
+    sheet.addEventListener("click", (e) => {
+      if (e.target === sheet || e.target.closest(".mobile-sheet-close")) closeSheet();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !sheet.hidden) closeSheet();
+    });
+  }
+
 })();
