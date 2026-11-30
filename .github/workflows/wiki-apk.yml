@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.17"
-      TAG: "v0.8.17"
+      VERSION: "0.8.18"
+      TAG: "v0.8.18"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        修复全角色 Q版 Spine 附件/缩放错乱
-        Q版重新启用舞台布局与安全附件恢复
-        少数模型使用紧凑视图回退
-        资源查询版本更新，避免旧缓存
+        数据排行改用计算器 V1.7.3 RankEngine.dpsFight
+        排行与计算器单角色 DPS 全量对齐
+        排行移除旧 RankCore 浏览器回退
+        计算器数据同步新角色面板
     steps:
       - uses: actions/checkout@v4
 
