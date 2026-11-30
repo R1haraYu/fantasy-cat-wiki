@@ -240,7 +240,7 @@
       player.__skinApplied = true;
     } catch (e) {}
   }
-  function restoreSkinAttachments(skeleton) {
+  function restoreSkinAttachments(skeleton, wide = false) {
     try {
       const skin = skeleton && skeleton.skin;
       const attachments = skin && skin.attachments;
@@ -250,13 +250,37 @@
         const slot = skeleton.slots[index];
         if (!slot) continue;
         const names = attachments[key] || {};
+        // Normal mode only restores the attachment that the slot is configured
+        // to use. "wide" is a fallback for a few mini skeletons whose setup
+        // slots are empty; it is only used after normal bounds calculation has
+        // failed, so unrelated UI/effect sprites do not pollute every model.
         let name = slot.data && slot.data.attachmentName;
-        if (!name || !names[name]) name = Object.keys(names)[0];
-        if (!name) continue;
+        if (wide && (!name || !names[name])) name = Object.keys(names)[0];
+        if (!name || !names[name]) continue;
         const attachment = skin.getAttachment(index, name);
         if (attachment) slot.setAttachment(attachment);
       }
     } catch (e) {}
+  }
+  // A few mini skeletons only have valid bounds with the "wide" attachment
+  // restore. Their bounds include effect slots, so the normal stage scale makes
+  // the character overflow the phone stage. Use a compact refit for those models.
+  function refitWideMini(player) {
+    try {
+      if (!player || !player.canvas || !player.__stageBase) return;
+      if (!window.matchMedia('(max-width:900px)').matches) return;
+      const box = player.canvas.closest ? player.canvas.closest('#spine-mini') : null;
+      if (!box) return;
+      const cfg = (window.STAGE_LAYOUT || {})[player.__stageBase];
+      if (!cfg) return;
+      player.canvas.style.transformOrigin = '50% 100%';
+      player.canvas.style.transform = 'translate(' + cfg.dx + '%, ' + cfg.dy + '%) scale(' + (cfg.s * 0.5) + ')';
+      box.style.bottom = '40%';
+    } catch (e) {}
+  }
+  function validViewport(v) {
+    return !!(v && Number.isFinite(v.x) && Number.isFinite(v.y) &&
+      Number.isFinite(v.width) && Number.isFinite(v.height) && v.width > 0 && v.height > 0);
   }
   // SpinePlayer resets to setup pose before calculating animation bounds.
   // Some mini skeletons store all attachments in the skin and have no setup
@@ -270,13 +294,34 @@
       proto.calculateAnimationViewport = function (animation, viewport) {
         const skeleton = this.skeleton;
         if (!skeleton) return original.call(this, animation, viewport);
-        const originalSetup = skeleton.setToSetupPose;
-        skeleton.setToSetupPose = function () {
-          originalSetup.call(this);
-          restoreSkinAttachments(this);
+        const originalShowError = this.showError;
+        const attempt = (wide) => {
+          const originalSetup = skeleton.setToSetupPose;
+          skeleton.setToSetupPose = function () {
+            originalSetup.call(this);
+            restoreSkinAttachments(this, wide);
+          };
+          this.showError = function () {};
+          try { return original.call(this, animation, viewport); }
+          finally {
+            skeleton.setToSetupPose = originalSetup;
+            this.showError = originalShowError;
+          }
         };
-        try { return original.call(this, animation, viewport); }
-        finally { skeleton.setToSetupPose = originalSetup; }
+        let result = attempt(false);
+        let usedWide = false;
+        if (!validViewport(viewport)) {
+          usedWide = true;
+          result = attempt(true);
+        }
+        if (validViewport(viewport)) {
+          this.error = false;
+          if (usedWide) refitWideMini(this);
+        } else if (typeof originalShowError === "function") {
+          this.error = false;
+          originalShowError.call(this, "Animation bounds are invalid: " + (animation && animation.name || ""));
+        }
+        return result;
       };
       proto.__skinViewportPatched = true;
     } catch (e) {}
@@ -309,10 +354,6 @@
   }
   function applyStageLayout(player, base) {
     if (!player || !player.canvas) return;
-    // Q-version players now get their viewport directly from the skeleton
-    // bounds. Applying the old stage-layout scale on top would double-scale
-    // and clip the character.
-    if (String(base).startsWith('SK_MiniAvatar')) { player.canvas.style.transform = ''; return; }
     // Desktop keeps the fixed in-game showroom composition. Mobile applies
     // per-model normalization because the extracted full-body skeletons use
     // different native content sizes (e.g. Alpha/RedHat is much smaller).
@@ -349,6 +390,7 @@
         showControls: false, premultipliedAlpha: false, backgroundColor: '#00000000',
         alpha: true, width: 420, height: 560
       });
+      miniPlayer.__stageBase = base;
       miniBase = base;
       applyStageLayout(miniPlayer, base);
       window.__charPlayers = window.__charPlayers || {}; window.__charPlayers.mini = miniPlayer;

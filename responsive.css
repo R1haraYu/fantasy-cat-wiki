@@ -323,3 +323,10 @@ img {
     min-height: 38px;
   }
 }
+
+/* ---------- Q-version vertical fit ---------- */
+@media (max-width: 900px) {
+  .spine-mini {
+    bottom: 18%;
+  }
+}
