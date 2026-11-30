@@ -20,7 +20,7 @@
   let mode = 'full';
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const fallbackIcon = 'img/icon/' + c.id + '.png';
+  const fallbackIcon = 'img/icon/' + c.id + '.webp';
   const setImg = (el, path) => {
     if (!el) return;
     el.onerror = () => {
@@ -34,7 +34,7 @@
   const elementIcon = (name) => ({ '王剑': 'Spade', '圣杯': 'Heart', '权杖': 'Club', '星穹': 'Diamond', '高塔': 'Joker', '愚者': 'Clown' }[name] || 'None');
   const jobIcon = (name) => ({ '勇者': 'Warrior', '战士': 'Fighter', '干扰': 'Saboteur', '游侠': 'Ranger', '疗愈': 'Healer', '界外': 'Outsider' }[name] || 'None');
   const rank = Math.max(1, Math.min(4, Number(c.rarityRank) || 1));
-  const rarityIcon = 'img/rarity/T_Avatar_Rarity_' + rank + '.png';
+  const rarityIcon = 'img/rarity/T_Avatar_Rarity_' + rank + '.webp';
   document.title = c.name + ' · 角色图鉴 · 幻想之都的黑猫';
 
   // Header
@@ -43,8 +43,8 @@
   $('#heroName').textContent = c.name;
   const tags = [
     '<span class="tag rare">' + esc(c.rarity) + '</span>',
-    '<span class="tag" title="属性：' + esc(c.element) + '"><img src="img/element/T_Icon_Elemental_' + elementIcon(c.element) + '_' + rank + '.png" alt="">' + esc(c.element) + '</span>',
-    '<span class="tag" title="职业：' + esc(c.job) + '"><img src="img/job/T_Icon_Job_' + jobIcon(c.job) + '_' + rank + '.png" alt="">' + esc(c.job) + '</span>'
+    '<span class="tag" title="属性：' + esc(c.element) + '"><img src="img/element/T_Icon_Elemental_' + elementIcon(c.element) + '_' + rank + '.webp" alt="">' + esc(c.element) + '</span>',
+    '<span class="tag" title="职业：' + esc(c.job) + '"><img src="img/job/T_Icon_Job_' + jobIcon(c.job) + '_' + rank + '.webp" alt="">' + esc(c.job) + '</span>'
   ];
   if (c.race) tags.push('<span class="tag">' + esc(c.race) + '</span>');
   if (c.hidden) tags.push('<span class="status-badge off">未实装</span>');

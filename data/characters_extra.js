@@ -10,9 +10,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.webp"
    },
    {
     "index": 10,
@@ -21,9 +21,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.webp"
    },
    {
     "index": 11,
@@ -32,9 +32,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "5",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_11.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_11.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.webp"
    },
    {
     "index": 30,
@@ -43,9 +43,9 @@ window.CHAR_EXTRA = {
     "rarity": 3,
     "unlockMethod": 3,
     "unlockParam": "K_SkinKey_10001_30",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_30.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_30.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.webp"
    },
    {
     "index": 31,
@@ -54,9 +54,9 @@ window.CHAR_EXTRA = {
     "rarity": 3,
     "unlockMethod": 3,
     "unlockParam": "K_SkinKey_10001_31",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_31.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10001_31.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10001_00.webp"
    }
   ],
   "battle": {
@@ -85,9 +85,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_BuffRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10001_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_BuffRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10001_00.webp"
   }
  },
  "10002": {
@@ -101,9 +101,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10002_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10002_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10002_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10002_00.webp"
    },
    {
     "index": 10,
@@ -112,9 +112,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10002_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10002_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10002_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10002_00.webp"
    }
   ],
   "battle": {
@@ -143,9 +143,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10002_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10002_00.webp"
   }
  },
  "10003": {
@@ -159,9 +159,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10003_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10003_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10003_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10003_00.webp"
    },
    {
     "index": 10,
@@ -170,9 +170,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10003_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10003_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10003_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10003_00.webp"
    }
   ],
   "battle": {
@@ -201,9 +201,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10003_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10003_00.webp"
   }
  },
  "10004": {
@@ -217,9 +217,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.webp"
    },
    {
     "index": 10,
@@ -228,9 +228,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.webp"
    },
    {
     "index": 30,
@@ -239,9 +239,9 @@ window.CHAR_EXTRA = {
     "rarity": 3,
     "unlockMethod": 3,
     "unlockParam": "K_SkinKey_10004_30",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_30.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10004_30.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10004_00.webp"
    }
   ],
   "battle": {
@@ -270,9 +270,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10004_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10004_00.webp"
   }
  },
  "10005": {
@@ -286,9 +286,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10005_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10005_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10005_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10005_00.webp"
    },
    {
     "index": 10,
@@ -297,9 +297,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10005_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10005_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10005_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10005_00.webp"
    }
   ],
   "battle": {
@@ -328,9 +328,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10005_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10005_00.webp"
   }
  },
  "10006": {
@@ -344,9 +344,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10006_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10006_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10006_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10006_00.webp"
    },
    {
     "index": 10,
@@ -355,9 +355,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10006_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10006_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10006_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10006_00.webp"
    }
   ],
   "battle": {
@@ -386,9 +386,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_HealSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10006_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_HealSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10006_00.webp"
   }
  },
  "10007": {
@@ -402,9 +402,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10007_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10007_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10007_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10007_00.webp"
    },
    {
     "index": 10,
@@ -413,9 +413,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10007_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10007_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10007_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10007_00.webp"
    }
   ],
   "battle": {
@@ -444,9 +444,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_HealSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10007_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_HealSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10007_00.webp"
   }
  },
  "10008": {
@@ -460,9 +460,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10008_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10008_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10008_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10008_00.webp"
    },
    {
     "index": 10,
@@ -471,9 +471,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10008_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10008_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10008_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10008_00.webp"
    }
   ],
   "battle": {
@@ -502,9 +502,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10008_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10008_00.webp"
   }
  },
  "10009": {
@@ -518,9 +518,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10009_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10009_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10009_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10009_00.webp"
    },
    {
     "index": 10,
@@ -529,9 +529,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10009_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10009_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10009_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10009_00.webp"
    }
   ],
   "battle": {
@@ -560,9 +560,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10009_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10009_00.webp"
   }
  },
  "10010": {
@@ -576,9 +576,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10010_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10010_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10010_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10010_00.webp"
    },
    {
     "index": 10,
@@ -587,9 +587,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10010_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10010_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10010_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10010_00.webp"
    }
   ],
   "battle": {
@@ -618,9 +618,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_SpecialBuff.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10010_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_SpecialBuff.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10010_00.webp"
   }
  },
  "10011": {
@@ -634,9 +634,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10011_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10011_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10011_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10011_00.webp"
    },
    {
     "index": 10,
@@ -645,9 +645,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10011_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10011_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10011_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10011_00.webp"
    }
   ],
   "battle": {
@@ -676,9 +676,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_HealSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10011_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_HealSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10011_00.webp"
   }
  },
  "10017": {
@@ -692,9 +692,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10017_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10017_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10017_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10017_00.webp"
    },
    {
     "index": 10,
@@ -703,9 +703,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10017_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10017_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10017_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10017_00.webp"
    }
   ],
   "battle": {
@@ -734,9 +734,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10017_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10017_00.webp"
   }
  },
  "10018": {
@@ -750,9 +750,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10018_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10018_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10018_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10018_00.webp"
    },
    {
     "index": 10,
@@ -761,9 +761,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10018_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10018_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10018_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10018_00.webp"
    }
   ],
   "battle": {
@@ -792,9 +792,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_DebuffRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10018_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_DebuffRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10018_00.webp"
   }
  },
  "10019": {
@@ -808,9 +808,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10019_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10019_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10019_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10019_00.webp"
    },
    {
     "index": 10,
@@ -819,9 +819,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10019_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10019_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10019_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10019_00.webp"
    }
   ],
   "battle": {
@@ -850,9 +850,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_DefSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10019_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_DefSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10019_00.webp"
   }
  },
  "10020": {
@@ -866,9 +866,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10020_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10020_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10020_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10020_00.webp"
    },
    {
     "index": 10,
@@ -877,9 +877,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10020_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10020_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10020_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10020_00.webp"
    }
   ],
   "battle": {
@@ -908,9 +908,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10020_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10020_00.webp"
   }
  },
  "10021": {
@@ -924,9 +924,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10021_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10021_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10021_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10021_00.webp"
    },
    {
     "index": 10,
@@ -935,9 +935,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10021_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10021_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10021_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10021_00.webp"
    }
   ],
   "battle": {
@@ -966,9 +966,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10021_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10021_00.webp"
   }
  },
  "10022": {
@@ -982,9 +982,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10022_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10022_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10022_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10022_00.webp"
    },
    {
     "index": 10,
@@ -993,9 +993,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10022_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10022_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10022_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10022_00.webp"
    }
   ],
   "battle": {
@@ -1024,9 +1024,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_HealSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10022_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_HealSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10022_00.webp"
   }
  },
  "10023": {
@@ -1040,9 +1040,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp"
    },
    {
     "index": 10,
@@ -1051,9 +1051,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp"
    }
   ],
   "battle": {
@@ -1082,9 +1082,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_DebuffSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10023_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_DebuffSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10023_00.webp"
   }
  },
  "10024": {
@@ -1098,9 +1098,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10024_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10024_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10024_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10024_00.webp"
    },
    {
     "index": 10,
@@ -1109,9 +1109,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10024_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10024_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10024_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10024_00.webp"
    }
   ],
   "battle": {
@@ -1140,9 +1140,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10024_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10024_00.webp"
   }
  },
  "10026": {
@@ -1156,9 +1156,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10026_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10026_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10026_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10026_00.webp"
    },
    {
     "index": 10,
@@ -1167,9 +1167,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10026_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10026_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10026_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10026_00.webp"
    }
   ],
   "battle": {
@@ -1198,9 +1198,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10026_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10026_00.webp"
   }
  },
  "10027": {
@@ -1214,9 +1214,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10027_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10027_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10027_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10027_00.webp"
    },
    {
     "index": 10,
@@ -1225,9 +1225,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10027_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10027_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10027_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10027_00.webp"
    }
   ],
   "battle": {
@@ -1256,9 +1256,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10027_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10027_00.webp"
   }
  },
  "10028": {
@@ -1272,9 +1272,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10028_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10028_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10028_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10028_00.webp"
    },
    {
     "index": 10,
@@ -1283,9 +1283,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10028_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10028_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10028_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10028_00.webp"
    }
   ],
   "battle": {
@@ -1314,9 +1314,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_BuffRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10028_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_BuffRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10028_00.webp"
   }
  },
  "10029": {
@@ -1330,9 +1330,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10029_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10029_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10029_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10029_00.webp"
    },
    {
     "index": 10,
@@ -1341,9 +1341,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10029_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10029_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10029_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10029_00.webp"
    }
   ],
   "battle": {
@@ -1372,9 +1372,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10029_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10029_00.webp"
   }
  },
  "10030": {
@@ -1388,9 +1388,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10030_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10030_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10030_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10030_00.webp"
    },
    {
     "index": 10,
@@ -1399,9 +1399,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10030_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10030_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10030_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10030_00.webp"
    }
   ],
   "battle": {
@@ -1430,9 +1430,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10030_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10030_00.webp"
   }
  },
  "10031": {
@@ -1446,9 +1446,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10031_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10031_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10031_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10031_00.webp"
    },
    {
     "index": 10,
@@ -1457,9 +1457,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10031_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10031_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10031_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10031_00.webp"
    }
   ],
   "battle": {
@@ -1488,9 +1488,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10031_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10031_00.webp"
   }
  },
  "10032": {
@@ -1504,9 +1504,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10032_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10032_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10032_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10032_00.webp"
    },
    {
     "index": 10,
@@ -1515,9 +1515,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10032_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10032_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10032_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10032_00.webp"
    }
   ],
   "battle": {
@@ -1546,9 +1546,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10032_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10032_00.webp"
   }
  },
  "10033": {
@@ -1562,9 +1562,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10033_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10033_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10033_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10033_00.webp"
    },
    {
     "index": 10,
@@ -1573,9 +1573,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10033_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10033_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10033_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10033_00.webp"
    }
   ],
   "battle": {
@@ -1604,9 +1604,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10033_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10033_00.webp"
   }
  },
  "10034": {
@@ -1620,9 +1620,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10034_00.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10034_00.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10034_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10034_00.webp"
    },
    {
     "index": 10,
@@ -1631,9 +1631,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10034_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10034_10.webp",
     "bust": "",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10034_00.png"
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10034_00.webp"
    }
   ],
   "battle": {
@@ -1662,9 +1662,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10034_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10034_00.webp"
   }
  },
  "10035": {
@@ -1678,9 +1678,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.png",
-    "bust": "img/bust/10035.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.webp",
+    "bust": "img/bust/10035.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.webp"
    },
    {
     "index": 10,
@@ -1689,9 +1689,9 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.png",
-    "bust": "img/bust/10035.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.webp",
+    "bust": "img/bust/10035.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.webp"
    }
   ],
   "battle": {
@@ -1720,9 +1720,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.png",
-   "终结技": "img/weapon/T_Icon_Weapon_10035_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_DebuffRange.webp",
+   "终结技": "img/weapon/T_Icon_Weapon_10035_00.webp"
   }
  },
  "10012": {
@@ -1736,9 +1736,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10012_00.png",
-    "bust": "img/bust/T_Bust_10012_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10012_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10012_00.webp",
+    "bust": "img/bust/T_Bust_10012_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10012_00.webp"
    },
    {
     "index": 10,
@@ -1747,8 +1747,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10012_10.png",
-    "bust": "img/bust/T_Bust_10012_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10012_10.webp",
+    "bust": "img/bust/T_Bust_10012_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -1778,9 +1778,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_DefSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10012_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_DefSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10012_00.webp"
   }
  },
  "10013": {
@@ -1794,9 +1794,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10013_00.png",
-    "bust": "img/bust/T_Bust_10013_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10013_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10013_00.webp",
+    "bust": "img/bust/T_Bust_10013_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10013_00.webp"
    },
    {
     "index": 10,
@@ -1805,8 +1805,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10013_10.png",
-    "bust": "img/bust/T_Bust_10013_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10013_10.webp",
+    "bust": "img/bust/T_Bust_10013_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -1836,9 +1836,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10013_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10013_00.webp"
   }
  },
  "10014": {
@@ -1852,9 +1852,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10014_00.png",
-    "bust": "img/bust/T_Bust_10014_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10014_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10014_00.webp",
+    "bust": "img/bust/T_Bust_10014_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10014_00.webp"
    },
    {
     "index": 10,
@@ -1863,8 +1863,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10014_10.png",
-    "bust": "img/bust/T_Bust_10014_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10014_10.webp",
+    "bust": "img/bust/T_Bust_10014_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -1894,9 +1894,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_DefRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkRange.png",
-   "终结技": "img/skill/T_Icon_Weapon_10014_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_DefRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10014_00.webp"
   }
  },
  "10015": {
@@ -1910,9 +1910,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10015_00.png",
-    "bust": "img/bust/T_Bust_10015_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10015_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10015_00.webp",
+    "bust": "img/bust/T_Bust_10015_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10015_00.webp"
    },
    {
     "index": 10,
@@ -1921,8 +1921,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10015_10.png",
-    "bust": "img/bust/T_Bust_10015_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10015_10.webp",
+    "bust": "img/bust/T_Bust_10015_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -1952,9 +1952,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10015_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10015_00.webp"
   }
  },
  "10016": {
@@ -1968,9 +1968,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10016_00.png",
-    "bust": "img/bust/T_Bust_10016_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10016_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10016_00.webp",
+    "bust": "img/bust/T_Bust_10016_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10016_00.webp"
    },
    {
     "index": 10,
@@ -1979,8 +1979,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10016_10.png",
-    "bust": "img/bust/T_Bust_10016_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10016_10.webp",
+    "bust": "img/bust/T_Bust_10016_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -2010,9 +2010,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10016_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10016_00.webp"
   }
  },
  "10025": {
@@ -2026,9 +2026,9 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10025_00.png",
-    "bust": "img/bust/T_Bust_10025_00.png",
-    "weaponIcon": "img/weapon/T_Icon_Weapon_10025_00.png"
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10025_00.webp",
+    "bust": "img/bust/T_Bust_10025_00.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10025_00.webp"
    },
    {
     "index": 10,
@@ -2037,8 +2037,8 @@ window.CHAR_EXTRA = {
     "rarity": 2,
     "unlockMethod": 1,
     "unlockParam": "3",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10025_10.png",
-    "bust": "img/bust/T_Bust_10025_10.png",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10025_10.webp",
+    "bust": "img/bust/T_Bust_10025_10.webp",
     "weaponIcon": ""
    }
   ],
@@ -2068,9 +2068,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkRange.png",
-   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10025_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
+   "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10025_00.webp"
   }
  },
  "10036": {
@@ -2126,9 +2126,9 @@ window.CHAR_EXTRA = {
    ]
   },
   "skillIcons": {
-   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.png",
-   "技能 B": "img/skill/T_Icon_Skill_HealSingle.png",
-   "终结技": "img/skill/T_Icon_Weapon_10011_00.png"
+   "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
+   "技能 B": "img/skill/T_Icon_Skill_HealSingle.webp",
+   "终结技": "img/skill/T_Icon_Weapon_10011_00.webp"
   }
  }
 };

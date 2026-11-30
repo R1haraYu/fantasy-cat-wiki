@@ -121,7 +121,7 @@ function render() {
           <div class="map-canvas" id="map-canvas">
             <img class="map-image" id="map-image" src="${esc(map.image)}" alt="${esc(map.name)}地图" onerror="this.style.display='none';document.getElementById('map-stage').classList.add('missing')">
             <div class="map-pins" id="map-pins">${rows.map(markerHtml).join("")}</div>
-            <img class="map-arrow" id="map-arrow" src="img/map/arrow.png" alt="">
+            <img class="map-arrow" id="map-arrow" src="img/map/arrow.webp" alt="">
           </div>
           <div class="map-zoom"><button id="map-zoom-out" type="button">−</button><button id="map-zoom-in" type="button">+</button></div>
         </div>

@@ -28,16 +28,8 @@ function enemyChips(list) {
   return `<div class="lineup">${list.map((e) => `<span class="lineup-chip">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(e.name)}</span>${e.lv != null ? `<em>${esc(e.lv)} 级</em>` : ""}</span>`).join("")}</div>`;
 }
 
-function stageCard(s) {
-  const flags = [];
-  if (s.ap != null) flags.push(badge(`体力 ${s.ap}`));
-  if (s.isBoss) flags.push(badge("首领", "hidden-tag"));
-  if (s.isStory) flags.push(badge("剧情"));
-  flags.push(badge(`${s.type} ${s.code}`));
-  return `<details class="stage">
-    <summary><span class="stage-code">${esc(s.code)}</span><span class="stage-name">${esc(s.name)}</span><span class="chips-inline">${flags.join("")}</span></summary>
-    <div class="stage-body">
-      ${s.desc ? `<p class="stage-desc">${esc(s.desc)}</p>` : ""}
+function stageBody(s) {
+  return `${s.desc ? `<p class="stage-desc">${esc(s.desc)}</p>` : ""}
       <div class="stage-meta">
         ${s.expPlayer ? badge(`玩家经验 ${s.expPlayer}`) : ""}
         ${s.expAvatar ? badge(`角色经验 ${s.expAvatar}`) : ""}
@@ -45,14 +37,31 @@ function stageCard(s) {
       </div>
       ${s.enemies && s.enemies.length ? `<h4 class="mini-title">敌人</h4>${enemyChips(s.enemies)}` : ""}
       ${s.rewards && s.rewards.length ? `<h4 class="mini-title">掉落</h4>${rewardChips(s.rewards)}` : ""}
-      ${s.firstRewards && s.firstRewards.length ? `<p class="first-clear">首通奖励：</p>${rewardChips(s.firstRewards, true)}` : ""}
-    </div>
+      ${s.firstRewards && s.firstRewards.length ? `<p class="first-clear">首通奖励：</p>${rewardChips(s.firstRewards, true)}` : ""}`;
+}
+
+const stageIndex = new Map();
+function stageCard(s) {
+  const flags = [];
+  if (s.ap != null) flags.push(badge(`体力 ${s.ap}`));
+  if (s.isBoss) flags.push(badge("首领", "hidden-tag"));
+  if (s.isStory) flags.push(badge("剧情"));
+  flags.push(badge(`${s.type} ${s.code}`));
+  const key = `${s.type}:${s.code}:${s.name}`;
+  stageIndex.set(key, s);
+  return `<details class="stage stage-lazy" data-stage-key="${esc(key)}">
+    <summary><span class="stage-code">${esc(s.code)}</span><span class="stage-name">${esc(s.name)}</span><span class="chips-inline">${flags.join("")}</span></summary>
+    <div class="stage-body" data-loaded="false"></div>
   </details>`;
 }
 
 function stageGroup(title, list, subtitle) {
   if (!list.length) return "";
-  return `<h2 class="section-title">${esc(title)}</h2>${subtitle ? `<p class="section-sub">${esc(subtitle)}</p>` : ""}<div class="stage-list">${list.map(stageCard).join("")}</div>`;
+  const open = !!(state.q || state.chapter);
+  return `<details class="stage-chapter"${open ? " open" : ""}>
+    <summary><span>${esc(title)}</span>${subtitle ? `<small>${esc(subtitle)}</small>` : ""}<em>${list.length} 关</em></summary>
+    <div class="stage-list">${list.map(stageCard).join("")}</div>
+  </details>`;
 }
 
 function matchesFilter(s) {
@@ -134,4 +143,15 @@ function render() {
   document.getElementById("f-reset").addEventListener("click", () => { state.q = ""; state.type = ""; state.chapter = ""; render(); });
 }
 
+app.addEventListener("toggle", (e) => {
+  const details = e.target;
+  if (!details.classList || !details.classList.contains("stage-lazy")) return;
+  if (!details.open) return;
+  const body = details.querySelector(".stage-body");
+  if (!body || body.dataset.loaded === "true") return;
+  const s = stageIndex.get(details.dataset.stageKey);
+  if (!s) return;
+  body.innerHTML = stageBody(s);
+  body.dataset.loaded = "true";
+}, true);
 render();

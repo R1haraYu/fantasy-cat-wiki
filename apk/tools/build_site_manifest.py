@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from pathlib import PurePosixPath
 
 MANIFEST = "site_manifest.json"
 
@@ -18,7 +19,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_manifest(site: Path, version: str, excludes=()) -> dict:
+def build_manifest(site: Path, version: str, excludes=(), exclude_globs=()) -> dict:
     files = {}
     sizes = {}
     for p in sorted(site.rglob("*")):
@@ -28,6 +29,8 @@ def build_manifest(site: Path, version: str, excludes=()) -> dict:
         if rel == MANIFEST:
             continue
         if any(rel == e or rel.startswith(e.rstrip("/") + "/") for e in excludes):
+            continue
+        if any(PurePosixPath(rel).match(g) for g in exclude_globs):
             continue
         files[rel] = sha256_file(p)
         sizes[rel] = p.stat().st_size
@@ -44,8 +47,9 @@ def main():
     ap.add_argument("--version", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--exclude", action="append", default=[])
+    ap.add_argument("--exclude-glob", action="append", default=[])
     args = ap.parse_args()
-    manifest = build_manifest(Path(args.site), args.version, args.exclude)
+    manifest = build_manifest(Path(args.site), args.version, args.exclude, args.exclude_glob)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2), encoding="utf-8")

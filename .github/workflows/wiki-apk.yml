@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.19"
-      TAG: "v0.8.19"
+      VERSION: "0.8.20"
+      TAG: "v0.8.20"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        P0 移动端底部导航与更多菜单
-        搜索索引扩展：技能/装备词条/卡池/养成
-        搜索类型筛选与别名
-        修复地图页脚、怪物等级显示
+        关卡章节默认折叠，展开时才加载详情图标
+        图片全面转 WebP，体积约减少 80%
+        重复立绘/图标去重
+        缓存版本更新到 0.8.20
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +43,7 @@ jobs:
             --site . \
             --version "${VERSION}" \
             --exclude apk --exclude .github --exclude .git \
+            --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --out apk/app/src/main/assets/site_manifest.json
 
       - name: Build APK
@@ -63,6 +64,7 @@ jobs:
             --site . \
             --version "${VERSION}" \
             --exclude apk --exclude .github --exclude .git \
+            --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --repo "${GITHUB_REPOSITORY}" \
             --tag "${TAG}" \
             --out build-release \

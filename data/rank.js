@@ -40,7 +40,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10030.png",
+          "avatar": "img/rank_avatar/10030.webp",
           "link": "index.html#/10030",
           "base": {
             "hp": 7974,
@@ -193,7 +193,7 @@ window.RANK_WIKI = {
           "element": 4,
           "elementName": "高塔",
           "elementSymbol": "塔",
-          "avatar": "img/rank_avatar/10005.png",
+          "avatar": "img/rank_avatar/10005.webp",
           "link": "index.html#/10005",
           "base": {
             "hp": 8573,
@@ -326,7 +326,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10025.png",
+          "avatar": "img/rank_avatar/10025.webp",
           "link": "index.html#/10025",
           "base": {
             "hp": 6809,
@@ -479,7 +479,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10017.png",
+          "avatar": "img/rank_avatar/10017.webp",
           "link": "index.html#/10017",
           "base": {
             "hp": 7867,
@@ -623,7 +623,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10021.png",
+          "avatar": "img/rank_avatar/10021.webp",
           "link": "index.html#/10021",
           "base": {
             "hp": 8062,
@@ -744,7 +744,7 @@ window.RANK_WIKI = {
           "element": 5,
           "elementName": "愚者",
           "elementSymbol": "愚",
-          "avatar": "img/rank_avatar/10001.png",
+          "avatar": "img/rank_avatar/10001.webp",
           "link": "index.html#/10001",
           "base": {
             "hp": 8618,
@@ -906,7 +906,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10023.png",
+          "avatar": "img/rank_avatar/10023.webp",
           "link": "index.html#/10023",
           "base": {
             "hp": 8693,
@@ -1036,7 +1036,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10029.png",
+          "avatar": "img/rank_avatar/10029.webp",
           "link": "index.html#/10029",
           "base": {
             "hp": 8203,
@@ -1173,7 +1173,7 @@ window.RANK_WIKI = {
           "element": 4,
           "elementName": "高塔",
           "elementSymbol": "塔",
-          "avatar": "img/rank_avatar/10027.png",
+          "avatar": "img/rank_avatar/10027.webp",
           "link": "index.html#/10027",
           "base": {
             "hp": 4924,
@@ -1306,7 +1306,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10003.png",
+          "avatar": "img/rank_avatar/10003.webp",
           "link": "index.html#/10003",
           "base": {
             "hp": 5391,
@@ -1432,7 +1432,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10034.png",
+          "avatar": "img/rank_avatar/10034.webp",
           "link": "index.html#/10034",
           "base": {
             "hp": 7935,
@@ -1585,7 +1585,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10028.png",
+          "avatar": "img/rank_avatar/10028.webp",
           "link": "index.html#/10028",
           "base": {
             "hp": 9023,
@@ -1733,7 +1733,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10020.png",
+          "avatar": "img/rank_avatar/10020.webp",
           "link": "index.html#/10020",
           "base": {
             "hp": 8038,
@@ -1873,7 +1873,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10010.png",
+          "avatar": "img/rank_avatar/10010.webp",
           "link": "index.html#/10010",
           "base": {
             "hp": 5446,
@@ -2004,7 +2004,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10035.png",
+          "avatar": "img/rank_avatar/10035.webp",
           "link": "index.html#/10035",
           "base": {
             "hp": 8295,
@@ -2141,7 +2141,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10031.png",
+          "avatar": "img/rank_avatar/10031.webp",
           "link": "index.html#/10031",
           "base": {
             "hp": 5103,
@@ -2271,7 +2271,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10004.png",
+          "avatar": "img/rank_avatar/10004.webp",
           "link": "index.html#/10004",
           "base": {
             "hp": 5414,
@@ -2390,7 +2390,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10002.png",
+          "avatar": "img/rank_avatar/10002.webp",
           "link": "index.html#/10002",
           "base": {
             "hp": 7770,
@@ -2537,7 +2537,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10009.png",
+          "avatar": "img/rank_avatar/10009.webp",
           "link": "index.html#/10009",
           "base": {
             "hp": 6142,
@@ -2663,7 +2663,7 @@ window.RANK_WIKI = {
           "element": 5,
           "elementName": "愚者",
           "elementSymbol": "愚",
-          "avatar": "img/rank_avatar/10033.png",
+          "avatar": "img/rank_avatar/10033.webp",
           "link": "index.html#/10033",
           "base": {
             "hp": 5908,
@@ -2793,7 +2793,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10032.png",
+          "avatar": "img/rank_avatar/10032.webp",
           "link": "index.html#/10032",
           "base": {
             "hp": 8714,
@@ -2923,7 +2923,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10026.png",
+          "avatar": "img/rank_avatar/10026.webp",
           "link": "index.html#/10026",
           "base": {
             "hp": 8181,
@@ -3081,7 +3081,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10008.png",
+          "avatar": "img/rank_avatar/10008.webp",
           "link": "index.html#/10008",
           "base": {
             "hp": 6135,
@@ -3211,7 +3211,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10018.png",
+          "avatar": "img/rank_avatar/10018.webp",
           "link": "index.html#/10018",
           "base": {
             "hp": 7330,
@@ -3341,7 +3341,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10019.png",
+          "avatar": "img/rank_avatar/10019.webp",
           "link": "index.html#/10019",
           "base": {
             "hp": 10329,
@@ -3487,7 +3487,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10011.png",
+          "avatar": "img/rank_avatar/10011.webp",
           "link": "index.html#/10011",
           "base": {
             "hp": 6890,
@@ -3624,7 +3624,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10022.png",
+          "avatar": "img/rank_avatar/10022.webp",
           "link": "index.html#/10022",
           "base": {
             "hp": 6163,
@@ -3754,7 +3754,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10007.png",
+          "avatar": "img/rank_avatar/10007.webp",
           "link": "index.html#/10007",
           "base": {
             "hp": 7434,
@@ -3885,7 +3885,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10006.png",
+          "avatar": "img/rank_avatar/10006.webp",
           "link": "index.html#/10006",
           "base": {
             "hp": 11989,
@@ -4023,7 +4023,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10024.png",
+          "avatar": "img/rank_avatar/10024.webp",
           "link": "index.html#/10024",
           "base": {
             "hp": 7380,
@@ -4162,7 +4162,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10025.png",
+          "avatar": "img/rank_avatar/10025.webp",
           "link": "index.html#/10025",
           "base": {
             "hp": 6809,
@@ -4315,7 +4315,7 @@ window.RANK_WIKI = {
           "element": 4,
           "elementName": "高塔",
           "elementSymbol": "塔",
-          "avatar": "img/rank_avatar/10005.png",
+          "avatar": "img/rank_avatar/10005.webp",
           "link": "index.html#/10005",
           "base": {
             "hp": 8573,
@@ -4448,7 +4448,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10030.png",
+          "avatar": "img/rank_avatar/10030.webp",
           "link": "index.html#/10030",
           "base": {
             "hp": 7974,
@@ -4601,7 +4601,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10003.png",
+          "avatar": "img/rank_avatar/10003.webp",
           "link": "index.html#/10003",
           "base": {
             "hp": 5391,
@@ -4727,7 +4727,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10017.png",
+          "avatar": "img/rank_avatar/10017.webp",
           "link": "index.html#/10017",
           "base": {
             "hp": 7867,
@@ -4871,7 +4871,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10010.png",
+          "avatar": "img/rank_avatar/10010.webp",
           "link": "index.html#/10010",
           "base": {
             "hp": 5446,
@@ -5002,7 +5002,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10021.png",
+          "avatar": "img/rank_avatar/10021.webp",
           "link": "index.html#/10021",
           "base": {
             "hp": 8062,
@@ -5123,7 +5123,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10034.png",
+          "avatar": "img/rank_avatar/10034.webp",
           "link": "index.html#/10034",
           "base": {
             "hp": 7935,
@@ -5276,7 +5276,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10029.png",
+          "avatar": "img/rank_avatar/10029.webp",
           "link": "index.html#/10029",
           "base": {
             "hp": 8203,
@@ -5413,7 +5413,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10023.png",
+          "avatar": "img/rank_avatar/10023.webp",
           "link": "index.html#/10023",
           "base": {
             "hp": 8693,
@@ -5543,7 +5543,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10009.png",
+          "avatar": "img/rank_avatar/10009.webp",
           "link": "index.html#/10009",
           "base": {
             "hp": 6142,
@@ -5669,7 +5669,7 @@ window.RANK_WIKI = {
           "element": 4,
           "elementName": "高塔",
           "elementSymbol": "塔",
-          "avatar": "img/rank_avatar/10027.png",
+          "avatar": "img/rank_avatar/10027.webp",
           "link": "index.html#/10027",
           "base": {
             "hp": 4924,
@@ -5802,7 +5802,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10028.png",
+          "avatar": "img/rank_avatar/10028.webp",
           "link": "index.html#/10028",
           "base": {
             "hp": 9023,
@@ -5950,7 +5950,7 @@ window.RANK_WIKI = {
           "element": 5,
           "elementName": "愚者",
           "elementSymbol": "愚",
-          "avatar": "img/rank_avatar/10001.png",
+          "avatar": "img/rank_avatar/10001.webp",
           "link": "index.html#/10001",
           "base": {
             "hp": 8618,
@@ -6112,7 +6112,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10035.png",
+          "avatar": "img/rank_avatar/10035.webp",
           "link": "index.html#/10035",
           "base": {
             "hp": 8295,
@@ -6249,7 +6249,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10020.png",
+          "avatar": "img/rank_avatar/10020.webp",
           "link": "index.html#/10020",
           "base": {
             "hp": 8038,
@@ -6389,7 +6389,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10031.png",
+          "avatar": "img/rank_avatar/10031.webp",
           "link": "index.html#/10031",
           "base": {
             "hp": 5103,
@@ -6519,7 +6519,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10008.png",
+          "avatar": "img/rank_avatar/10008.webp",
           "link": "index.html#/10008",
           "base": {
             "hp": 6135,
@@ -6649,7 +6649,7 @@ window.RANK_WIKI = {
           "element": 5,
           "elementName": "愚者",
           "elementSymbol": "愚",
-          "avatar": "img/rank_avatar/10033.png",
+          "avatar": "img/rank_avatar/10033.webp",
           "link": "index.html#/10033",
           "base": {
             "hp": 5908,
@@ -6779,7 +6779,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10004.png",
+          "avatar": "img/rank_avatar/10004.webp",
           "link": "index.html#/10004",
           "base": {
             "hp": 5414,
@@ -6898,7 +6898,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10002.png",
+          "avatar": "img/rank_avatar/10002.webp",
           "link": "index.html#/10002",
           "base": {
             "hp": 7770,
@@ -7045,7 +7045,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10018.png",
+          "avatar": "img/rank_avatar/10018.webp",
           "link": "index.html#/10018",
           "base": {
             "hp": 7330,
@@ -7175,7 +7175,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10019.png",
+          "avatar": "img/rank_avatar/10019.webp",
           "link": "index.html#/10019",
           "base": {
             "hp": 10329,
@@ -7321,7 +7321,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10032.png",
+          "avatar": "img/rank_avatar/10032.webp",
           "link": "index.html#/10032",
           "base": {
             "hp": 8714,
@@ -7451,7 +7451,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10026.png",
+          "avatar": "img/rank_avatar/10026.webp",
           "link": "index.html#/10026",
           "base": {
             "hp": 8181,
@@ -7609,7 +7609,7 @@ window.RANK_WIKI = {
           "element": 2,
           "elementName": "权杖",
           "elementSymbol": "杖",
-          "avatar": "img/rank_avatar/10011.png",
+          "avatar": "img/rank_avatar/10011.webp",
           "link": "index.html#/10011",
           "base": {
             "hp": 6890,
@@ -7746,7 +7746,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10022.png",
+          "avatar": "img/rank_avatar/10022.webp",
           "link": "index.html#/10022",
           "base": {
             "hp": 6163,
@@ -7876,7 +7876,7 @@ window.RANK_WIKI = {
           "element": 0,
           "elementName": "王剑",
           "elementSymbol": "剑",
-          "avatar": "img/rank_avatar/10024.png",
+          "avatar": "img/rank_avatar/10024.webp",
           "link": "index.html#/10024",
           "base": {
             "hp": 7380,
@@ -8013,7 +8013,7 @@ window.RANK_WIKI = {
           "element": 1,
           "elementName": "圣杯",
           "elementSymbol": "杯",
-          "avatar": "img/rank_avatar/10007.png",
+          "avatar": "img/rank_avatar/10007.webp",
           "link": "index.html#/10007",
           "base": {
             "hp": 7434,
@@ -8144,7 +8144,7 @@ window.RANK_WIKI = {
           "element": 3,
           "elementName": "星穹",
           "elementSymbol": "星",
-          "avatar": "img/rank_avatar/10006.png",
+          "avatar": "img/rank_avatar/10006.webp",
           "link": "index.html#/10006",
           "base": {
             "hp": 11989,

@@ -238,7 +238,7 @@ body.v2 .footer p { margin: 0 0 6px; }
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(255,252,244,.14), rgba(18,59,43,.20)),
-    url("img/bg/character_stage.png") center top / cover;
+    url("img/bg/character_stage.webp") center top / cover;
   box-shadow: var(--v2-shadow);
 }
 .v2-hero-art::after {
@@ -500,7 +500,7 @@ body.v2 .section-title { border-bottom-color: var(--v2-line); }
 .v2-hero-art.is-birthday {
   background:
     linear-gradient(180deg, rgba(255,252,244,.16), rgba(16,35,26,.34)),
-    url("img/bg/character_stage.png") center top / cover;
+    url("img/bg/character_stage.webp") center top / cover;
 }
 .v2-hero-art.is-birthday .v2-hero-media img {
   object-fit: contain;

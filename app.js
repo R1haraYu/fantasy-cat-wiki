@@ -126,7 +126,7 @@ function cardMarkup(c) {
   const sub = `${c.rarity} · ${c.element}`;
   return `<a class="index-card" data-rarity="${escapeText(c.rarity)}" href="character_detail.html?id=${c.id}">
     ${c.hidden ? '<span class="hidden-badge">未实装</span>' : ''}
-    <span class="index-art"><img src="${escapeText(portrait(c.id, "icon") || "img/icon/" + c.id + ".png")}" alt="" loading="lazy" onerror="this.remove()"><span class="index-rarity">${escapeText(c.rarity)}</span></span>
+    <span class="index-art"><img src="${escapeText(portrait(c.id, "icon") || "img/icon/" + c.id + ".webp")}" alt="" loading="lazy" onerror="this.remove()"><span class="index-rarity">${escapeText(c.rarity)}</span></span>
     <span class="index-name">${escapeText(c.name)}</span>
     <span class="index-sub">${escapeText(sub)}</span>
   </a>`;
@@ -231,7 +231,7 @@ function renderDetail(id) {
   ].filter(([, v]) => v);
   const hasBattle = battleItems.length > 0;
   app.innerHTML = `
-    <div class="fixed-bg parchment" aria-hidden="true"><img src="img/bg/paper.png" alt=""></div>
+    <div class="fixed-bg parchment" aria-hidden="true"><img src="img/bg/paper.webp" alt=""></div>
     <div class="fixed-figure" aria-hidden="true">
       <img src="${portrait(c.id, "bust")}" alt="" onerror="this.parentElement.remove()">
     </div>

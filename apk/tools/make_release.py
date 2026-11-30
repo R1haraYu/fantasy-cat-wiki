@@ -8,6 +8,7 @@ import json
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+from pathlib import PurePosixPath
 
 MANIFEST = "site_manifest.json"
 
@@ -32,6 +33,7 @@ def main():
     ap.add_argument("--changelog", default="")
     ap.add_argument("--min-app-version", default="1.7.3")
     ap.add_argument("--exclude", action="append", default=[])
+    ap.add_argument("--exclude-glob", action="append", default=[])
     args = ap.parse_args()
 
     site = Path(args.site).resolve()
@@ -58,6 +60,8 @@ def main():
            "--out", str(manifest_path)]
     for e in excludes:
         cmd += ["--exclude", e]
+    for g in args.exclude_glob:
+        cmd += ["--exclude-glob", g]
     subprocess.run(cmd, check=True)
     manifest_sha = sha256_file(manifest_path)
 
@@ -73,6 +77,8 @@ def main():
                 continue
             rel = p.relative_to(site).as_posix()
             if any(rel == e or rel.startswith(e.rstrip("/") + "/") for e in excludes):
+                continue
+            if any(PurePosixPath(rel).match(g) for g in args.exclude_glob):
                 continue
             z.write(p, rel)
     package_sha = sha256_file(zip_path)

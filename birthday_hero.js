@@ -5,7 +5,7 @@
   const media = document.getElementById("heroMedia");
   const caption = document.getElementById("heroCaption");
   const chip = document.getElementById("heroChip");
-  const WIKI_VERSION = "0.8.18";
+  const WIKI_VERSION = "0.8.20";
   if (!hero || !media || !caption) return;
 
   const roster = (window.CODEX || []).filter((c) => !c.hidden);
@@ -17,10 +17,10 @@
   let timer = null;
 
   function imageFor(c) {
-    return `img/bust/${c.id}.png`;
+    return `img/bust/${c.id}.webp`;
   }
   function fallbackFor(c) {
-    return `img/icon/${c.id}.png`;
+    return `img/icon/${c.id}.webp`;
   }
 
   function setImage(src, fallback, alt) {

@@ -64,6 +64,7 @@ val generatedWikiAssets = layout.buildDirectory.dir("generated/wiki-assets")
 val prepareWikiAssets = tasks.register<Sync>("prepareWikiAssets") {
     from(wikiSiteDir.get()) {
         exclude("apk/**", ".github/**", ".git/**", "build-release/**", "release/**", "README*")
+        exclude("img/**/*.png", "img/**/*.jpg", "img/**/*.jpeg")
     }
     into(generatedWikiAssets)
 }
