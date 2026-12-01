@@ -90,13 +90,15 @@
     };
   }
   const baseRows = [
-    ['hp', '生命', 'hp', 'hpGrow'], ['atk', '攻击', 'atk', 'atkGrow'], ['def', '防御', 'def', 'defGrow'], ['mind', '精神', 'mind', 'mindGrow'],
-    ['crit', '暴击', 'crit', null], ['critDmg', '暴伤', 'critDmg', null], ['spd', '速度', 'spd', null], ['acc', '精准', 'acc', null]
+    ['hp', '生命'], ['atk', '攻击'], ['def', '防御'], ['mind', '精神'],
+    ['crit', '暴击'], ['critDmg', '暴伤'], ['spd', '速度'], ['acc', '精准']
   ];
   const fmt = (key, v) => (key === 'crit' || key === 'critDmg') ? (Math.round(v * 10) / 10) + '%' : String(v);
-  $('#baseStats').innerHTML = baseRows.map(([key, label, field, growth]) => {
-    const raw = key === 'crit' ? Math.round((c.stats[field] || 0) * 1000) / 10 + '%' : key === 'critDmg' ? Math.round((c.stats[field] || 1.5) * 1000) / 10 + '%' : (c.stats[field] ?? '—');
-    return '<div class="stat"><em>' + label + '</em><b>' + raw + '</b></div>';
+  // 0★ Lv.1 values, including the rarity coefficient for HP/ATK.
+  const initial = atLevel(c.stats, 1, 0);
+  $('#baseStats').innerHTML = baseRows.map(([key, label]) => {
+    const value = initial[key] == null ? '—' : fmt(key, initial[key]);
+    return '<div class="stat"><em>' + label + '</em><b>' + value + '</b></div>';
   }).join('');
   $('#currentStats').innerHTML = [['hp', '生命'], ['atk', '攻击'], ['def', '防御'], ['mind', '精神'], ['crit', '暴击'], ['spd', '速度']]
     .map(([key, label]) => '<div class="stat"><em>' + label + '</em><b data-stat="' + key + '">—</b></div>').join('');

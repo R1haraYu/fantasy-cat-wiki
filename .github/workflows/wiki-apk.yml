@@ -13,14 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.20"
-      TAG: "v0.8.20"
+      VERSION: "0.8.21"
+      TAG: "v0.8.21"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        关卡章节默认折叠，展开时才加载详情图标
-        图片全面转 WebP，体积约减少 80%
-        重复立绘/图标去重
-        缓存版本更新到 0.8.20
+        角色详情初始属性改为 0星1级面板
+        初始生命/攻击包含稀有度系数加成
+        移除“初始属性 / 成长”中的成长标注
     steps:
       - uses: actions/checkout@v4
 
