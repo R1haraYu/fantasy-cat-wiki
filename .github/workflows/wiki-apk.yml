@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.21"
-      TAG: "v0.8.21"
+      VERSION: "0.8.22"
+      TAG: "v0.8.22"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        角色详情初始属性改为 0星1级面板
-        初始生命/攻击包含稀有度系数加成
-        移除“初始属性 / 成长”中的成长标注
+        角色详情改用最新游戏角色成长表
+        修正初始/当前面板的稀有度系数重复计算
+        爱洛及 22 名角色基础属性更新
     steps:
       - uses: actions/checkout@v4
 

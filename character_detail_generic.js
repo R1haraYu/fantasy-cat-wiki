@@ -3,6 +3,7 @@
   const EXTRA = window.CHAR_EXTRA || {};
   const ASSETS = window.CHARACTER_ASSETS || {};
   const VOICE = window.CHARACTER_VOICE || {};
+  const GROWTH = window.CHARACTER_GROWTH || {};
   const query = new URLSearchParams(location.search);
   const id = Number(query.get('id') || 10001);
   const c = CODEX.find((item) => item.id === id) || CODEX[0];
@@ -68,7 +69,19 @@
   $('#sealElement').textContent = c.element || '';
 
   // Stats
-  const STAR_SCALE = [1, 1.1, 1.3, 1.6, 2, 2.5];
+  const growth = GROWTH[String(c.id)] || null;
+  const starScale = growth && Array.isArray(growth.StarLevel_f) ? growth.StarLevel_f : [1, 1.1, 1.3, 1.6, 2, 2.5];
+  const rarityIndex = growth ? Math.max(0, Number(growth.InitialRarityLevel || 1) - 1) : 0;
+  const rarityBonus = growth && Array.isArray(growth.RarityLevel_f)
+    ? Number(growth.RarityLevel_f[rarityIndex] || 0)
+    : (c.rarity === 'SSR' ? 0.1 : c.rarity === 'SR' ? 0.05 : 0);
+  const rawStats = growth ? {
+    hp: growth.Hp, hpGrow: growth.Hp_f, atk: growth.Atk, atkGrow: growth.Atk_f,
+    def: growth.Def, defGrow: growth.Def_f, mind: growth.Mind, mindGrow: growth.Mind_f,
+    crit: growth.CrtChance, critGrow: growth.CrtChance_f,
+    critDmg: growth.CrtRatio, critDmgGrow: growth.CrtRatio_f,
+    spd: growth.Spd, spdGrow: growth.Spd_f, acc: growth.Accuracy
+  } : c.stats;
   function roundEven(n) {
     const scaled = Math.round(n * 1000), whole = Math.trunc(scaled / 1000), frac = ((scaled % 1000) + 1000) % 1000;
     if (frac > 500 || (frac === 500 && Math.abs(whole % 2) === 1)) return whole + 1;
@@ -76,8 +89,8 @@
   }
   function grownInt(base, grow, steps) { return (base || 0) + roundEven((grow || 0) * steps); }
   function atLevel(stats, level, star) {
-    const steps = Math.max(0, level - 1), ss = STAR_SCALE[star] || 1;
-    const hpAtk = ss + (c.rarity === 'SSR' ? 0.1 : c.rarity === 'SR' ? 0.05 : 0);
+    const steps = Math.max(0, level - 1), ss = Number(starScale[star] || 1);
+    const hpAtk = ss + rarityBonus;
     return {
       hp: roundEven(grownInt(stats.hp, stats.hpGrow, steps) * hpAtk),
       atk: roundEven(grownInt(stats.atk, stats.atkGrow, steps) * hpAtk),
@@ -95,7 +108,7 @@
   ];
   const fmt = (key, v) => (key === 'crit' || key === 'critDmg') ? (Math.round(v * 10) / 10) + '%' : String(v);
   // 0★ Lv.1 values, including the rarity coefficient for HP/ATK.
-  const initial = atLevel(c.stats, 1, 0);
+  const initial = atLevel(rawStats, 1, 0);
   $('#baseStats').innerHTML = baseRows.map(([key, label]) => {
     const value = initial[key] == null ? '—' : fmt(key, initial[key]);
     return '<div class="stat"><em>' + label + '</em><b>' + value + '</b></div>';
@@ -105,7 +118,7 @@
   let level = 80, star = 0;
   function paintStats() {
     $('#panel-tag').textContent = 'Lv.' + level + ' · ' + star + '★';
-    const v = atLevel(c.stats, level, star);
+    const v = atLevel(rawStats, level, star);
     document.querySelectorAll('[data-stat]').forEach((el) => { el.textContent = fmt(el.dataset.stat, v[el.dataset.stat]); });
   }
   $('#lv').addEventListener('input', (e) => { level = Math.min(80, Math.max(1, Number(e.target.value) || 1)); $('#lv-range').value = level; paintStats(); });
