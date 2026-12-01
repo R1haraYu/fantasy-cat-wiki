@@ -13,13 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.22"
-      TAG: "v0.8.22"
+      VERSION: "0.8.23"
+      TAG: "v0.8.23"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        角色详情改用最新游戏角色成长表
-        修正初始/当前面板的稀有度系数重复计算
-        爱洛及 22 名角色基础属性更新
+        全站数据按 11-27 热更表全量复核
+        角色成长/面板修正为热更后最终表
+        修正 v0.8.22 误用热更前数据的问题
+        21/25 为 4★/5★ 星级成长系数差异
     steps:
       - uses: actions/checkout@v4
 
