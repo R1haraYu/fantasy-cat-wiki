@@ -13,14 +13,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.24"
-      TAG: "v0.8.24"
+      VERSION: "0.8.25"
+      TAG: "v0.8.25"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        首页改版：任务型首页与独立角色图鉴页
-        生日立绘 / 群二维码自动轮播
-        生日立绘可点击进入角色详情
-        桌面导航增加首页入口，移动端底部导航同步
+        生日立绘恢复完整 bust 图，不再使用方形头像
+        生日立绘 / 群二维码轮播与点击详情保持不变
     steps:
       - uses: actions/checkout@v4
 

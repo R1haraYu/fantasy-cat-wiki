@@ -14,7 +14,7 @@
   const caption = document.getElementById("heroCaption");
   const chip = document.getElementById("heroChip");
   const dots = document.getElementById("heroDots");
-  const WIKI_VERSION = "0.8.24";
+  const WIKI_VERSION = "0.8.25";
   if (!hero || !media || !caption) return;
 
   const roster = (window.CODEX || []).filter((c) => !c.hidden);
@@ -45,10 +45,10 @@
     const asset = assets[String(c.id)] || {};
     const skin = (asset.skins || [])[0] || {};
     return [
+      `img/bust/${c.id}.webp`,
       skin.bust,
       asset.icon,
       skin.avatar,
-      `img/bust/${c.id}.webp`,
       `img/icon/${c.id}.webp`,
     ].filter(Boolean);
   }
