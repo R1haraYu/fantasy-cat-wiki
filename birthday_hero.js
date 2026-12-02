@@ -1,9 +1,10 @@
 /* Homepage birthday/community carousel hero.
  *
- * Keeps the current birthday-window / giant-QQ-code design, but turns the two
- * states into a carousel:
- *   - today's birthday character slide(s), or the next upcoming birthday
+ * Keeps the current birthday-window / giant-QQ-code design.
+ * Only today's birthday characters trigger the carousel:
+ *   - today's birthday character slide(s)
  *   - the official QQ community QR slide
+ * Without a birthday today it stays on the QR only.
  * Clicking a birthday slide opens that character's detail page.
  */
 (() => {
@@ -14,7 +15,7 @@
   const caption = document.getElementById("heroCaption");
   const chip = document.getElementById("heroChip");
   const dots = document.getElementById("heroDots");
-  const WIKI_VERSION = "0.8.25";
+  const WIKI_VERSION = "0.8.26";
   if (!hero || !media || !caption) return;
 
   const roster = (window.CODEX || []).filter((c) => !c.hidden);
@@ -25,21 +26,7 @@
   const today = forced || `${now.getMonth() + 1}月${now.getDate()}日`;
   const todayBirthdays = roster.filter((c) => String(c.birthday || "").trim() === today);
 
-  const monthDay = (text) => {
-    const match = /(\d{1,2})月(\d{1,2})日/.exec(String(text || ""));
-    return match ? Number(match[1]) * 100 + Number(match[2]) : null;
-  };
-  const todayValue = monthDay(today) || Number(now.getMonth() + 1) * 100 + Number(now.getDate());
-  const nextBirthday = roster
-    .filter((c) => monthDay(c.birthday) != null)
-    .sort((a, b) => {
-      const da = (monthDay(a.birthday) - todayValue + 10000) % 10000;
-      const db = (monthDay(b.birthday) - todayValue + 10000) % 10000;
-      return da - db;
-    })[0];
-
-  const birthdayPeople = todayBirthdays.length ? todayBirthdays : (nextBirthday ? [nextBirthday] : []);
-  const isNextBirthday = todayBirthdays.length === 0 && !!nextBirthday;
+  const birthdayPeople = todayBirthdays;
 
   function imageCandidates(c) {
     const asset = assets[String(c.id)] || {};
@@ -88,6 +75,11 @@
 
   function renderDots() {
     if (!dots) return;
+    dots.hidden = birthdayPeople.length === 0;
+    if (!birthdayPeople.length) {
+      dots.innerHTML = "";
+      return;
+    }
     dots.innerHTML = slides.map((slide, i) =>
       `<button type="button" class="${i === index ? "on" : ""}" data-slide="${i}" aria-label="切换到第 ${i + 1} 张"></button>`
     ).join("");
@@ -120,13 +112,8 @@
     hero.setAttribute("tabindex", "0");
     hero.style.cursor = "pointer";
     setImage(imageCandidates(c), c.name);
-    const dateText = String(c.birthday || "");
-    caption.innerHTML = isNextBirthday
-      ? `<small>NEXT BIRTHDAY</small><b>下一个生日是${c.name}。</b><span>${dateText} · 点击查看角色档案 →</span>`
-      : `<small>TODAY'S BIRTHDAY</small><b>今日是${c.name}的生日。</b><span>生日快乐 · 点击查看角色档案 →</span>`;
-    chip.textContent = isNextBirthday
-      ? `NEXT / ${dateText}`
-      : `BIRTHDAY ${todayBirthdays.length > 1 ? `${index + 1}/${todayBirthdays.length}` : ""}`.trim();
+    caption.innerHTML = `<small>TODAY'S BIRTHDAY</small><b>今日是${c.name}的生日。</b><span>生日快乐 · 点击查看角色档案 →</span>`;
+    chip.textContent = `BIRTHDAY ${todayBirthdays.length > 1 ? `${index + 1}/${todayBirthdays.length}` : ""}`.trim();
   }
 
   function play() {

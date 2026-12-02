@@ -312,6 +312,10 @@ a { color: inherit; }
   cursor: pointer;
 }
 
+.pv-hero-dots[hidden] {
+  display: none;
+}
+
 .pv-hero-dots {
   position: absolute;
   z-index: 5;
@@ -816,4 +820,5 @@ a { color: inherit; }
   .pv-mobile-nav a.on i { color: var(--pv-gold); }
   body.home-body { padding-bottom: 68px; }
 }
+
 
