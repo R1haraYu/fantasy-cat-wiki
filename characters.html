@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>角色图鉴 · 幻想之都的黑猫 Wiki</title>
+  <link rel="stylesheet" href="style.css?r=0.8.24">
+  <link rel="stylesheet" href="theme2.css?v=3&r=0.8.24">
+  <link rel="stylesheet" href="responsive.css?v=4&r=0.8.24">
+  <script src="site2.js?v=5&r=0.8.24" defer></script>
+  <link rel="stylesheet" href="home.css?v=1&r=0.8.24">
+</head>
+<body class="v2 home-body">
+  <header class="pv-header">
+    <div class="pv-header-inner">
+      <a class="pv-brand" href="index.html">
+        <img src="img/brand/game_icon.webp" alt="">
+        <span><strong>幻想之都的黑猫</strong><small>攻略资料站</small></span>
+      </a>
+      <nav class="pv-nav" aria-label="站点导航">
+        <a href="index.html">首页</a>
+        <a class="on" href="characters.html">角色</a>
+        <a href="equipment.html">装备</a>
+        <a href="items.html">道具</a>
+        <a href="monsters.html">怪物</a>
+        <a href="stages.html">关卡</a>
+        <a href="map.html">地图</a>
+        <a href="story.html">剧情</a>
+        <a href="quests.html">任务</a>
+        <a href="systems.html">系统</a>
+        <a href="ranking.html">排行</a>
+      </nav>
+      <form class="pv-search" action="search.html" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input name="q" type="search" placeholder="全站搜索" aria-label="全站搜索">
+      </form>
+      <span class="pv-version">0.8.24</span>
+    </div>
+  </header>
+
+  <main class="pv-shell pv-page">
+    <div class="pv-page-head">
+      <div>
+        <p class="pv-kicker">CHARACTER ARCHIVE / INDEX</p>
+        <h1>角色图鉴</h1>
+        <p>把每一位相遇过的角色，整理成可以随时翻阅的档案。属性、技能、皮肤与好感度资料都在这里。</p>
+      </div>
+      <div class="pv-total"><b id="visibleCount">30</b> 位可见角色</div>
+    </div>
+
+    <form class="pv-filter" id="characterFilter">
+      <label>名字 <input id="pv-q" type="search" placeholder="输入角色名、属性或职业" autocomplete="off"></label>
+      <label>稀有度 <select id="pv-rarity"><option value="">全部</option></select></label>
+      <label>属性 <select id="pv-element"><option value="">全部</option></select></label>
+      <label>职业 <select id="pv-job"><option value="">全部</option></select></label>
+      <button type="button" id="pv-reset">重置</button>
+    </form>
+
+    <section class="pv-char-index" id="characterGrid" aria-live="polite"></section>
+
+    <footer class="pv-footer">
+      <p>《幻想之都的黑猫》攻略资料站 · 资料整理自游戏内容，属性与战斗数据仅供参考，请以游戏内实际内容为准。</p>
+      <p>首页 · <a href="characters.html">角色图鉴</a> · <a href="equipment.html">装备</a> · <a href="items.html">道具</a> · <a href="stages.html">关卡</a></p>
+    </footer>
+  </main>
+
+
+  <script src="data.js?v=22&r=0.8.24"></script>
+  <script src="data/character_assets.js?v=21&r=0.8.24"></script>
+  <script src="characters.js?v=1&r=0.8.24"></script>
+</body>
+</html>
+

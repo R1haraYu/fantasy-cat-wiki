@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.23"
-      TAG: "v0.8.23"
+      VERSION: "0.8.24"
+      TAG: "v0.8.24"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        全站数据按 11-27 热更表全量复核
-        角色成长/面板修正为热更后最终表
-        修正 v0.8.22 误用热更前数据的问题
-        21/25 为 4★/5★ 星级成长系数差异
+        首页改版：任务型首页与独立角色图鉴页
+        生日立绘 / 群二维码自动轮播
+        生日立绘可点击进入角色详情
+        桌面导航增加首页入口，移动端底部导航同步
     steps:
       - uses: actions/checkout@v4
 
@@ -90,3 +90,4 @@ jobs:
             build-release/wiki-site-${{ env.VERSION }}.zip
             build-release/site_manifest.json
             build-release/latest.json
+

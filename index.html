@@ -3,91 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>角色 · 幻想之都的黑猫</title>
-  <link rel="stylesheet" href="style.css?r=0.8.23">
-  <link rel="stylesheet" href="theme2.css?v=3&r=0.8.23">
-  <script src="site2.js?v=4&r=0.8.23" defer></script>
-<link rel="stylesheet" href="responsive.css?v=3&r=0.8.23">
+  <title>首页 · 幻想之都的黑猫 Wiki</title>
+  <link rel="stylesheet" href="style.css?r=0.8.24">
+  <link rel="stylesheet" href="theme2.css?v=3&r=0.8.24">
+  <link rel="stylesheet" href="responsive.css?v=4&r=0.8.24">
+  <script src="site2.js?v=5&r=0.8.24" defer></script>
+  <link rel="stylesheet" href="home.css?v=1&r=0.8.24">
 </head>
-<body class="v2">
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="brand-mark"><img src="img/brand/game_icon.webp" alt=""></span>
-      <span><strong>幻想之都的黑猫</strong><em>攻略资料站</em></span>
-    </a>
-    <nav class="codex-nav">
-      <a class="on" href="index.html">角色</a>
-      <a href="equipment.html">装备</a>
-      <a href="items.html">道具</a>
-      <a href="monsters.html">怪物</a>
-      <a href="stages.html">关卡</a>
-      <a href="map.html">地图</a>
-      <a href="story.html">剧情</a>
-      <a href="quests.html">任务</a>
-      <a href="systems.html">系统</a>
-      
-      <a href="ranking.html">数据排行</a>
-    </nav>
-    <form class="top-search" action="search.html" role="search">
-      <input name="q" type="search" placeholder="搜索" aria-label="全站搜索">
-    </form>
-    <p id="count" class="count"></p>
+<body class="v2 home-body">
+  <header class="pv-header">
+    <div class="pv-header-inner">
+      <a class="pv-brand" href="index.html">
+        <img src="img/brand/game_icon.webp" alt="">
+        <span><strong>幻想之都的黑猫</strong><small>攻略资料站</small></span>
+      </a>
+      <nav class="pv-nav" aria-label="站点导航">
+        <a class="on" href="index.html">首页</a>
+        <a href="characters.html">角色</a>
+        <a href="equipment.html">装备</a>
+        <a href="items.html">道具</a>
+        <a href="monsters.html">怪物</a>
+        <a href="stages.html">关卡</a>
+        <a href="map.html">地图</a>
+        <a href="story.html">剧情</a>
+        <a href="quests.html">任务</a>
+        <a href="systems.html">系统</a>
+        <a href="ranking.html">排行</a>
+      </nav>
+      <form class="pv-search" action="search.html" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input name="q" type="search" placeholder="全站搜索" aria-label="全站搜索">
+      </form>
+      <span class="pv-version">0.8.24</span>
+    </div>
   </header>
-  <div id="wiki-update-test" style="padding:8px 16px;background:#fff3cd;color:#664d03;text-align:center;font-size:13px;font-weight:600;border-bottom:1px solid #ffe69c;">
-    全量数据复核 · v0.8.23
-  </div>
 
-
-
-  <div class="v2-home">
-    <section class="v2-hero">
-      <div class="v2-hero-copy">
-        <p class="v2-kicker">CHARACTER ARCHIVE / VERSION 0.8.23</p>
-        <h1>幻想之都的<br><em>黑猫 Wiki</em></h1>
-        <p>角色资料、属性技能、皮肤立绘与数据排行。把这座城市的每一次相遇，整理成可以随时翻阅的档案。</p>
-        <div class="v2-actions">
-          <a class="primary" href="#codex">浏览角色图鉴 →</a>
-          <a class="ghost" href="ranking.html">查看数据排行</a>
-        </div>
+  <main class="pv-shell pv-page">
+    <section class="pv-hero">
+      <div class="pv-hero-copy">
+        <p class="pv-kicker">FANTASY CAT WIKI / VERSION 0.8.24</p>
+        <h1>欢迎回来，<br><em>风旅者</em>。</h1>
+        <p class="pv-hero-sub">角色、装备、关卡、掉落与模拟排行，都在这里。<br>从一份可查阅的档案，开始今天的探索。</p>
+        <form class="pv-hero-search" action="search.html" role="search">
+          <input name="q" type="search" placeholder="搜索角色、装备、道具、关卡……" aria-label="全站搜索">
+          <button type="submit">搜索</button>
+        </form>
       </div>
-      <div class="v2-hero-art" id="birthdayHero">
-        <span class="v2-art-chip" id="heroChip">TODAY / 0.8.23</span>
+      <div class="v2-hero-art pv-birthday-art" id="birthdayHero">
+        <span class="v2-art-chip" id="heroChip">VERSION / 0.8.24</span>
         <div class="v2-hero-media" id="heroMedia"></div>
+        <div class="v2-hero-dots pv-hero-dots" id="heroDots" aria-hidden="true"></div>
         <div class="v2-hero-caption" id="heroCaption"></div>
       </div>
     </section>
-    <div class="v2-features">
-      <a class="v2-feature" href="equipment.html"><span class="v2-feature-icon"><img src="img/weapon/T_Icon_Weapon_10001_00.webp" alt=""></span><span><b>装备图鉴</b><small>武器、防具与套装</small></span></a>
-      <a class="v2-feature" href="items.html"><span class="v2-feature-icon"><img src="img/item/T_Icon_Item_10001.webp" alt=""></span><span><b>道具资料</b><small>素材、消耗与礼物</small></span></a>
-      <a class="v2-feature" href="stages.html"><span class="v2-feature-icon"><img src="img/area/T_Icon_Area_EchoForest_L.webp" alt=""></span><span><b>关卡一览</b><small>主线、活动与资源</small></span></a>
-      <a class="v2-feature" href="ranking.html"><span class="v2-feature-icon"><img src="img/rank_avatar/10001.webp" alt=""></span><span><b>数据排行</b><small>单体 / 群体模拟</small></span></a>
-    </div>
-    <div id="codex" class="v2-section-head">
-      <h2>角色图鉴</h2>
+
+    <section class="pv-task-grid" aria-label="主要入口">
+      <a class="pv-task" href="characters.html">
+        <span class="pv-task-icon"><img src="img/rank_avatar/10001.webp" alt=""></span>
+        <span><b>角色图鉴</b><small>属性、技能与皮肤</small></span>
+        <span class="count"><b>30</b> 位可见</span>
+      </a>
+      <a class="pv-task" href="equipment.html">
+        <span class="pv-task-icon"><img src="img/weapon/T_Icon_Weapon_10001_00.webp" alt=""></span>
+        <span><b>装备图鉴</b><small>武器、防具与词条</small></span>
+        <span class="count"><b>95</b> 件</span>
+      </a>
+      <a class="pv-task" href="items.html">
+        <span class="pv-task-icon"><img src="img/item/T_Icon_Item_10001.webp" alt=""></span>
+        <span><b>道具资料</b><small>素材、消耗与礼物</small></span>
+        <span class="count"><b>268</b> 个</span>
+      </a>
+      <a class="pv-task" href="stages.html">
+        <span class="pv-task-icon"><img src="img/area/T_Icon_Area_EchoForest_L.webp" alt=""></span>
+        <span><b>关卡一览</b><small>主线、活动与掉落</small></span>
+        <span class="count"><b>115</b> 关</span>
+      </a>
+      <a class="pv-task" href="ranking.html">
+        <span class="pv-task-icon"><img src="img/rank_avatar/10025.webp" alt=""></span>
+        <span><b>模拟排行</b><small>单体 / 群体输出</small></span>
+        <span class="count">TEAM ENGINE</span>
+      </a>
+      <a class="pv-task" href="map.html">
+        <span class="pv-task-icon"><img src="img/map/arrow.webp" alt=""></span>
+        <span><b>地图与工具</b><small>点位、剧情、系统</small></span>
+        <span class="count">EXPLORE</span>
+      </a>
+    </section>
+
+    <div class="pv-section-head">
+      <h2>本期档案</h2>
+      <p>先从熟悉的面孔开始</p>
       <span class="rule"></span>
+      <a class="more" href="characters.html">全部角色 →</a>
     </div>
-  </div>
-  <main id="app"></main>
-  <footer class="footer">
-    <p>《幻想之都的黑猫》攻略资料站 · 资料整理自游戏内容，属性与战斗数据仅供参考，请以游戏内实际内容为准。</p>
-    <p>页面：<a href="index.html">角色</a> · <a href="equipment.html">装备</a> · <a href="items.html">道具</a> · <a href="monsters.html">怪物</a> · <a href="stages.html">关卡</a> ·
-      <a href="map.html">地图</a> · <a href="story.html">剧情</a> · <a href="quests.html">任务</a> · <a href="systems.html">系统</a> · <a href="ranking.html">数据排行</a> · <a href="search.html">搜索</a></p>
-  </footer>
-  <script src="data.js?v=22&r=0.8.23"></script>
-  <script src="data/characters_extra.js?v=21&r=0.8.23"></script>
-  <script src="data/character_assets.js?v=21&r=0.8.23"></script>
-  <script src="app.js?v=21&r=0.8.23"></script>
-  <script src="birthday_hero.js?v=3&r=0.8.23"></script>
+    <div class="pv-char-grid" id="featuredCharacters"></div>
+
+    <footer class="pv-footer">
+      <p>《幻想之都的黑猫》攻略资料站 · 资料整理自游戏内容，属性与战斗数据仅供参考，请以游戏内实际内容为准。</p>
+      <p>首页 · <a href="characters.html">角色图鉴</a> · <a href="equipment.html">装备</a> · <a href="items.html">道具</a> · <a href="stages.html">关卡</a> · <a href="ranking.html">数据排行</a></p>
+    </footer>
+  </main>
 
 
-  <script>
-    (() => {
-      const box = document.getElementById('wiki-update-test');
-      if (!box) return;
-      const key = 'wiki-update-test-seen-0.8.23';
-      if (localStorage.getItem(key)) box.remove();
-      else localStorage.setItem(key, '1');
-    })();
-  </script>
+  <script src="data.js?v=22&r=0.8.24"></script>
+  <script src="data/character_assets.js?v=21&r=0.8.24"></script>
+  <script src="birthday_hero.js?v=4&r=0.8.24"></script>
+  <script src="home.js?v=1&r=0.8.24"></script>
 </body>
 </html>
+

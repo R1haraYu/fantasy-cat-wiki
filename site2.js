@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.23";
+  const WIKI_VERSION = "0.8.24";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
@@ -43,12 +43,13 @@
   if (!here.startsWith("character_detail")) {
     document.body.classList.add("has-mobile-nav");
     const main = [
-      { href: "index.html", label: "角色", icon: "◈" },
+      { href: "index.html", label: "首页", icon: "⌂" },
+      { href: "characters.html", label: "角色", icon: "◈" },
       { href: "equipment.html", label: "装备", icon: "⚔" },
-      { href: "items.html", label: "道具", icon: "◫" },
       { href: "ranking.html", label: "排行", icon: "▥" },
     ];
     const more = [
+      { href: "items.html", label: "道具" },
       { href: "monsters.html", label: "怪物" },
       { href: "stages.html", label: "关卡" },
       { href: "map.html", label: "地图" },
@@ -74,7 +75,7 @@
       <div class="mobile-sheet-grid">${more.map((x) =>
         `<a href="${x.href}"${current(x.href) ? ' class="on" aria-current="page"' : ""}>${x.label}</a>`
       ).join("")}</div>
-      <p class="mobile-sheet-tip">这里可以打开怪物、关卡、地图、剧情、任务和系统</p>
+      <p class="mobile-sheet-tip">这里可以打开道具、怪物、关卡、地图、剧情、任务、系统和搜索</p>
     </div>`;
     document.body.appendChild(nav);
     document.body.appendChild(sheet);
@@ -104,3 +105,4 @@
   }
 
 })();
+
