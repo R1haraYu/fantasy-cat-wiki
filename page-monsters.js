@@ -59,7 +59,7 @@ function renderList() {
   const elements = [...new Set(MONSTERS.map((m) => m.element))];
   app.innerHTML = `
     <h1 class="page-title">怪物</h1>
-    <p class="lead">收录 ${MONSTERS.length} 种在游戏表中实际出现过的怪物，展示属性、技能与出现地点。</p>
+    <p class="lead">收录 ${MONSTERS.length} 种在游戏表中实际出现过的怪物，展示属性、技能与出现地点。怪物立绘由游戏内 Spine 模型渲染，非官方 2D 原画。</p>
     <div class="toolbar">
       <label>搜索<input id="f-q" value="${esc(state.q)}" placeholder="名称 / 代号" autocomplete="off"></label>
       <label>类型<select id="f-type">${options([["boss", "首领"], ["normal", "普通"]].map((x) => x[1]), state.type === "boss" ? "首领" : state.type === "normal" ? "普通" : "")}</select></label>
@@ -119,7 +119,7 @@ function renderDetail(id) {
   app.innerHTML = `
     <p class="preview-tag"><a href="monsters.html">← 返回怪物图鉴</a></p>
     <div class="monster-head">
-      <div class="monster-art-box">${m.icon ? `<img src="${esc(m.icon)}" alt="" onerror="this.remove()">` : ""}</div>
+      <div class="monster-art-box">${m.portrait || m.icon ? `<img src="${esc(m.portrait || m.icon)}" alt="" onerror="this.remove()">` : ""}</div>
       <div>
         <h1 class="page-title" style="margin-top:0">${esc(m.name)}</h1>
                 <p class="card-tags">

@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.27"
-      TAG: "v0.8.27"
+      VERSION: "0.8.28"
+      TAG: "v0.8.28"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
         2026-12-07 热更新数据合并
+        全部怪物改用游戏内 Spine 模型渲染立绘
         新增贸易战争 Boss：京玺 / 淘晶
-        新增贸易战争技能与 NPC 数据
         规则表同步至 12-07 客户端
     steps:
       - uses: actions/checkout@v4
