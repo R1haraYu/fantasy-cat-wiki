@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.26"
-      TAG: "v0.8.26"
+      VERSION: "0.8.27"
+      TAG: "v0.8.27"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
-        生日角色只在当天出现
-        无生日时固定显示群二维码
-        有生日时生日立绘与二维码轮播
-        生日立绘恢复完整 bust 并保持点击进入详情
+        2026-12-07 热更新数据合并
+        新增贸易战争 Boss：京玺 / 淘晶
+        新增贸易战争技能与 NPC 数据
+        规则表同步至 12-07 客户端
     steps:
       - uses: actions/checkout@v4
 
