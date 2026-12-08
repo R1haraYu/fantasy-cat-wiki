@@ -13,8 +13,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.32"
-      TAG: "v0.8.32"
+      VERSION: "0.8.33"
+      TAG: "v0.8.33"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
         2026-12-07 热更新数据合并
@@ -23,6 +23,7 @@ jobs:
         新增终结技动画页：全屏 CGI 视频
         APP 内置终结技视频，网页继续使用 Release 远程资源
         9 段源音频重新混流
+        修复 Web 端误请求本地视频
         新增贸易战争 Boss：京玺 / 淘晶
         规则表同步至 12-07 客户端
     steps:

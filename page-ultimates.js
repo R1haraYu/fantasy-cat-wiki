@@ -1,4 +1,5 @@
 const ULTIMATES = window.ULTIMATES || [];
+const IS_APP = location.hostname === "appassets.androidplatform.net";
 const app = document.getElementById("app");
 
 function esc(text) {
@@ -71,7 +72,7 @@ function render() {
     skill.textContent = item.skill + (variantLabel(item) ? " · " + variantLabel(item) : "");
     video.onerror = null;
     video.dataset.fallback = "";
-    if (item.local) {
+    if (IS_APP && item.local) {
       video.onerror = () => {
         if (video.dataset.fallback || !item.video) return;
         video.dataset.fallback = "1";
