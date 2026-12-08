@@ -45,7 +45,7 @@ function render() {
     </div>
     <section class="ult-grid">${cards}</section>
     <p class="ult-note">部分角色的终结技是实时战斗特效，没有全屏 CGI 影片，因此不在本页；可前往角色详情查看技能与立绘。</p>
-    <p class="ult-note">视频源：游戏内 <code>Res_FullScreenUSM</code> · 720×1280 · H.264</p>
+    <p class="ult-note">视频源：游戏内 <code>Res_FullScreenUSM</code> · 720×1280 · H.264 · 首次播放需要网络</p>
     <div class="ult-modal" id="ultModal" hidden>
       <div class="ult-dialog" role="dialog" aria-modal="true" aria-label="终结技播放器">
         <button type="button" class="ult-close" id="ultClose" aria-label="关闭">×</button>

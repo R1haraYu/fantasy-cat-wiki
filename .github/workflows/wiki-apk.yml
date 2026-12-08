@@ -13,14 +13,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.30"
-      TAG: "v0.8.30"
+      VERSION: "0.8.31"
+      TAG: "v0.8.31"
       MIN_APP_VERSION: "0.8.1"
       CHANGELOG: |
         2026-12-07 热更新数据合并
         全部怪物改用游戏内 Spine 模型渲染立绘
         修复大食花等 5 个模型的 atlas / 贴图尺寸不一致
         新增终结技动画页：全屏 CGI 视频
+        终结技视频外置到 Release，修复 Pages 部署体积
         新增贸易战争 Boss：京玺 / 淘晶
         规则表同步至 12-07 客户端
     steps:
