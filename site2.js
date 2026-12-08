@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.29";
+  const WIKI_VERSION = "0.8.30";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
@@ -50,6 +50,7 @@
     ];
     const more = [
       { href: "items.html", label: "道具" },
+      { href: "ultimates.html", label: "终结技" },
       { href: "monsters.html", label: "怪物" },
       { href: "stages.html", label: "关卡" },
       { href: "map.html", label: "地图" },
