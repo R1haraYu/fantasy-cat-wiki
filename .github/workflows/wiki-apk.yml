@@ -82,7 +82,8 @@ jobs:
             --apk build-release/app-debug.apk \
             --apk-name app-debug.apk \
             --changelog "${CHANGELOG}" \
-            --min-app-version "${MIN_APP_VERSION}"
+            --min-app-version "${MIN_APP_VERSION}" \
+            --full-only
 
       - name: Verify release hashes and wiki-only scope
         run: |
