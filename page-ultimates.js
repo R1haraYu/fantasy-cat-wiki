@@ -69,7 +69,19 @@ function render() {
   function open(item) {
     name.textContent = item.name;
     skill.textContent = item.skill + (variantLabel(item) ? " · " + variantLabel(item) : "");
-    video.src = item.video;
+    video.onerror = null;
+    video.dataset.fallback = "";
+    if (item.local) {
+      video.onerror = () => {
+        if (video.dataset.fallback || !item.video) return;
+        video.dataset.fallback = "1";
+        video.src = item.video;
+        video.play().catch(() => {});
+      };
+      video.src = item.local;
+    } else {
+      video.src = item.video;
+    }
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     video.play().catch(() => {});
