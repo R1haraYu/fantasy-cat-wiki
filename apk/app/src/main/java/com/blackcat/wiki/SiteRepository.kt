@@ -82,28 +82,83 @@ class SiteRepository(private val context: Context) {
         return JSONObject(String(bytes, Charsets.UTF_8))
     }
 
-    fun response(relPath: String): WebResourceResponse {
+    fun response(relPath: String, rangeHeader: String? = null): WebResourceResponse {
         val rel = sanitize(relPath)
         if (rel == null) return notFound()
         val active = active()
 
+        var file: File? = null
         if (active.directory != null) {
             val root = active.directory.canonicalFile
-            val file = File(root, rel).canonicalFile
-            if (file.path.startsWith(root.path + File.separator) || file == root) {
-                if (file.isFile) {
-                    return WebResourceResponse(mimeOf(rel), null, FileInputStream(file))
-                }
+            val f = File(root, rel).canonicalFile
+            if (f.path.startsWith(root.path + File.separator) || f == root) {
+                if (f.isFile) file = f
             }
         }
-        // An incremental update directory only contains changed files. Any
-        // unchanged file falls through to the APK's bundled baseline.
-        try {
-            return WebResourceResponse(mimeOf(rel), null, context.assets.open(rel))
-        } catch (_: Exception) {
-            // fall through to 404
+
+        val mime = mimeOf(rel)
+        val length = file?.length() ?: -1L
+        if (rangeHeader != null) {
+            val bytes = try {
+                if (file != null) file.readBytes()
+                else context.assets.open(rel).use { it.readBytes() }
+            } catch (_: Exception) {
+                return notFound()
+            }
+            val total = bytes.size.toLong()
+            val range = parseRange(rangeHeader, total)
+            if (range == null) {
+                val headers = hashMapOf("Accept-Ranges" to "bytes")
+                return WebResourceResponse(
+                    mime, null, 416, "Range Not Satisfiable",
+                    headers, ByteArrayInputStream(ByteArray(0))
+                )
+            }
+            val slice = bytes.copyOfRange(range.first.toInt(), (range.last + 1).toInt())
+            val headers = hashMapOf(
+                "Accept-Ranges" to "bytes",
+                "Content-Length" to slice.size.toString(),
+                "Content-Range" to "bytes ${range.first}-${range.last}/$total"
+            )
+            return WebResourceResponse(
+                mime, null, 206, "Partial Content", headers,
+                ByteArrayInputStream(slice)
+            )
         }
-        return notFound()
+
+        val headers = hashMapOf("Accept-Ranges" to "bytes")
+        if (length >= 0) headers["Content-Length"] = length.toString()
+        return try {
+            val stream = file?.inputStream() ?: context.assets.open(rel)
+            WebResourceResponse(mime, null, 200, "OK", headers, stream)
+        } catch (_: Exception) {
+            notFound()
+        }
+    }
+
+    private fun parseRange(header: String, total: Long): LongRange? {
+        if (total <= 0) return null
+        val raw = header.substringAfter("bytes=", "").substringBefore(',').trim()
+        if (raw.isBlank()) return null
+        val dash = raw.indexOf('-')
+        if (dash < 0) return null
+        val first = raw.substring(0, dash).trim()
+        val last = raw.substring(dash + 1).trim()
+        return try {
+            if (first.isEmpty()) {
+                val suffix = last.toLong()
+                if (suffix <= 0) return null
+                val start = (total - suffix).coerceAtLeast(0L)
+                start..(total - 1)
+            } else {
+                val start = first.toLong()
+                if (start < 0 || start >= total) return null
+                val end = if (last.isEmpty()) total - 1 else last.toLong().coerceAtMost(total - 1)
+                if (end < start) null else start..end
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /** Copy all files currently in the active overlay (if any) into staging. */

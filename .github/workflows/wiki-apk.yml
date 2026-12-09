@@ -13,19 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.33"
-      TAG: "v0.8.33"
-      MIN_APP_VERSION: "0.8.1"
+      VERSION: "0.8.34"
+      TAG: "v0.8.34"
+      MIN_APP_VERSION: "1.8.0"
       CHANGELOG: |
-        2026-12-07 热更新数据合并
-        全部怪物改用游戏内 Spine 模型渲染立绘
-        修复大食花等 5 个模型的 atlas / 贴图尺寸不一致
-        新增终结技动画页：全屏 CGI 视频
-        APP 内置终结技视频，网页继续使用 Release 远程资源
-        9 段源音频重新混流
-        修复 Web 端误请求本地视频
-        新增贸易战争 Boss：京玺 / 淘晶
-        规则表同步至 12-07 客户端
+        新增许愿模拟器：常规祈愿、图鉴、晨光商店、本地存档
+        新增获得语音与终结技演出，支持 SKIP
+        App 1.8.0 加入 WebView Range 播放支持
+        站点版本 0.8.34，内置全部抽卡媒体资源
     steps:
       - uses: actions/checkout@v4
 

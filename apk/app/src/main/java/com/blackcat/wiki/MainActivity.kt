@@ -59,7 +59,9 @@ class MainActivity : Activity() {
                     if (uri.host != "appassets.androidplatform.net") return null
                     val path = uri.path ?: return null
                     if (!path.startsWith("/wiki/")) return null
-                    return site.response(path.removePrefix("/wiki/"))
+                    val range = request.requestHeaders["Range"]
+                        ?: request.requestHeaders["range"]
+                    return site.response(path.removePrefix("/wiki/"), range)
                 }
 
                 override fun shouldOverrideUrlLoading(

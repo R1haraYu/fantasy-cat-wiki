@@ -20,6 +20,54 @@ Wiki APK的assets只来自 `site/`；计算器工程是另一个独立工程。
 这是 `03_Wiki/site` 的 Android 离线壳，工程位于 `03_Wiki/app`。  
 Wiki 文件在构建时直接打包进 APK，不在工程里再复制一份。
 
+## 本次更新：App 1.8.0 / 站点 0.8.34
+
+已构建：
+
+```text
+app/release/app-debug.apk          448,290,264 bytes
+app/release/wiki-site-0.8.34.zip   386,579,196 bytes
+app/release/site_manifest.json     374,043 bytes
+app/release/latest.json
+```
+
+版本与哈希：
+
+```text
+APK versionName     1.8.0
+APK versionCode     18000
+APK SHA-256         01b13b99c9fd1a8b48e8abbfaa651a1caf8e36c0c73b28fd86c7f404d1fe1b09
+
+站点 zip SHA-256     a9720486831d63ed9b3eff699522d7580287fe1223476c77828d1b7bc52889eb
+manifest SHA-256     162f959668e06c5e472fff52f91aac9a56d4b9c5b085b3951894386ab00b0446
+latest.json SHA-256  462a00c380858b276274bab52f06c69ef9be705412ebc3faa3cac928fd0601a5
+
+latest.json version 0.8.34
+minAppVersion       1.8.0
+```
+
+本次内容：
+
+```text
+site/gacha/                         许愿模拟器
+site 首页入口                       许愿模拟器横幅
+site2.js                            桌面/移动端抽卡导航
+site_manifest.json                  已包含 gacha 资源
+SiteRepository / MainActivity       MP4/WAV Range 播放支持
+```
+
+发布：
+
+```text
+把 app-debug.apk
+    wiki-site-0.8.34.zip
+    site_manifest.json
+    latest.json
+上传到 GitHub Release v0.8.34 后，
+App 才能通过最新 release 的 latest.json 检查到 1.8.0 和站点 0.8.34。
+```
+
+
 ## 目录
 
 ```text

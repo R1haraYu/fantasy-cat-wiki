@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--apk-name", default="app-debug.apk")
     ap.add_argument("--changelog", default="")
     ap.add_argument("--min-app-version", default="1.7.3")
+    ap.add_argument("--full-only", action="store_true", help="Omit incremental update fields (for app-local media)")
     ap.add_argument("--exclude", action="append", default=[])
     ap.add_argument("--exclude-glob", action="append", default=[])
     args = ap.parse_args()
@@ -90,14 +91,15 @@ def main():
         "manifestSha256": manifest_sha,
         "packageUrl": f"https://github.com/{args.repo}/releases/download/{args.tag}/{zip_path.name}",
         "packageBytes": zip_path.stat().st_size,
-        "manifestUrl": f"https://github.com/{args.repo}/releases/download/{args.tag}/{MANIFEST}",
-        "filesBaseUrl": f"https://raw.githubusercontent.com/{args.repo}/main/",
         "packageSha256": package_sha,
         "apkUrl": f"https://github.com/{args.repo}/releases/download/{args.tag}/{args.apk_name}",
         "apkSha256": apk_sha,
         "changelog": args.changelog,
         "minAppVersion": args.min_app_version,
     }
+    if not args.full_only:
+        latest["manifestUrl"] = f"https://github.com/{args.repo}/releases/download/{args.tag}/{MANIFEST}"
+        latest["filesBaseUrl"] = f"https://raw.githubusercontent.com/{args.repo}/main/"
     (out / "latest.json").write_text(
         json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8"
     )

@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.33";
+  const WIKI_VERSION = "0.8.34";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
@@ -11,6 +11,16 @@
     const href = (a.getAttribute("href") || "").split("?")[0].toLowerCase();
     if (href === here) a.classList.add("on");
   });
+
+  // Add the gacha simulator to the desktop shell without editing every page.
+  const siteNav = document.querySelector(".codex-nav, .pv-nav");
+  if (siteNav && !siteNav.querySelector('a[href="gacha/index.html"]')) {
+    const gachaLink = document.createElement("a");
+    gachaLink.href = "gacha/index.html";
+    gachaLink.textContent = "抽卡";
+    gachaLink.className = "nav-gacha";
+    siteNav.appendChild(gachaLink);
+  }
 
   const brand = document.querySelector(".topbar .brand, .side .brand");
   if (brand && !brand.querySelector(".v2-version")) {
@@ -47,6 +57,7 @@
       { href: "characters.html", label: "角色", icon: "◈" },
       { href: "equipment.html", label: "装备", icon: "⚔" },
       { href: "ranking.html", label: "排行", icon: "▥" },
+      { href: "gacha/index.html", label: "抽卡", icon: "✦" },
     ];
     const more = [
       { href: "items.html", label: "道具" },

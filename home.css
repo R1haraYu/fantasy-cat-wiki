@@ -822,3 +822,43 @@ a { color: inherit; }
 }
 
 
+
+/* gacha simulator entry: full-width row under the six wiki cards */
+.pv-task-grid .gacha-entry{
+  grid-column:1 / -1;
+  min-height:66px;
+  justify-content:center;
+  gap:13px;
+  background:linear-gradient(100deg,rgba(255,250,240,.96),rgba(243,226,193,.9));
+  border-color:rgba(185,151,94,.55);
+}
+.pv-task-grid .gacha-entry:hover{background:linear-gradient(100deg,rgba(255,252,246,1),rgba(246,231,201,.98))}
+.pv-task-grid .gacha-entry .count{margin-left:0;color:#946a34;font-family:Georgia,serif;letter-spacing:.16em}
+@media(max-width:760px){.pv-task-grid .gacha-entry{grid-column:1 / -1;min-height:58px;justify-content:flex-start;padding-left:14px}}
+
+/* gacha simulator feature banner */
+.home-gacha-banner{
+  display:flex;align-items:center;gap:14px;margin-top:12px;padding:15px 20px;
+  border:1px solid rgba(185,151,94,.58);border-radius:13px;
+  background:linear-gradient(100deg,rgba(255,250,240,.97),rgba(247,234,210,.94));
+  box-shadow:0 8px 22px rgba(68,47,25,.08),inset 0 1px 0 rgba(255,255,255,.8);
+  text-decoration:none;color:inherit;transition:.18s;
+}
+.home-gacha-banner:hover{transform:translateY(-2px);border-color:rgba(170,128,66,.8);box-shadow:0 11px 26px rgba(68,47,25,.12)}
+.hgb-icon{width:50px;height:50px;flex:none;border:1px solid rgba(174,137,82,.55);border-radius:11px;background:rgba(255,251,242,.8);display:grid;place-items:center;overflow:hidden}
+.hgb-icon img{width:44px;height:44px;object-fit:contain}
+.hgb-copy{display:flex;flex-direction:column;min-width:0}
+.hgb-copy small{font:10px/1 var(--v2-sans,sans-serif);letter-spacing:.18em;color:#a47a45}
+.hgb-copy b{font:600 20px/1.25 var(--v2-serif,serif);color:#234a39;letter-spacing:.05em;margin-top:4px}
+.hgb-copy em{font:normal 11px/1.4 var(--v2-sans,sans-serif);color:#887154;margin-top:3px}
+.hgb-cta{margin-left:auto;flex:none;color:#7d552b;font:600 12px/1 var(--v2-sans,sans-serif);letter-spacing:.06em}
+.hgb-cta i{font-style:normal;margin-left:3px;transition:transform .18s;display:inline-block}
+.home-gacha-banner:hover .hgb-cta i{transform:translateX(3px)}
+@media(max-width:760px){
+  .home-gacha-banner{padding:12px 14px;gap:10px;border-radius:12px}
+  .hgb-icon{width:42px;height:42px}
+  .hgb-icon img{width:37px;height:37px}
+  .hgb-copy b{font-size:16px}
+  .hgb-copy em{font-size:9px}
+  .hgb-cta{font-size:10px}
+}

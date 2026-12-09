@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>许愿档案 · 幻想之都的黑猫 Wiki</title>
+<meta name="description" content="幻想之都的黑猫 Wiki 抽卡模拟器：常规祈愿、图鉴、商店与存档。">
+<link rel="stylesheet" href="gacha.css">
+</head>
+<body>
+<header class="gacha-header">
+  <a class="brand" href="../index.html">
+    <img class="brand-logo" src="../img/brand/game_title.webp" alt="幻想之都的黑猫">
+    <span class="brand-sub">许愿档案</span>
+  </a>
+  <div class="currency-row">
+    <div class="currency wish">
+      <img class="cur-icon" src="../img/item/T_Icon_Item_3001.webp" alt="">
+      <span>许愿结晶</span><b id="cur-wish">0</b>
+    </div>
+    <div class="currency morning">
+      <img class="cur-icon" src="../img/item/T_Icon_Item_4002.webp" alt="">
+      <span>晨之水晶</span><b id="cur-morning">0</b>
+    </div>
+  </div>
+  <a class="header-link" href="../index.html">返回 Wiki</a>
+</header>
+
+<main>
+  <section class="view active" id="view-draw"></section>
+  <section class="view" id="view-collection"></section>
+  <section class="view" id="view-shop"></section>
+  <section class="view" id="view-save"></section>
+  <p class="footer-note">同人抽卡模拟器 · 概率为模拟设定</p>
+</main>
+
+<nav class="game-nav" aria-label="功能导航">
+  <button class="game-nav-item active" data-tab="draw">
+    <span class="nav-icon"><img src="../img/item/T_Icon_Item_3001.webp" alt=""></span>
+    <span>许愿</span>
+  </button>
+  <button class="game-nav-item" data-tab="collection">
+    <span class="nav-icon"><img src="../img/item/T_Icon_Item_1000.webp" alt=""></span>
+    <span>图鉴</span>
+  </button>
+  <button class="game-nav-item" data-tab="shop">
+    <span class="nav-icon"><img src="../img/item/T_Icon_Item_4003.webp" alt=""></span>
+    <span>商店</span>
+  </button>
+  <button class="game-nav-item" data-tab="save">
+    <span class="nav-icon"><img src="../img/item/T_Icon_Item_4002.webp" alt=""></span>
+    <span>存档</span>
+  </button>
+  <a class="game-nav-item" href="../index.html">
+    <span class="nav-icon home-icon">⌂</span>
+    <span>Wiki</span>
+  </a>
+</nav>
+
+<div class="modal-root" id="modal-root"></div>
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="data.js"></script>
+<script src="cinematics.js"></script>
+<script src="voices.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
