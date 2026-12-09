@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.36"
-      TAG: "v0.8.36"
+      VERSION: "0.8.37"
+      TAG: "v0.8.37"
       MIN_APP_VERSION: "1.8.1"
       CHANGELOG: |
-        离线终结技改为安装包内播放，不再退回 GitHub
-        本地 mp4 使用完整响应，避免一直加载
-        站点 0.8.36，App 1.8.1
+        重做许愿台、开包卡面和抽卡动画
+        补上概率详情和首次 SP 视频
+        站点 0.8.37，App 1.8.1
     steps:
       - uses: actions/checkout@v4
 
