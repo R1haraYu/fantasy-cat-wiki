@@ -1079,6 +1079,7 @@
         <span class="pull-tools">
           <button type="button" data-pull="one">逐张</button>
           <button type="button" data-pull="all">全开</button>
+          <button type="button" data-pull="back">返回</button>
         </span>
       </div>
       <div class="pull-grid${results.length === 1 ? " one" : ""}">${results.map(pullCardHTML).join("")}</div>

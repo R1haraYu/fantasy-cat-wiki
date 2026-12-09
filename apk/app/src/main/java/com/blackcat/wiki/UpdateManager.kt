@@ -69,8 +69,15 @@ class UpdateManager(
     ) {
         Thread {
             val result = try {
-                if (plan.incremental) downloadIncremental(plan, progress)
-                else downloadFull(plan, progress)
+                try {
+                    if (plan.incremental) downloadIncremental(plan, progress)
+                    else downloadFull(plan, progress)
+                } catch (e: Exception) {
+                    if (!plan.incremental || !plan.packageUrl.startsWith("https://")) throw e
+                    android.util.Log.e("BlackCatWiki", "incremental update failed, falling back", e)
+                    progress(0, "差异下载失败，改为下载完整包…")
+                    downloadFull(plan, progress)
+                }
                 Result(true, "已更新到 ${plan.version}，旧版本已清理")
             } catch (e: Exception) {
                 android.util.Log.e("BlackCatWiki", "update download failed", e)
@@ -147,7 +154,8 @@ class UpdateManager(
                 Plan(
                     remoteVersion, remoteManifestSha, true,
                     changedFiles, changedBytes,
-                    "", "", latest.optLong("packageBytes", 0L),
+                    latest.optString("packageUrl"), latest.optString("packageSha256"),
+                    latest.optLong("packageBytes", 0L),
                     manifestUrl, filesBaseUrl, manifestBytes, manifest,
                     latest.optString("changelog", "")
                 ),

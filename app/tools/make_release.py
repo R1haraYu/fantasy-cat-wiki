@@ -99,7 +99,7 @@ def main():
     }
     if not args.full_only:
         latest["manifestUrl"] = f"https://github.com/{args.repo}/releases/download/{args.tag}/{MANIFEST}"
-        latest["filesBaseUrl"] = f"https://raw.githubusercontent.com/{args.repo}/main/"
+        latest["filesBaseUrl"] = f"https://raw.githubusercontent.com/{args.repo}/{args.tag}/"
     (out / "latest.json").write_text(
         json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8"
     )

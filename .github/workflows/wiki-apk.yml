@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.37"
-      TAG: "v0.8.37"
+      VERSION: "0.8.38"
+      TAG: "v0.8.38"
       MIN_APP_VERSION: "1.8.1"
       CHANGELOG: |
-        重做许愿台、开包卡面和抽卡动画
-        补上概率详情和首次 SP 视频
-        站点 0.8.37，App 1.8.1
+        手机抽卡结果可以滑动，并随时返回
+        Wiki 改为按文件差异更新，完整包仅作失败后退
+        站点 0.8.38，App 1.8.2
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +47,7 @@ jobs:
           python apk/tools/build_site_manifest.py \
             --site . \
             --version "${VERSION}" \
-            --exclude apk --exclude .github --exclude .git \
+            --exclude apk --exclude .github --exclude .git --exclude media/ultimate \
             --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --out apk/app/src/main/assets/site_manifest.json
 
@@ -68,7 +68,7 @@ jobs:
           python apk/tools/make_release.py \
             --site . \
             --version "${VERSION}" \
-            --exclude apk --exclude .github --exclude .git \
+            --exclude apk --exclude .github --exclude .git --exclude media/ultimate \
             --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --repo "${GITHUB_REPOSITORY}" \
             --tag "${TAG}" \
@@ -76,8 +76,7 @@ jobs:
             --apk build-release/app-debug.apk \
             --apk-name app-debug.apk \
             --changelog "${CHANGELOG}" \
-            --min-app-version "${MIN_APP_VERSION}" \
-            --full-only
+            --min-app-version "${MIN_APP_VERSION}"
 
       - name: Verify release hashes and wiki-only scope
         run: |

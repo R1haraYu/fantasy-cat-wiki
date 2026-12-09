@@ -120,19 +120,29 @@ main { min-height: calc(100vh - 58px); padding-bottom: 128px; }
 
 .pull-stage {
   position: fixed; inset: 0; z-index: 80;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  padding: 20px 14px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 14px;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
   background: rgba(7, 6, 13, .82);
   animation: rise .28s ease;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
-.pull-bar, .pull-foot { width: min(920px, 100%); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pull-bar, .pull-foot {
+  width: min(920px, 100%); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-shrink: 0; flex-wrap: wrap;
+  padding: 6px 8px; border-radius: 12px; background: rgba(7, 6, 13, .92);
+}
+.pull-bar { position: sticky; top: 0; z-index: 2; }
+.pull-foot { position: sticky; bottom: 0; z-index: 2; }
 .pull-tools, .pull-foot span:last-child { display: flex; gap: 8px; }
 .pull-tools button, .pull-foot button {
   height: 34px; padding: 0 12px; border: 0; border-radius: 999px;
   background: rgba(255,255,255,.14); color: #fff;
 }
 .pull-foot[hidden] { display: none; }
-.pull-grid { width: min(920px, 100%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.pull-grid { width: min(920px, 100%); margin-block: auto; flex-shrink: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .pull-grid.one { width: 210px; grid-template-columns: 1fr; }
 .pull-card {
   position: relative; width: 100%; aspect-ratio: 3/4.4; padding: 0; border: 0; background: transparent;
