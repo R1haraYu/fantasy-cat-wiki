@@ -97,6 +97,9 @@ class SiteRepository(private val context: Context) {
         }
 
         val mime = mimeOf(rel)
+        if (isWholeMedia(rel)) {
+            return wholeMedia(file, rel, mime)
+        }
         val length = file?.length() ?: -1L
         if (rangeHeader != null) {
             val bytes = try {
@@ -133,6 +136,40 @@ class SiteRepository(private val context: Context) {
             WebResourceResponse(mime, null, 200, "OK", headers, stream)
         } catch (_: Exception) {
             notFound()
+        }
+    }
+
+    /** MP4/WebM are played from the local package. A 206 answer makes WebView keep waiting. */
+    private fun isWholeMedia(path: String): Boolean {
+        val ext = path.substringAfterLast('.', "").lowercase()
+        return ext == "mp4" || ext == "webm"
+    }
+
+    private fun wholeMedia(file: File?, rel: String, mime: String): WebResourceResponse {
+        val headers = hashMapOf(
+            "Accept-Ranges" to "none",
+            "Cache-Control" to "no-store"
+        )
+        return try {
+            val stream = if (file != null) {
+                headers["Content-Length"] = file.length().toString()
+                file.inputStream()
+            } else {
+                val length = assetLength(rel)
+                if (length >= 0) headers["Content-Length"] = length.toString()
+                context.assets.open(rel)
+            }
+            WebResourceResponse(mime, null, 200, "OK", headers, stream)
+        } catch (_: Exception) {
+            notFound()
+        }
+    }
+
+    private fun assetLength(rel: String): Long {
+        return try {
+            context.assets.openFd(rel).use { it.length }
+        } catch (_: Exception) {
+            -1L
         }
     }
 

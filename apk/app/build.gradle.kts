@@ -13,13 +13,13 @@ android {
         applicationId = "com.blackcat.wiki"
         minSdk = 26
         targetSdk = 34
-        versionCode = 18000
-        versionName = "1.8.0"
+        versionCode = 18001
+        versionName = "1.8.1"
 
         val updateUrl = (project.findProperty("updateManifestUrl") as String?)
             ?: "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/latest.json"
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$updateUrl\"")
-        buildConfigField("String", "APP_VERSION", "\"1.8.0\"")
+        buildConfigField("String", "APP_VERSION", "\"1.8.1\"")
     }
 
     buildFeatures {
@@ -55,8 +55,10 @@ android {
         }
     }
 
-    // Assets are compressed by the Android packager by default. The wiki is
-    // intentionally large because it is the complete offline site.
+    // MP4 must stay stored, not compressed, or the video player cannot read a length.
+    androidResources {
+        noCompress += listOf("mp4", "webm")
+    }
 }
 
 val wikiSiteDir = providers.gradleProperty("wikiSiteDir").orElse("../../site")

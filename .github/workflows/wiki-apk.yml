@@ -13,14 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.35"
-      TAG: "v0.8.35"
-      MIN_APP_VERSION: "1.8.0"
+      VERSION: "0.8.36"
+      TAG: "v0.8.36"
+      MIN_APP_VERSION: "1.8.1"
       CHANGELOG: |
-        付费商店、贸易战争、每日登录按简体界面用词补全
-        限购、每周、购买可获得、特别奖励、积分
-        剧情对白补上说话人
-        站点 0.8.35，App 仍为 1.8.0
+        离线终结技改为安装包内播放，不再退回 GitHub
+        本地 mp4 使用完整响应，避免一直加载
+        站点 0.8.36，App 1.8.1
     steps:
       - uses: actions/checkout@v4
 
