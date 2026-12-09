@@ -4,6 +4,7 @@
   document.body.classList.add("v2");
 
   const WIKI_VERSION = "0.8.36";
+  const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-debug.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
@@ -20,6 +21,33 @@
     gachaLink.textContent = "抽卡";
     gachaLink.className = "nav-gacha";
     siteNav.appendChild(gachaLink);
+  }
+
+  function makeAppDownload(className, label) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = APP_DOWNLOAD;
+    link.textContent = label;
+    link.title = "下载离线 Wiki App";
+    return link;
+  }
+  const headerHost = document.querySelector(".pv-header-inner, .topbar");
+  if (headerHost && !headerHost.querySelector(".app-download")) {
+    const link = makeAppDownload("app-download", "下载 App");
+    const version = headerHost.querySelector(".pv-version");
+    if (version) version.before(link);
+    else headerHost.appendChild(link);
+  }
+  const sideActions = document.querySelector(".side-actions");
+  if (sideActions && !sideActions.querySelector(".app-download")) {
+    sideActions.appendChild(makeAppDownload("app-download side-app", "下载 App"));
+  }
+  const hero = document.querySelector(".pv-hero-copy");
+  if (hero && !hero.querySelector(".app-download-hero")) {
+    const link = makeAppDownload("app-download app-download-hero", "下载离线 App");
+    const search = hero.querySelector(".pv-hero-search");
+    if (search) search.after(link);
+    else hero.appendChild(link);
   }
 
   const brand = document.querySelector(".topbar .brand, .side .brand");
@@ -84,6 +112,7 @@
     sheet.hidden = true;
     sheet.innerHTML = `<div class="mobile-sheet-card" role="dialog" aria-modal="true" aria-label="全部页面">
       <div class="mobile-sheet-head"><b>全部页面</b><button type="button" class="mobile-sheet-close" aria-label="关闭">×</button></div>
+      <a class="app-download sheet-app" href="${APP_DOWNLOAD}">下载离线 App</a>
       <div class="mobile-sheet-grid">${more.map((x) =>
         `<a href="${x.href}"${current(x.href) ? ' class="on" aria-current="page"' : ""}>${x.label}</a>`
       ).join("")}</div>
