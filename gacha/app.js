@@ -488,10 +488,8 @@
       <div class="wish-cover">
         <div class="wish-cover-frame">
           <img class="wish-cover-art" src="${POOL_ART[pool.id] || POOL_ART.main}" alt="" draggable="false">
-          <span class="wish-cover-glow"></span>
-          <span class="wish-cover-corner tl"></span><span class="wish-cover-corner tr"></span>
-          <span class="wish-cover-corner bl"></span><span class="wish-cover-corner br"></span>
-          <div class="wish-cover-copy"><small>FANTASY CAT</small><b>${esc(title)}</b></div>
+          <div class="wish-cover-copy"><small>幻想之都的黑猫</small><b>${esc(title)}</b></div>
+          <span class="wish-seal" aria-hidden="true">印</span>
           ${count ? `<span class="wish-cover-count">×${count}</span>` : ""}
         </div>
       </div>`;
@@ -508,22 +506,22 @@
     const pity = Number(state.pity.main) || 0;
     root.innerHTML = `
       <section class="draw-home">
-        <div class="draw-home-top">
+        <aside class="stage-copy">
+          <p class="eyebrow">WISH</p>
           <h1 class="draw-home-title">常规祈愿</h1>
-          <p class="draw-home-sub">点开封包，或把封口向右撕开。</p>
-          ${up ? `<div class="draw-up"><img src="${enc(artPath(up.char))}" alt="" onerror="this.style.opacity=0"><span>今日 UP</span><b>${esc(up.char.name)}</b><em>SSR 50%</em></div>` : ""}
-        </div>
-        <div class="draw-home-center">${packCoverHTML(pool, 0)}</div>
-        <div class="draw-home-bottom">
-          <div class="wish-buttons">
-            <button class="btn btn-primary wish-btn wish-single" data-action="draw" data-pool="main" data-count="1" ${singleOk ? "" : "disabled"}><span class="wish-label">祈愿 1 次</span><span class="wish-btn-cost">${coinCost(1)}</span></button>
-            <button class="btn btn-primary wish-btn wish-ten" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}><span class="wish-label">祈愿 10 次</span><span class="wish-btn-cost">${coinCost(10)}</span></button>
-          </div>
+          <p class="draw-home-sub">撕开蜡封印，或直接点开封包。</p>
+          ${up ? `<div class="draw-up"><img src="${enc(artPath(up.char))}" alt="" onerror="this.style.opacity=0"><span><small>今日 UP · SSR 50%</small><b>${esc(up.char.name)}</b></span></div>` : ""}
+          <div class="pity-meter" aria-label="保底 ${pity} / 80"><i style="width:${Math.min(100, pity / 80 * 100)}%"></i></div>
+          <p class="draw-pity">${pity} / 80　十连至少 R　满 80 未出 SR 则保底</p>
           <div class="draw-meta">
             <button class="meta-link" data-action="open-rates">概率</button>
             <button class="meta-link" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "每日 +30" : "今日已领"}</button>
           </div>
-          <p class="draw-pity">保底 ${pity} / 80 · 十连必有 R 及以上 · 80 抽未出 SR 时保底 · 没有 SSR / UR 保底</p>
+        </aside>
+        <div class="draw-home-center">${packCoverHTML(pool, 0)}</div>
+        <div class="stage-actions">
+          <button class="btn btn-primary wish-btn wish-single" data-action="draw" data-pool="main" data-count="1" ${singleOk ? "" : "disabled"}><span class="wish-label">祈愿 1 次</span><span class="wish-btn-cost">${coinCost(1)}</span></button>
+          <button class="btn btn-primary wish-btn wish-ten" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}><span class="wish-label">祈愿 10 次</span><span class="wish-btn-cost">${coinCost(10)}</span></button>
         </div>
       </section>`;
   }
@@ -794,7 +792,7 @@
     overlay.innerHTML = `
       <div class="seal-pack" id="sealPack">
         ${packCoverHTML(pool, count)}
-        <button type="button" class="seal-tab" id="sealTab" aria-label="向右拖动封口">封口</button>
+        <button type="button" class="seal-tab" id="sealTab" aria-label="向右拖动蜡封印">印</button>
       </div>
       <p class="seal-hint">点击开包，或向右拖动封口 · ${count} 张</p>`;
     document.body.appendChild(overlay);
@@ -1030,9 +1028,10 @@
         <span class="pull-card-inner">
           <span class="pull-back"></span>
           <span class="pull-face">
+            <i class="card-rail"></i>
             ${mark}
-            ${imgTag(e, "", displayName(e))}
-            <span class="pull-meta"><b>${esc(displayName(e))}</b><span>${esc(e.tier)}${r.up ? " · UP" : ""}${r.morningGain ? ` · +${r.morningGain}` : ""}</span></span>
+            ${imgTag(e, "card-art", displayName(e))}
+            <span class="pull-meta"><b>${esc(displayName(e))}</b><em>${esc(e.tier)}${r.up ? " UP" : ""}</em></span>
           </span>
         </span>
       </button>`;
