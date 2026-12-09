@@ -272,8 +272,16 @@
   function updateCurrencies() {
     const w = $("#cur-wish");
     const m = $("#cur-morning");
-    if (w) w.textContent = state.wish.toLocaleString("zh-CN");
-    if (m) m.textContent = state.morning.toLocaleString("zh-CN");
+    [w, m].forEach((el) => {
+      if (!el) return;
+      const next = el === w ? state.wish.toLocaleString("zh-CN") : state.morning.toLocaleString("zh-CN");
+      if (el.textContent !== next) {
+        el.textContent = next;
+        el.classList.remove("tick");
+        void el.offsetWidth;
+        el.classList.add("tick");
+      }
+    });
   }
 
   function grantEntry(e) {
@@ -482,6 +490,19 @@
       </div>`;
   }
 
+  function openRatesModal() {
+    const pool = currentPool();
+    const up = getUp();
+    openModal(`
+      <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
+      <h2>概率详情</h2>
+      <p class="section-sub">${esc(pool.label)} · 以下为模拟设定，请以游戏内为准。</p>
+      ${rateRows(pool)}
+      ${up ? `<p class="pity-hint">今日 UP：${esc(up.char.name)}。出 SSR 时有 50% 是这位，每日 5:00 轮换。</p>` : ""}
+      <p class="pity-hint">十连至少有一张 R 或更高。没有 SSR、UR 保底。</p>
+      ${pityHTML(pool)}`);
+  }
+
   function packCoverHTML(pool, count) {
     const title = pool ? pool.label : "常规祈愿";
     return `
@@ -505,23 +526,24 @@
     const tenOk = state.wish >= 10;
     const pity = Number(state.pity.main) || 0;
     root.innerHTML = `
-      <section class="draw-home">
-        <aside class="stage-copy">
-          <p class="eyebrow">WISH</p>
-          <h1 class="draw-home-title">常规祈愿</h1>
-          <p class="draw-home-sub">撕开蜡封印，或直接点开封包。</p>
-          ${up ? `<div class="draw-up"><img src="${enc(artPath(up.char))}" alt="" onerror="this.style.opacity=0"><span><small>今日 UP · SSR 50%</small><b>${esc(up.char.name)}</b></span></div>` : ""}
-          <div class="pity-meter" aria-label="保底 ${pity} / 80"><i style="width:${Math.min(100, pity / 80 * 100)}%"></i></div>
-          <p class="draw-pity">${pity} / 80　十连至少 R　满 80 未出 SR 则保底</p>
-          <div class="draw-meta">
-            <button class="meta-link" data-action="open-rates">概率</button>
-            <button class="meta-link" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "每日 +30" : "今日已领"}</button>
-          </div>
-        </aside>
-        <div class="draw-home-center">${packCoverHTML(pool, 0)}</div>
-        <div class="stage-actions">
-          <button class="btn btn-primary wish-btn wish-single" data-action="draw" data-pool="main" data-count="1" ${singleOk ? "" : "disabled"}><span class="wish-label">祈愿 1 次</span><span class="wish-btn-cost">${coinCost(1)}</span></button>
-          <button class="btn btn-primary wish-btn wish-ten" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}><span class="wish-label">祈愿 10 次</span><span class="wish-btn-cost">${coinCost(10)}</span></button>
+      <section class="sky">
+        <div class="sky-title">
+          <h1>许愿</h1>
+          <p>选择一颗结晶交给艾琳娜</p>
+          ${up ? `<p class="sky-up">今日 ${esc(up.char.name)} · SSR 50%</p>` : ""}
+        </div>
+        <button class="orb" id="wish-orb" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}>
+          <img src="ui/stone-5.png" alt="">
+          <span class="orb-count">×10</span>
+        </button>
+        <p class="sky-hint">轻触结晶。保底 ${pity}/80</p>
+        <div class="docks">
+          <button type="button" data-action="set-count" data-count="1" ${singleOk ? "" : "disabled"}>1</button>
+          <button type="button" class="on" data-action="set-count" data-count="10" ${tenOk ? "" : "disabled"}>10</button>
+        </div>
+        <div class="sky-actions">
+          <button type="button" data-action="open-rates">概率详情</button>
+          <button type="button" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "领取每日 30 结晶" : "今日已领取"}</button>
         </div>
       </section>`;
   }
@@ -846,21 +868,20 @@
     });
   }
 
+  function clipFor(entry) {
+    if (!entry) return null;
+    return CINEMATICS[entry.key] || CINEMATICS["c:" + entry.id] || null;
+  }
+
   function collectCinematics(results) {
     return results
-      .filter((r) => {
-        if (!r.isNew || !r.entry || !CINEMATICS[r.entry.key]) return false;
-        const e = r.entry;
-        if (e.kind === "character") return e.tier === "SSR" || e.tier === "UR";
-        if (e.kind === "sp") return e.id === 10001;
-        return false;
-      })
-      .map((r) => CINEMATICS[r.entry.key]);
+      .filter((r) => r.isNew && r.entry && r.entry.kind === "sp" && clipFor(r.entry))
+      .map((r) => clipFor(r.entry));
   }
 
   function cinDisplay(item) {
     const e = item && item.key ? BY_KEY.get(item.key) : null;
-    if (e && e.kind === "sp") return `${e.name} · ${e.skinName || "SP"}`;
+    if (e) return displayName(e);
     return (item && item.name) || "";
   }
 
@@ -871,7 +892,7 @@
     }
     const overlay = document.createElement("div");
     overlay.className = "cinematic";
-    overlay.innerHTML = `<button type="button" class="cinematic-skip">SKIP</button><div class="cin-stage"></div>`;
+    overlay.innerHTML = `<button type="button" class="cinematic-skip">跳过</button><div class="cin-stage"></div>`;
     document.body.appendChild(overlay);
     const stage = overlay.querySelector(".cin-stage");
     const skipBtn = overlay.querySelector(".cinematic-skip");
@@ -1017,21 +1038,31 @@
   }
 
   function startDrawSequence(results, pool) {
-    showDrawPack(pool, results.length, () => showResults(results, pool));
+    const burst = document.createElement("div");
+    burst.className = "burst";
+    const best = results.reduce((m, r) => Math.max(m, TIER_RANK[r.tier] || 0), 0);
+    const stone = ["stone-1", "stone-2", "stone-3", "stone-4", "stone-5"][best] || "stone-5";
+    burst.innerHTML = `<img src="ui/${stone}.png" alt="">`;
+    document.body.appendChild(burst);
+    setTimeout(() => {
+      burst.remove();
+      const clips = collectCinematics(results);
+      if (clips.length) playCinematics(clips, () => showResults(results, pool));
+      else showResults(results, pool);
+    }, 620);
   }
 
   function pullCardHTML(r, index) {
     const e = r.entry;
     const mark = r.isNew ? `<span class="rc-new">新</span>` : `<span class="rc-dup">重复</span>`;
     return `
-      <button type="button" class="pull-card tier-${esc(e.tier)}" data-index="${index}" aria-label="翻开 ${esc(displayName(e))}">
+      <button type="button" class="pull-card tier-${esc(e.tier)}" data-index="${index}" style="animation-delay:${index * 55}ms" aria-label="翻开 ${esc(displayName(e))}">
         <span class="pull-card-inner">
           <span class="pull-back"></span>
-          <span class="pull-face">
-            <i class="card-rail"></i>
+          <span class="pull-face" style="background-image:url('ui/card-${esc(e.tier === "UR" ? "SSR" : e.tier)}.png')">
             ${mark}
             ${imgTag(e, "card-art", displayName(e))}
-            <span class="pull-meta"><b>${esc(displayName(e))}</b><em>${esc(e.tier)}${r.up ? " UP" : ""}</em></span>
+            <span class="pull-meta"><b>${esc(displayName(e))}</b><em>${esc(e.tier)}</em></span>
           </span>
         </span>
       </button>`;
@@ -1042,7 +1073,6 @@
     overlay.className = "pull-stage";
     const newCount = results.filter((r) => r.isNew).length;
     const morningGain = results.reduce((s, r) => s + (r.morningGain || 0), 0);
-    const cinematics = collectCinematics(results);
     overlay.innerHTML = `
       <div class="pull-bar">
         <span>${esc(pool.label)} · ${results.length} 张</span>
@@ -1055,7 +1085,6 @@
       <div class="pull-foot" hidden>
         <span>新 ${newCount} · 重复 ${results.length - newCount}${morningGain ? ` · 晨之水晶 +${morningGain}` : ""}</span>
         <span>
-          ${cinematics.length ? `<button type="button" data-pull="cine">登场</button>` : ""}
           <button type="button" class="btn-primary" data-pull="again">再来 ${results.length} 次</button>
           <button type="button" data-pull="back">返回</button>
         </span>
@@ -1094,7 +1123,6 @@
         const kind = pull.dataset.pull;
         if (kind === "one") openNext();
         else if (kind === "all") openAll();
-        else if (kind === "cine") playCinematics(cinematics, () => {});
         else if (kind === "again") {
           close();
           doDraw(pool.id, results.length);
@@ -1429,6 +1457,20 @@
     }
     if (action === "detail") {
       openDetail(el.dataset.key);
+      return;
+    }
+    if (action === "set-count") {
+      const n = String(el.dataset.count || "1");
+      const orb = document.getElementById("wish-orb");
+      if (orb) {
+        orb.dataset.count = n;
+        orb.disabled = state.wish < (n === "10" ? 10 : 1);
+        const badge = orb.querySelector(".orb-count");
+        if (badge) badge.textContent = "×" + n;
+      }
+      document.querySelectorAll("[data-action='set-count']").forEach((node) => {
+        node.classList.toggle("on", node.dataset.count === n);
+      });
       return;
     }
     if (action === "draw") {
