@@ -4,7 +4,7 @@
   document.body.classList.add("v2");
 
   const WIKI_VERSION = "0.8.36";
-  const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-debug.apk";
+  const APP_DOWNLOAD = "download/fantasy-cat-wiki.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
