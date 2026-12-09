@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.38"
-      TAG: "v0.8.38"
+      VERSION: "0.8.39"
+      TAG: "v0.8.39"
       MIN_APP_VERSION: "1.8.1"
       CHANGELOG: |
-        手机抽卡结果可以滑动，并随时返回
-        Wiki 改为按文件差异更新，完整包仅作失败后退
-        站点 0.8.38，App 1.8.2
+        清空存档改为页面内确认，安装包里可以生效
+        本地存档改为加密保存
+        站点 0.8.39，App 1.8.3
     steps:
       - uses: actions/checkout@v4
 

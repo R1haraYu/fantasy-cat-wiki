@@ -10,7 +10,8 @@
   }
 
   const SITE = D.sitePrefix || "../";
-  const SAVE_KEY = "fantasy-cat-wiki-gacha-v1";
+  const SAVE_KEY = "fantasy-cat-wiki-gacha-v2";
+  const LEGACY_SAVE_KEY = "fantasy-cat-wiki-gacha-v1";
   const TIERS = ["N", "R", "SR", "SSR", "UR"];
   const TIER_RANK = { N: 0, R: 1, SR: 2, SSR: 3, UR: 4 };
   const TIER_COLOR = { N: "#9e9a8f", R: "#6f9cc2", SR: "#a47eb6", SSR: "#d3a24c", UR: "#cf724d" };
@@ -132,24 +133,92 @@
     return s;
   }
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) return normalizeState(JSON.parse(raw));
-    } catch (e) {
-      /* ignore */
-    }
-    return freshState();
+  let state = freshState();
+  let saveKeyPromise = null;
+
+  function bytesToB64(bytes) {
+    let text = "";
+    for (let i = 0; i < bytes.length; i++) text += String.fromCharCode(bytes[i]);
+    return btoa(text);
   }
 
-  let state = loadState();
+  function b64ToBytes(text) {
+    const raw = atob(text);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+
+  function saveCrypto() {
+    if (!saveKeyPromise) {
+      const subtle = window.crypto && window.crypto.subtle;
+      if (!subtle) saveKeyPromise = Promise.reject(new Error("no crypto"));
+      else {
+        saveKeyPromise = subtle.importKey(
+          "raw",
+          new TextEncoder().encode("fantasy-cat-wiki-gacha-key-v1"),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        ).then((material) => subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: new TextEncoder().encode("fantasy-cat-wiki-gacha-salt"),
+            iterations: 20000,
+            hash: "SHA-256",
+          },
+          material,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        ));
+      }
+    }
+    return saveKeyPromise;
+  }
+
+  async function encryptState(value) {
+    const key = await saveCrypto();
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cipher = new Uint8Array(await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv },
+      key,
+      new TextEncoder().encode(JSON.stringify(value))
+    ));
+    return "v2." + bytesToB64(iv) + "." + bytesToB64(cipher);
+  }
+
+  async function decryptState(packed) {
+    const parts = String(packed).split(".");
+    if (parts.length !== 3 || parts[0] !== "v2") throw new Error("format");
+    const key = await saveCrypto();
+    const plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64ToBytes(parts[1]) },
+      key,
+      b64ToBytes(parts[2])
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
 
   function save() {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    } catch (e) {
-      /* ignore quota */
+    const snapshot = state;
+    encryptState(snapshot).then((packed) => {
+      if (snapshot !== state) return;
+      localStorage.setItem(SAVE_KEY, packed);
+      localStorage.removeItem(LEGACY_SAVE_KEY);
+    }).catch(() => {});
+  }
+
+  async function loadStoredState() {
+    const packed = localStorage.getItem(SAVE_KEY);
+    if (packed) {
+      try { return normalizeState(await decryptState(packed)); } catch (e) { /* replace corrupt blob below */ }
     }
+    const legacy = localStorage.getItem(LEGACY_SAVE_KEY);
+    if (legacy) {
+      try { return normalizeState(JSON.parse(legacy)); } catch (e) { /* ignore */ }
+    }
+    return freshState();
   }
 
   function $(sel, root = document) {
@@ -723,12 +792,11 @@
     function renderSave() {
     const root = $("#view-save");
     if (!root) return;
-    const json = JSON.stringify(state, null, 2);
     const st = collectionStats();
     root.innerHTML = `
       <div class="panel" style="padding:22px">
-        <div class="panel-heading"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2 class="section-title" style="font-size:clamp(26px,3vw,38px)">存档</h2></div><div class="badge">localStorage</div></div>
-        <p class="section-sub">本地存档 · 导出/导入迁移</p>
+        <div class="panel-heading"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2 class="section-title" style="font-size:clamp(26px,3vw,38px)">存档</h2></div><div class="badge">已加密</div></div>
+        <p class="section-sub">本地存档已加密。导出时才会生成可读 JSON。</p>
         <div class="save-grid">
           <section class="save-card panel">
             <h3 style="margin:0;font-family:Georgia,serif;font-weight:500">当前记录</h3>
@@ -746,7 +814,7 @@
           </section>
           <section class="save-card panel">
             <h3 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:500">导入 / 导出</h3>
-            <textarea id="save-box" spellcheck="false">${esc(json)}</textarea>
+            <textarea id="save-box" spellcheck="false" placeholder="粘贴存档 JSON 后导入"></textarea>
             <div class="save-actions">
               <button class="btn btn-primary btn-sm" data-action="import">导入这份数据</button>
               <button class="btn btn-danger btn-sm" data-action="clear">清空存档</button>
@@ -1442,7 +1510,18 @@
   }
 
   function clearSave() {
-    if (!window.confirm("确定清空全部存档吗？许愿结晶、晨之水晶与图鉴记录都会重置。")) return;
+    openModal(`
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
+      <h3>清空存档</h3>
+      <p>许愿结晶、晨之水晶和图鉴记录都会重置。</p>
+      <div class="save-actions">
+        <button type="button" class="btn btn-danger btn-sm" data-action="confirm-clear">确认清空</button>
+        <button type="button" class="btn btn-sm" data-action="close-modal">取消</button>
+      </div>`);
+  }
+
+  function confirmClear() {
+    modalClose();
     state = freshState();
     save();
     renderAll();
@@ -1546,6 +1625,10 @@
       clearSave();
       return;
     }
+    if (action === "confirm-clear") {
+      confirmClear();
+      return;
+    }
   }
 
   document.addEventListener("click", (event) => {
@@ -1605,5 +1688,9 @@
   };
 
   document.body.dataset.screen = UI.tab;
-  renderAll();
+  loadStoredState().then((loaded) => {
+    state = loaded;
+    save();
+    renderAll();
+  });
 })();
