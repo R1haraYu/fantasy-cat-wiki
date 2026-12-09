@@ -13,14 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.34"
-      TAG: "v0.8.34"
+      VERSION: "0.8.35"
+      TAG: "v0.8.35"
       MIN_APP_VERSION: "1.8.0"
       CHANGELOG: |
-        新增许愿模拟器：常规祈愿、图鉴、晨光商店、本地存档
-        新增获得语音与终结技演出，支持 SKIP
-        App 1.8.0 加入 WebView Range 播放支持
-        站点版本 0.8.34，内置全部抽卡媒体资源
+        付费商店、贸易战争、每日登录按简体界面用词补全
+        限购、每周、购买可获得、特别奖励、积分
+        剧情对白补上说话人
+        站点 0.8.35，App 仍为 1.8.0
     steps:
       - uses: actions/checkout@v4
 

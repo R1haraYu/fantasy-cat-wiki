@@ -59,7 +59,23 @@ function renderBattlePass() {
 
 function renderShop() {
   const rows = (SYSTEMS.shop?.normal || []).map((r) => `<tr><td>${itemChip(r.product)}</td><td class="num">×${esc(fmt(r.amount))}</td><td>${itemChip(r.currency)} × ${esc(fmt(r.price))}</td><td class="num">${esc(fmt(r.limit))}</td></tr>`).join("");
-  return panel("日常商店", table(["商品", "数量", "价格", "限购"], rows), "商店商品与价格会随版本调整；本页仅收录日常商店内容。");
+  const paid = (SYSTEMS.paidShop || []).map((r) => `<tr><td>${esc(r["分类"])}</td><td>${esc(r["名称"])}</td><td>${itemChip(r["价格"])}</td><td>${chips(r["购买可获得"])}</td><td>${chips(r["首次购买赠送"])}</td><td class="num">${esc(fmt(r["限购"]))}</td><td>${esc(r["刷新"] || "")}</td><td>${esc(r["开始时间"] ? `${r["开始时间"]} ~ ${r["结束时间"]}` : "")}</td></tr>`).join("");
+  const tw = SYSTEMS.tradewar || {};
+  const warRows = (tw.shop || []).map((r) => `<tr><td>${itemChip(r.product)}</td><td>${itemChip(r.currency)}</td><td class="num">${esc(fmt(r["限购"]))}</td><td>${esc(r["刷新"])}</td></tr>`).join("");
+  const tiers = (tw.tiers || []).map((t) => `<tr><td class="num">${esc(fmt(t["积分"]))}</td><td>${itemChip(t.reward)}</td></tr>`).join("");
+  const scales = (tw["奖励系数"] || []).map(fmt).join("、");
+  return panel("日常商店", table(["商品", "数量", "价格", "限购"], rows))
+    + panel("付费商店", table(["分类", "名称", "价格", "购买可获得", "首次购买赠送", "限购", "刷新", "有效期"], paid))
+    + panel("贸易战争", kv([
+      ["红方", tw["红方"] || "京玺"],
+      ["蓝方", tw["蓝方"] || "淘晶"],
+      ["行动间隔", tw["行动间隔"] ? `每 ${tw["行动间隔"]} 次行动` : ""],
+      ["伤害倍率", tw["伤害倍率"]],
+      ["战斗时长", tw["战斗时长"] ? `${fmt(tw["战斗时长"])} 秒` : ""],
+      ["系数", tw["系数"]],
+    ]))
+    + panel("贸易战争商店", table(["商品", "价格", "限购", "刷新"], warRows))
+    + panel("贸易战争战斗奖励", `<p class="card-meta">基础奖励 ${itemChip(tw["基础奖励"])}。系数 ${esc(scales)}。</p>${table(["积分", "奖励"], tiers)}`);
 }
 
 function renderGacha() {
@@ -158,11 +174,14 @@ function renderAchievements() {
 function renderCollection() {
   const c = SYSTEMS.collection || {};
   const bp = (c.bp || []).map((b) => `<article class="card"><div class="card-art">${b.icon ? `<img src="${esc(b.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div><div class="card-body"><h3 class="card-title">${esc(b.name)}</h3><p class="card-text">${esc(b.desc)}</p>${(b.recipe || []).length ? `<p class="card-meta">配方：${b.recipe.map((r) => `${esc(r.name)} ×${esc(fmt(r.min))}-${esc(fmt(r.max))}${r.bonus ? "（成功率加成 +" + Math.round(r.bonus * 100) + "%）" : ""}`).join("、")}</p>` : ""}</div></article>`).join("");
-  const daily = (c.daily || []).map((d) => `<tr><td class="num">第 ${esc(fmt(d.day))} 天</td><td>${chips(d.rewards)}</td></tr>`).join("");
+  const loginRow = (d) => `<tr><td class="num">第 ${esc(fmt(d.day))} 日</td><td>${chips(d.normal)}</td><td>${chips(d.special)}</td></tr>`;
+  const daily = (c.daily || []).map(loginRow).join("");
+  const dailyGeneral = (c.dailyGeneral || []).map(loginRow).join("");
   const newbie = (c.newbie || []).map((d) => `<tr><td class="num">第 ${esc(fmt(d.day))} 天</td><td>${chips(d.rewards)}</td></tr>`).join("");
   const topup = (c.firstTopup || []).map((d) => `<tr><td class="num">第 ${esc(fmt(d.day))} 天</td><td>${chips(d.rewards)}</td></tr>`).join("");
   return panel("收藏", `<div class="grid-cards grid-wide">${bp}</div>`, "配方材料的品质/数量会影响成功率，表中为成功率加成；基础成功率以游戏内为准。")
-    + panel("每日登录", table(["天数", "奖励"], daily))
+    + panel("每日登录 · 首轮", table(["日", "登录奖励", "特别奖励"], daily))
+    + panel("每日登录 · 后续周期", table(["日", "登录奖励", "特别奖励"], dailyGeneral))
     + panel("新手登录", table(["天数", "奖励"], newbie))
     + panel("首充奖励", table(["档位", "奖励"], topup));
 }

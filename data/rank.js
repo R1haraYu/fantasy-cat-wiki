@@ -379,7 +379,7 @@ window.RANK_WIKI = {
               "defDownDuration": 0,
               "effects": [
                 {
-                  "name": "攻击提升",
+                  "name": "决心",
                   "kind": "buff",
                   "stat": "atkPct",
                   "value": 0.58,
@@ -387,7 +387,7 @@ window.RANK_WIKI = {
                   "target": "self"
                 }
               ],
-              "desc": "在黑夜中窥视梦境。使自身攻击力提升{$T1}，持续20秒。",
+              "desc": "在黑夜中窥视梦境。使自身获得【决心】效果，攻击力提升{$T1}，持续20秒。",
               "cooldown": 0,
               "cooldownType": 0,
               "cooldownStart": "effect_end",
@@ -4215,7 +4215,7 @@ window.RANK_WIKI = {
               "defDownDuration": 0,
               "effects": [
                 {
-                  "name": "攻击提升",
+                  "name": "决心",
                   "kind": "buff",
                   "stat": "atkPct",
                   "value": 0.58,
@@ -4223,7 +4223,7 @@ window.RANK_WIKI = {
                   "target": "self"
                 }
               ],
-              "desc": "在黑夜中窥视梦境。使自身攻击力提升{$T1}，持续20秒。",
+              "desc": "在黑夜中窥视梦境。使自身获得【决心】效果，攻击力提升{$T1}，持续20秒。",
               "cooldown": 0,
               "cooldownType": 0,
               "cooldownStart": "effect_end",
