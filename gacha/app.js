@@ -505,12 +505,12 @@
     const daily = canDaily();
     const singleOk = state.wish >= 1;
     const tenOk = state.wish >= 10;
+    const pity = Number(state.pity.main) || 0;
     root.innerHTML = `
-      <section class="draw-home" style="--draw-bg:url('assets_bg/academy.webp')">
+      <section class="draw-home">
         <div class="draw-home-top">
-          <p class="eyebrow">REGULAR WISH</p>
           <h1 class="draw-home-title">常规祈愿</h1>
-          <p class="draw-home-sub">招募伙伴与魔物，加入冒险。</p>
+          <p class="draw-home-sub">点开封包，或把封口向右撕开。</p>
           ${up ? `<div class="draw-up"><img src="${enc(artPath(up.char))}" alt="" onerror="this.style.opacity=0"><span>今日 UP</span><b>${esc(up.char.name)}</b><em>SSR 50%</em></div>` : ""}
         </div>
         <div class="draw-home-center">${packCoverHTML(pool, 0)}</div>
@@ -520,10 +520,10 @@
             <button class="btn btn-primary wish-btn wish-ten" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}><span class="wish-label">祈愿 10 次</span><span class="wish-btn-cost">${coinCost(10)}</span></button>
           </div>
           <div class="draw-meta">
-            <button class="meta-link" data-action="open-rates">概率详情</button>
+            <button class="meta-link" data-action="open-rates">概率</button>
             <button class="meta-link" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "每日 +30" : "今日已领"}</button>
           </div>
-          <p class="draw-pity">十连 10 结晶 · 80 抽 SR 保底 · 无 SSR / UR 保底</p>
+          <p class="draw-pity">保底 ${pity} / 80 · 十连必有 R 及以上 · 80 抽未出 SR 时保底 · 没有 SSR / UR 保底</p>
         </div>
       </section>`;
   }
@@ -791,41 +791,56 @@
   function showDrawPack(pool, count, onOpen) {
     const overlay = document.createElement("div");
     overlay.className = "draw-overlay";
-    const packImg = SITE + "img/item/T_Icon_Item_Gacha02.webp";
     overlay.innerHTML = `
-      <div class="draw-head">
-        <p class="draw-eyebrow">WISH · ARCHIVE</p>
-        <h2>${esc(pool.label)}</h2>
+      <div class="seal-pack" id="sealPack">
+        ${packCoverHTML(pool, count)}
+        <button type="button" class="seal-tab" id="sealTab" aria-label="向右拖动封口">封口</button>
       </div>
-      <div class="draw-pack-wrap" role="button" tabindex="0" aria-label="点击开启卡包">
-        ${packCoverHTML(pool, 0)}
-        <span class="draw-count-badge">×${count}</span>
-      </div>
-      <div class="draw-hint"><span>点击开启</span><small>轻触卡包，让愿望显形</small></div>`;
+      <p class="seal-hint">点击开包，或向右拖动封口 · ${count} 张</p>`;
     document.body.appendChild(overlay);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const pack = overlay.querySelector("#sealPack");
+    const tab = overlay.querySelector("#sealTab");
     let opened = false;
-    const wrap = overlay.querySelector(".draw-pack-wrap");
+    let dragging = false;
+    let startX = 0;
+    let moved = 0;
     function open() {
       if (opened) return;
       opened = true;
-      clearTimeout(autoTimer);
-      wrap.classList.add("opening");
-      const flash = document.createElement("div");
-      flash.className = "draw-flash go";
-      document.body.appendChild(flash);
-      setTimeout(() => overlay.classList.add("leaving"), 230);
+      pack.classList.add("torn");
       setTimeout(() => {
-        flash.remove();
         overlay.remove();
         document.body.style.overflow = previousOverflow;
         onOpen();
-      }, 760);
+      }, 420);
     }
-    const autoTimer = setTimeout(open, 2400);
-    overlay.addEventListener("click", open);
-    wrap.addEventListener("keydown", (event) => {
+    tab.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      startX = event.clientX;
+      moved = 0;
+      tab.setPointerCapture(event.pointerId);
+    });
+    tab.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      moved = Math.max(0, event.clientX - startX);
+      tab.style.transform = `translateX(${Math.min(moved, 160)}px)`;
+      if (moved > 96) open();
+    });
+    tab.addEventListener("pointerup", () => {
+      dragging = false;
+      if (!opened && moved < 96) tab.style.transform = "";
+    });
+    tab.addEventListener("pointercancel", () => {
+      dragging = false;
+      if (!opened) tab.style.transform = "";
+    });
+    pack.addEventListener("click", () => {
+      if (moved > 8) return;
+      open();
+    });
+    overlay.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         open();
@@ -1004,34 +1019,92 @@
   }
 
   function startDrawSequence(results, pool) {
-    const cinematics = collectCinematics(results);
-    showDrawPack(pool, results.length, () => {
-      if (cinematics.length) playCinematics(cinematics, () => showResults(results, pool));
-      else showResults(results, pool);
-    });
+    showDrawPack(pool, results.length, () => showResults(results, pool));
+  }
+
+  function pullCardHTML(r, index) {
+    const e = r.entry;
+    const mark = r.isNew ? `<span class="rc-new">新</span>` : `<span class="rc-dup">重复</span>`;
+    return `
+      <button type="button" class="pull-card tier-${esc(e.tier)}" data-index="${index}" aria-label="翻开 ${esc(displayName(e))}">
+        <span class="pull-card-inner">
+          <span class="pull-back"></span>
+          <span class="pull-face">
+            ${mark}
+            ${imgTag(e, "", displayName(e))}
+            <span class="pull-meta"><b>${esc(displayName(e))}</b><span>${esc(e.tier)}${r.up ? " · UP" : ""}${r.morningGain ? ` · +${r.morningGain}` : ""}</span></span>
+          </span>
+        </span>
+      </button>`;
   }
 
   function showResults(results, pool) {
+    const overlay = document.createElement("div");
+    overlay.className = "pull-stage";
     const newCount = results.filter((r) => r.isNew).length;
     const morningGain = results.reduce((s, r) => s + (r.morningGain || 0), 0);
-    const best = results.reduce((m, r) => Math.max(m, TIER_RANK[r.tier] || 0), 0);
-    const bestTier = TIERS[best] || "N";
-    const title = `${pool.label} · ${results.length} 抽`;
-    openModal(`
-      <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
-      <div class="result-top">
-        <p class="eyebrow" style="margin-bottom:7px">WISH RESULT</p>
-        <h2>${esc(title)}</h2>
-        <p>最高稀有度 <span style="color:${TIER_COLOR[bestTier]}">${bestTier}</span> · NEW ${newCount} · 重复 ${results.length - newCount}</p>
+    const cinematics = collectCinematics(results);
+    overlay.innerHTML = `
+      <div class="pull-bar">
+        <span>${esc(pool.label)} · ${results.length} 张</span>
+        <span class="pull-tools">
+          <button type="button" data-pull="one">逐张</button>
+          <button type="button" data-pull="all">全开</button>
+        </span>
       </div>
-      <div class="result-grid${results.length === 1 ? " one" : ""}">${results.map(resultCardHTML).join("")}</div>
-      <div class="result-foot">
-        <div class="result-gain">${morningGain ? `重复转化 <b>+${morningGain} ◇</b>` : "抽取结果已保存。"}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-sm" data-action="close-modal">继续许愿</button>
-          <button class="btn btn-sm btn-ghost" data-action="go-collection">去图鉴</button>
-        </div>
-      </div>`);
+      <div class="pull-grid${results.length === 1 ? " one" : ""}">${results.map(pullCardHTML).join("")}</div>
+      <div class="pull-foot" hidden>
+        <span>新 ${newCount} · 重复 ${results.length - newCount}${morningGain ? ` · 晨之水晶 +${morningGain}` : ""}</span>
+        <span>
+          ${cinematics.length ? `<button type="button" data-pull="cine">登场</button>` : ""}
+          <button type="button" class="btn-primary" data-pull="again">再来 ${results.length} 次</button>
+          <button type="button" data-pull="back">返回</button>
+        </span>
+      </div>`;
+    document.body.appendChild(overlay);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const cards = [...overlay.querySelectorAll(".pull-card")];
+    const foot = overlay.querySelector(".pull-foot");
+    function revealCount() {
+      return cards.filter((card) => card.classList.contains("open")).length;
+    }
+    function finishIfDone() {
+      if (revealCount() === cards.length) foot.hidden = false;
+    }
+    function openCard(card) {
+      if (!card || card.classList.contains("open")) return;
+      card.classList.add("open");
+      finishIfDone();
+    }
+    function openNext() {
+      const card = cards.find((item) => !item.classList.contains("open"));
+      openCard(card);
+    }
+    function openAll() {
+      cards.forEach((card, index) => setTimeout(() => openCard(card), index * 70));
+    }
+    function close() {
+      overlay.remove();
+      document.body.style.overflow = previousOverflow;
+    }
+    overlay.addEventListener("click", (event) => {
+      const pull = event.target.closest("[data-pull]");
+      if (pull) {
+        event.stopPropagation();
+        const kind = pull.dataset.pull;
+        if (kind === "one") openNext();
+        else if (kind === "all") openAll();
+        else if (kind === "cine") playCinematics(cinematics, () => {});
+        else if (kind === "again") {
+          close();
+          doDraw(pool.id, results.length);
+        } else if (kind === "back") close();
+        return;
+      }
+      const card = event.target.closest(".pull-card");
+      if (card) openCard(card);
+    });
   }
 
   function statLabel(key) {
