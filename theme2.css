@@ -127,6 +127,7 @@ body.v2 .app-download {
   flex: none;
   min-height: 32px;
   padding: 0 12px;
+  border: 0;
   border-radius: 999px;
   background: #c8a15e;
   color: #142f24;
@@ -134,6 +135,7 @@ body.v2 .app-download {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 body.v2 .app-download:hover { color: #142f24; background: #e4c88f; }
 body.v2 .app-download-hero { margin-top: 14px; }

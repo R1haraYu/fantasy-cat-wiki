@@ -343,7 +343,8 @@ img {
     padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   }
 
-  body.has-mobile-nav .codex-nav {
+  body.has-mobile-nav .codex-nav,
+  body.has-mobile-nav .app-update-header {
     display: none;
   }
 

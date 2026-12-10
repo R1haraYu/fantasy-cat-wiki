@@ -1,5 +1,21 @@
 (() => {
   "use strict";
+  if (location.hostname === "appassets.androidplatform.net") {
+    document.querySelectorAll(".app-download").forEach((link) => link.remove());
+    const header = document.querySelector(".gacha-header");
+    if (header && !header.querySelector(".header-update")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "header-update";
+      button.textContent = "检查更新";
+      button.addEventListener("click", () => {
+        if (window.WikiApp && typeof window.WikiApp.checkForUpdates === "function") {
+          window.WikiApp.checkForUpdates();
+        }
+      });
+      header.appendChild(button);
+    }
+  }
 
   const D = window.GACHA_DATA;
   const CINEMATICS = window.CINEMATICS || {};

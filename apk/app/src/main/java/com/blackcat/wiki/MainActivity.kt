@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.ViewGroup
+import android.webkit.JavascriptInterface
 import android.webkit.JsResult
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -93,6 +94,12 @@ class MainActivity : Activity() {
                     return true
                 }
             }
+            addJavascriptInterface(object {
+                @JavascriptInterface
+                fun checkForUpdates() {
+                    runOnUiThread { this@MainActivity.checkForUpdates(force = true) }
+                }
+            }, "WikiApp")
             // Long-press anywhere to force a manual update check.
             setOnLongClickListener {
                 checkForUpdates(force = true)

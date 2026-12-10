@@ -3,7 +3,8 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.39";
+  const WIKI_VERSION = "0.8.40";
+  const IN_APP = location.hostname === "appassets.androidplatform.net";
   const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-debug.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
@@ -31,19 +32,40 @@
     link.title = "下载离线 Wiki App";
     return link;
   }
+  function makeUpdateButton(className) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = "检查更新";
+    button.addEventListener("click", () => {
+      if (window.WikiApp && typeof window.WikiApp.checkForUpdates === "function") {
+        window.WikiApp.checkForUpdates();
+      }
+    });
+    return button;
+  }
   const headerHost = document.querySelector(".pv-header-inner, .topbar");
-  if (headerHost && !headerHost.querySelector(".app-download")) {
+  if (IN_APP && headerHost && !here.startsWith("character_detail") && !headerHost.querySelector(".app-update-header")) {
+    const button = makeUpdateButton("app-download app-update-header");
+    const version = headerHost.querySelector(".pv-version");
+    if (version) version.before(button);
+    else headerHost.appendChild(button);
+  }
+  if (!IN_APP && headerHost && !headerHost.querySelector(".app-download")) {
     const link = makeAppDownload("app-download", "下载 App");
     const version = headerHost.querySelector(".pv-version");
     if (version) version.before(link);
     else headerHost.appendChild(link);
   }
   const sideActions = document.querySelector(".side-actions");
-  if (sideActions && !sideActions.querySelector(".app-download")) {
+  if (IN_APP && sideActions && !sideActions.querySelector(".app-update-side")) {
+    sideActions.appendChild(makeUpdateButton("app-download side-app app-update-side"));
+  }
+  if (!IN_APP && sideActions && !sideActions.querySelector(".app-download")) {
     sideActions.appendChild(makeAppDownload("app-download side-app", "下载 App"));
   }
   const hero = document.querySelector(".pv-hero-copy");
-  if (hero && !hero.querySelector(".app-download-hero")) {
+  if (!IN_APP && hero && !hero.querySelector(".app-download-hero")) {
     const link = makeAppDownload("app-download app-download-hero", "下载离线 App");
     const search = hero.querySelector(".pv-hero-search");
     if (search) search.after(link);
@@ -112,7 +134,7 @@
     sheet.hidden = true;
     sheet.innerHTML = `<div class="mobile-sheet-card" role="dialog" aria-modal="true" aria-label="全部页面">
       <div class="mobile-sheet-head"><b>全部页面</b><button type="button" class="mobile-sheet-close" aria-label="关闭">×</button></div>
-      <a class="app-download sheet-app" href="${APP_DOWNLOAD}">下载离线 App</a>
+      ${IN_APP ? `<button type="button" class="app-download sheet-app js-check-update">检查更新</button>` : `<a class="app-download sheet-app" href="${APP_DOWNLOAD}">下载离线 App</a>`}
       <div class="mobile-sheet-grid">${more.map((x) =>
         `<a href="${x.href}"${current(x.href) ? ' class="on" aria-current="page"' : ""}>${x.label}</a>`
       ).join("")}</div>
@@ -120,6 +142,13 @@
     </div>`;
     document.body.appendChild(nav);
     document.body.appendChild(sheet);
+    sheet.querySelectorAll(".js-check-update").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (window.WikiApp && typeof window.WikiApp.checkForUpdates === "function") {
+          window.WikiApp.checkForUpdates();
+        }
+      });
+    });
     const moreBtn = nav.querySelector(".mn-more");
     const closeSheet = () => {
       sheet.hidden = true;

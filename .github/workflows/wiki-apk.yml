@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.39"
-      TAG: "v0.8.39"
-      MIN_APP_VERSION: "1.8.1"
+      VERSION: "0.8.40"
+      TAG: "v0.8.40"
+      MIN_APP_VERSION: "1.8.4"
       CHANGELOG: |
-        清空存档改为页面内确认，安装包里可以生效
-        本地存档改为加密保存
-        站点 0.8.39，App 1.8.3
+        终结技视频统一到 media/ultimate，离线页可播放
+        App 内隐藏下载按钮，新增检查更新
+        站点 0.8.40，App 1.8.4
     steps:
       - uses: actions/checkout@v4
 
@@ -38,9 +38,9 @@ jobs:
 
       - name: Fetch app-local ultimate videos
         run: |
-          mkdir -p site/media/ultimate
+          mkdir -p media/ultimate
           curl -L --fail --retry 3 -o /tmp/ultimate-videos.zip "https://github.com/${GITHUB_REPOSITORY}/releases/download/v0.8.30/ultimate-videos.zip"
-          unzip -oq /tmp/ultimate-videos.zip -d site/media/ultimate
+          unzip -oq /tmp/ultimate-videos.zip -d media/ultimate
 
       - name: Build site manifest
         run: |
