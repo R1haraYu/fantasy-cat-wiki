@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.41"
-      TAG: "v0.8.41"
+      VERSION: "0.8.42"
+      TAG: "v0.8.42"
       MIN_APP_VERSION: "0.8.41"
       CHANGELOG: |
-        站点与 App 版本号统一为 0.8.41
-        已安装的 App 使用差异更新，不必重装
-        站点 0.8.41，App 0.8.41
+        修复抽卡成片路径与提前退出，动画可播完整
+        已安装的 App 走差异更新，不必重装
+        站点 0.8.42，最低 App 0.8.41
     steps:
       - uses: actions/checkout@v4
 

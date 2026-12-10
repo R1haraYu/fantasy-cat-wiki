@@ -1024,6 +1024,23 @@
       if (event.key === "Escape") finish();
     }
 
+    function videoCandidates(item) {
+      const primary = (item && item.video) || "";
+      const name = primary.split("/").pop() || "";
+      const list = [];
+      const push = (value) => {
+        if (value && !list.includes(value)) list.push(value);
+      };
+      if (name) {
+        // 旧安装包片子在 gacha/media/ultimate，优先这一条，避免先 404 再跳过。
+        push("media/ultimate/" + name);
+        // 新安装包片子在站点根 media/ultimate。
+        push("../media/ultimate/" + name);
+      }
+      push(primary);
+      return list;
+    }
+
     function showVoice(item, next) {
       if (finished) return;
       const shown = cinDisplay(item);
@@ -1049,20 +1066,30 @@
         }
         next();
       };
+      // 台词阶段预加载视频，减少切到成片时卡顿。
+      const preload = document.createElement("video");
+      preload.preload = "auto";
+      preload.muted = true;
+      preload.setAttribute("playsinline", "");
+      const candidates = videoCandidates(item);
+      if (candidates[0]) preload.src = candidates[0];
       if (item.voice) {
         audio = new Audio(item.voice);
         audio.volume = 0.95;
         audio.onended = () => {
+          clearTimer();
           timer = setTimeout(go, 380);
         };
         audio.play().catch(() => {});
         const schedule = (duration) => {
+          clearTimer();
           const ms = Math.min(7000, Math.max(2600, (isFinite(duration) && duration > 0 ? duration : 4) * 1000 + 350));
           timer = setTimeout(go, ms);
         };
         audio.onloadedmetadata = () => schedule(audio.duration);
         schedule(4.2);
       } else {
+        clearTimer();
         timer = setTimeout(go, 2100);
       }
     }
@@ -1075,10 +1102,22 @@
         <div class="cin-video-load">LOADING · 终结技</div>`;
       video = stage.querySelector("video");
       const load = stage.querySelector(".cin-video-load");
+      const candidates = videoCandidates(item);
+      let candidateIndex = 0;
       let advanced = false;
+      let started = false;
+      let lastProgressAt = 0;
+      let lastProgressTime = 0;
+      let progressTimer = null;
+      const stopProgressWatch = () => {
+        if (progressTimer) clearInterval(progressTimer);
+        progressTimer = null;
+      };
       const go = () => {
         if (advanced || finished) return;
         advanced = true;
+        clearTimer();
+        stopProgressWatch();
         if (video) {
           video.pause();
           video.onended = null;
@@ -1089,17 +1128,86 @@
         }
         next();
       };
+      const tryPlay = () => {
+        if (!video || advanced || finished) return;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (!video || advanced || finished) return;
+            video.muted = true;
+            video.play().catch(() => {});
+          });
+        }
+      };
+      const armLoadWatchdog = () => {
+        clearTimer();
+        // 只看守“一直进不了 playing”；已经开播后交给 ended，不再按时长强行掐断。
+        timer = setTimeout(() => {
+          if (advanced || finished || started) return;
+          tryNextSource();
+        }, 8000);
+      };
+      const tryNextSource = () => {
+        if (!video || advanced || finished) return;
+        if (candidateIndex >= candidates.length) {
+          clearTimer();
+          timer = setTimeout(go, 400);
+          return;
+        }
+        const src = candidates[candidateIndex++];
+        video.src = src;
+        armLoadWatchdog();
+        tryPlay();
+      };
+      const armProgressWatch = () => {
+        stopProgressWatch();
+        lastProgressAt = Date.now();
+        lastProgressTime = video ? video.currentTime : 0;
+        progressTimer = setInterval(() => {
+          if (advanced || finished || !video) {
+            stopProgressWatch();
+            return;
+          }
+          if (!started || video.ended) return;
+          const now = Date.now();
+          const ct = video.currentTime || 0;
+          if (ct > lastProgressTime + 0.05) {
+            lastProgressTime = ct;
+            lastProgressAt = now;
+            return;
+          }
+          tryPlay();
+          // 开播后进度卡住超过 8 秒再结束，避免一直停在半截。
+          if (now - lastProgressAt > 8000) go();
+        }, 500);
+      };
       video.addEventListener("playing", () => {
+        started = true;
+        clearTimer();
         if (load) load.remove();
+        armProgressWatch();
+      });
+      video.addEventListener("pause", () => {
+        if (!video || advanced || finished || video.ended) return;
+        tryPlay();
+      });
+      video.addEventListener("waiting", () => {
+        if (!video || advanced || finished) return;
+        tryPlay();
+      });
+      video.addEventListener("stalled", () => {
+        if (!video || advanced || finished) return;
+        tryPlay();
       });
       video.addEventListener("ended", go);
-      video.addEventListener("error", () => setTimeout(go, 500));
-      video.src = item.video;
-      video.volume = 0.95;
-      video.play().catch(() => {
-        video.muted = true;
-        video.play().catch(() => setTimeout(go, 900));
+      video.addEventListener("error", () => {
+        if (advanced || finished) return;
+        // 播到中途的瞬时错误不立刻结束；换源或等 ended。
+        if (started) return;
+        tryNextSource();
       });
+      video.volume = 0.95;
+      tryNextSource();
     }
 
     function nextItem() {
