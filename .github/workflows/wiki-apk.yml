@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.40"
-      TAG: "v0.8.40"
-      MIN_APP_VERSION: "1.8.4"
+      VERSION: "0.8.41"
+      TAG: "v0.8.41"
+      MIN_APP_VERSION: "0.8.41"
       CHANGELOG: |
-        终结技视频统一到 media/ultimate，离线页可播放
-        App 内隐藏下载按钮，新增检查更新
-        站点 0.8.40，App 1.8.4
+        站点与 App 版本号统一为 0.8.41
+        已安装的 App 使用差异更新，不必重装
+        站点 0.8.41，App 0.8.41
     steps:
       - uses: actions/checkout@v4
 
