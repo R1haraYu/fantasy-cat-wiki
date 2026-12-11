@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.42"
-      TAG: "v0.8.42"
+      VERSION: "0.8.43"
+      TAG: "v0.8.43"
       MIN_APP_VERSION: "0.8.41"
       CHANGELOG: |
-        修复抽卡成片路径与提前退出，动画可播完整
-        已安装的 App 走差异更新，不必重装
-        站点 0.8.42，最低 App 0.8.41
+        系统页去掉卡池，新增贸易补给许可（日奖含清剿承包许可）
+        技能描述不再截断，筛选与侧栏按钮更易读
+        站点 0.8.43，最低 App 0.8.41
     steps:
       - uses: actions/checkout@v4
 

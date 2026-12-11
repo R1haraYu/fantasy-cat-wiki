@@ -207,10 +207,9 @@ body.v2 .timeline p {
   }
 
   .skill p {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+    display: block;
     white-space: normal;
+    overflow: visible;
     font-size: clamp(10px, 2.9vw, 12px);
     line-height: 1.55;
   }

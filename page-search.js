@@ -6,7 +6,7 @@ const countEl = document.getElementById("count");
 const typeFilterEl = document.getElementById("type-filter");
 let activeType = "";
 
-const TYPE_ORDER = ["角色", "技能", "装备", "装备词条", "道具", "怪物", "关卡", "地图", "剧情", "资料库", "任务", "系统", "卡池", "排行"];
+const TYPE_ORDER = ["角色", "技能", "装备", "装备词条", "道具", "怪物", "关卡", "地图", "剧情", "资料库", "任务", "系统", "排行"];
 
 function esc(text) {
   return String(text == null ? "" : text)

@@ -2,7 +2,7 @@ const SYSTEMS = window.SYSTEMS || {};
 const app = document.getElementById("app");
 const count = document.getElementById("count");
 
-const TABS = ["战令", "商店", "卡池", "养成", "竞技场", "家园", "雇员", "成就", "收藏"];
+const TABS = ["战令", "商店", "贸易补给", "养成", "竞技场", "家园", "雇员", "成就", "收藏"];
 
 function esc(text) {
   return String(text == null ? "" : text)
@@ -24,6 +24,14 @@ function fmt(n) {
 function itemChip(r) {
   if (!r) return "—";
   return `<span class="reward-chip">${r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(r.name || "")}</span>${r.amount ? `<em>×${esc(r.amount)}</em>` : ""}</span>`;
+}
+function rewardTile(r) {
+  if (!r) return "";
+  return `<div class="sys-reward-tile">
+    ${r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="sys-reward-fallback">${esc((r.name || "?").slice(0, 1))}</span>`}
+    <b>${esc(r.name || "")}</b>
+    <em>×${esc(fmt(r.amount) || 1)}</em>
+  </div>`;
 }
 function chips(list) {
   if (!list || !list.length) return "—";
@@ -78,17 +86,46 @@ function renderShop() {
     + panel("贸易战争战斗奖励", `<p class="card-meta">基础奖励 ${itemChip(tw["基础奖励"])}。系数 ${esc(scales)}。</p>${table(["积分", "奖励"], tiers)}`);
 }
 
-function renderGacha() {
-  const pools = window.GACHA_POOLS || [];
-  const rows = pools.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td></tr>`).join("");
-  return panel("祈望卡池", table(["卡池", "类型"], rows),
-    "当前规则表只提供卡池名称，没有公开单抽概率、保底与开放时间；这些内容请以游戏内公告为准。常驻池、新手池与角色活动池分开列出，不要混淆。");
+function renderTradeSupply() {
+  const s = SYSTEMS.subscription || {};
+  const purchase = (s.purchase || []).map(rewardTile).join("");
+  const daily = (s.daily || []).map(rewardTile).join("");
+  const extra = s.extra ? rewardTile(s.extra) : "";
+  return `
+  <section class="sys-feature">
+    <div class="sys-feature-hero">
+      <div class="sys-feature-art">${s.icon ? `<img src="${esc(s.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div class="sys-feature-copy">
+        <p class="sys-feature-kicker">MONTHLY SUPPLY</p>
+        <h2>${esc(s.name || "贸易补给许可")}</h2>
+        <div class="sys-feature-tags">
+          <span>周期 ${esc(fmt(s.cycleDays) || 30)} 天</span>
+          <span>最长 ${esc(fmt(s.maxDays) || 180)} 天</span>
+          <span>第 ${esc(fmt(s.extraDay) || 15)} 日额外</span>
+        </div>
+      </div>
+    </div>
+    <div class="sys-feature-grid">
+      <article class="sys-feature-block">
+        <h3>购买即得</h3>
+        <div class="sys-reward-row">${purchase || "—"}</div>
+      </article>
+      <article class="sys-feature-block">
+        <h3>每日补给</h3>
+        <div class="sys-reward-row">${daily || "—"}</div>
+      </article>
+      <article class="sys-feature-block sys-feature-block-wide">
+        <h3>第 ${esc(fmt(s.extraDay) || 15)} 日额外</h3>
+        <div class="sys-reward-row">${extra || "—"}</div>
+      </article>
+    </div>
+  </section>`;
 }
 
 function renderGrowth() {
   return panel("角色养成", `
     <ul class="kv-list">
-      <li><b>星级上限</b><span>每个角色最高 5 星；星级提升会提高基础生命、攻击、防御、精神与速度。</span></li>
+      <li><b>星级上限</b><span>每个角色最高 5 星；星级提升会提高基础生命、攻击、防御与精神。</span></li>
       <li><b>升星材料</b><span>角色使用自己的专属梦境水晶，不是通用碎片；具体每星级消耗数量以游戏内界面为准。</span></li>
       <li><b>稀有度</b><span>角色初始稀有度分为 N / R / SR / SSR；目前规则表只为艾琳娜、奈亚配置了稀有度突破材料，其余角色暂未配置。</span></li>
       <li><b>查看角色</b><span>进入角色详情可以查看当前面板、技能、皮肤与 Q版；排行榜使用 80 级 0 星模型。</span></li>
@@ -187,13 +224,14 @@ function renderCollection() {
 }
 
 const RENDER = {
-  "战令": renderBattlePass, "商店": renderShop, "卡池": renderGacha, "养成": renderGrowth,
+  "战令": renderBattlePass, "商店": renderShop, "贸易补给": renderTradeSupply, "养成": renderGrowth,
   "竞技场": renderArena, "家园": renderHome, "雇员": renderLabor,
   "成就": renderAchievements, "收藏": renderCollection,
 };
 
 function currentTab() {
   const key = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
+  if (key === "卡池") return "贸易补给";
   return RENDER[key] ? key : "战令";
 }
 
@@ -202,8 +240,7 @@ function render() {
   count.textContent = "玩法系统";
   app.innerHTML = `
     <h1 class="page-title">玩法系统</h1>
-    <p class="lead">战令、商店、卡池、养成、竞技场、家园、雇员、成就与收藏等系统资料。</p>
-    <div class="sys-tabs">${TABS.map((name) => `<a class="tab ${name === tab ? "on" : ""}" href="#${encodeURIComponent(name)}">${esc(name)}</a>`).join("")}</div>
+    <div class="sys-tabs" role="tablist">${TABS.map((name) => `<a class="tab ${name === tab ? "on" : ""}" href="#${encodeURIComponent(name)}" role="tab" aria-selected="${name === tab ? "true" : "false"}">${esc(name)}</a>`).join("")}</div>
     <div id="sys-body">${RENDER[tab]()}</div>`;
   window.scrollTo(0, 0);
 }

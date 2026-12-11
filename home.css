@@ -637,7 +637,7 @@ a { color: inherit; }
   background: rgba(255, 253, 248, .9);
   color: var(--pv-ink);
   padding: 0 9px;
-  font: 11px/1 var(--v2-sans, sans-serif);
+  font: 11px/1.25 var(--v2-sans, sans-serif);
 }
 .pv-filter input:focus,
 .pv-filter select:focus { outline: none; border-color: rgba(200, 161, 94, .7); }
@@ -649,7 +649,8 @@ a { color: inherit; }
   background: var(--pv-green);
   color: #fff8e9;
   padding: 0 13px;
-  font: 10px/1 var(--v2-sans, sans-serif);
+  font: 12px/1.2 var(--v2-sans, sans-serif);
+  white-space: nowrap;
   cursor: pointer;
 }
 .pv-char-index {
