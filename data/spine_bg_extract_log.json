@@ -1,0 +1,173 @@
+[
+  {
+    "base": "SK_Avatar_BottleGirl_L1_BG",
+    "status": "ok",
+    "skel": 151115,
+    "atlas": "SK_Avatar_BottleGirl_L1_BG.atlas.bytes",
+    "png": 988466
+  },
+  {
+    "base": "SK_Avatar_BottleGirl_L2_BG",
+    "status": "ok",
+    "skel": 164395,
+    "atlas": "SK_Avatar_BottleGirl_L2_BG.atlas.bytes",
+    "png": 1015124
+  },
+  {
+    "base": "SK_Avatar_Cheshire_L2_BG",
+    "status": "ok",
+    "skel": 197102,
+    "atlas": "SK_Avatar_Cheshire_L2_BG.atlas.bytes",
+    "png": 3253967
+  },
+  {
+    "base": "SK_Avatar_DollGirl_L2_BG",
+    "status": "ok",
+    "skel": 40501,
+    "atlas": "SK_Avatar_DollGirl_L2_BG.atlas.bytes",
+    "png": 1010809
+  },
+  {
+    "base": "SK_Avatar_FoxGirl_L1_BG",
+    "status": "ok",
+    "skel": 30738,
+    "atlas": "SK_Avatar_FoxGirl_L1_BG.atlas.bytes",
+    "png": 631285
+  },
+  {
+    "base": "SK_Avatar_FoxGirl_L2_BG",
+    "status": "ok",
+    "skel": 44653,
+    "atlas": "SK_Avatar_FoxGirl_L2_BG.atlas.bytes",
+    "png": 2626586
+  },
+  {
+    "base": "SK_Avatar_Freya_L1_BG",
+    "status": "ok",
+    "skel": 48758,
+    "atlas": "SK_Avatar_Freya_L1_BG.atlas.bytes",
+    "png": 2235633
+  },
+  {
+    "base": "SK_Avatar_Freya_L2_BG",
+    "status": "ok",
+    "note": "shared atlas with main model"
+  },
+  {
+    "base": "SK_Avatar_Heroine_L3_BG",
+    "status": "ok",
+    "skel": 142952,
+    "atlas": "SK_Avatar_Heroine_L3_BG.atlas.bytes",
+    "png": 3036476
+  },
+  {
+    "base": "SK_Avatar_Heroine_Skin_01_BG",
+    "status": "ok",
+    "skel": 196848,
+    "atlas": "SK_Avatar_Heroine_Skin_01_BG.atlas.bytes",
+    "png": 3712322
+  },
+  {
+    "base": "SK_Avatar_Holle_L1_BG",
+    "status": "ok",
+    "skel": 19458,
+    "atlas": "SK_Avatar_Holle_L1_BG.atlas.bytes",
+    "png": 2716998
+  },
+  {
+    "base": "SK_Avatar_Holle_L2_BG",
+    "status": "ok",
+    "skel": 33726,
+    "atlas": "SK_Avatar_Holle_L2_BG.atlas.bytes",
+    "png": 3030981
+  },
+  {
+    "base": "SK_Avatar_Jupiter_L1_BG",
+    "status": "ok",
+    "skel": 41897,
+    "atlas": "SK_Avatar_Jupiter_L1_BG.atlas.bytes",
+    "png": 385562
+  },
+  {
+    "base": "SK_Avatar_Jupiter_L2_BG",
+    "status": "ok",
+    "skel": 52694,
+    "atlas": "SK_Avatar_Jupiter_L2_BG.atlas.bytes",
+    "png": 1365660
+  },
+  {
+    "base": "SK_Avatar_Maeve_L2_BG",
+    "status": "ok",
+    "skel": 29382,
+    "atlas": "SK_Avatar_Maeve_L2_BG.atlas.bytes",
+    "png": 1513750
+  },
+  {
+    "base": "SK_Avatar_Penguin_L1_BG",
+    "status": "ok",
+    "skel": 44399,
+    "atlas": "SK_Avatar_Penguin_L1_BG.atlas.bytes",
+    "png": 657455
+  },
+  {
+    "base": "SK_Avatar_Penguin_L2_BG",
+    "status": "ok",
+    "skel": 65548,
+    "atlas": "SK_Avatar_Penguin_L2_BG.atlas.bytes",
+    "png": 791342
+  },
+  {
+    "base": "SK_Avatar_PrincessPea_L1_BG",
+    "status": "ok",
+    "skel": 21705,
+    "atlas": "SK_Avatar_PrincessPea_L1_BG.atlas.bytes",
+    "png": 727081
+  },
+  {
+    "base": "SK_Avatar_PrincessPea_L2_BG",
+    "status": "ok",
+    "skel": 30452,
+    "atlas": "SK_Avatar_PrincessPea_L2_BG.atlas.bytes",
+    "png": 2121403
+  },
+  {
+    "base": "SK_Avatar_RedHatOmega_L1_BG",
+    "status": "ok",
+    "note": "shared atlas with main model"
+  },
+  {
+    "base": "SK_Avatar_RedHatOmega_L2_BG",
+    "status": "ok",
+    "skel": 742,
+    "atlas": "SK_Avatar_RedHatOmega_L2_BG.atlas.bytes",
+    "png": 972782
+  },
+  {
+    "base": "SK_Avatar_SleepGirl_L1_BG",
+    "status": "ok",
+    "skel": 19403,
+    "atlas": "SK_Avatar_SleepGirl_L1_BG.atlas.bytes",
+    "png": 2446093
+  },
+  {
+    "base": "SK_Avatar_SleepGirl_L2_BG",
+    "status": "ok",
+    "skel": 56540,
+    "atlas": "SK_Avatar_SleepGirl_L2_BG.atlas.bytes",
+    "png": 2964432
+  },
+  {
+    "base": "SK_Avatar_SnowWhite_L2_BG",
+    "status": "ok",
+    "skel": 2660,
+    "atlas": "SK_Avatar_SnowWhite_L2_BG.atlas.bytes",
+    "png": 2945577
+  },
+  {
+    "base": "SK_Avatar_WolfGirl_Skin_01_bg",
+    "status": "ok",
+    "skel": 13823,
+    "atlas": "SK_Avatar_WolfGirl_Skin_01_bg.atlas.bytes",
+    "png": 2539236
+  }
+]

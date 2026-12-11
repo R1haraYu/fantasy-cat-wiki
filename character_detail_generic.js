@@ -231,8 +231,11 @@
   setTimeout(fitShowroom, 250);
 
   // Stage: every character/skin can use an extracted Spine full/mini model when available.
-  let fullPlayer = null, miniPlayer = null;
+  let fullPlayer = null, fullBgPlayer = null, miniPlayer = null;
+  let fullBgPlayers = [];
   let fullBase = '';
+  let fullBgBase = '';
+  let fullBgBases = [];
   let miniBase = '';
   let currentMode = 'full';
   const actionSelect = $('#actionSelect');
@@ -242,16 +245,56 @@
   function canSpine() { return !!(window.spine && typeof window.spine.SpinePlayer === 'function'); }
   const SPINE_ROOT = 'assets/spine/models/';
   function spinePath(base) { return base && base.indexOf('assets/') === 0 ? base : SPINE_ROOT + base + '/' + base; }
+  // Some showroom portraits composite separate companion skeletons
+  // (*_BG / *_book / *_frame). Resolve all matches from the extracted list.
+  function spineCompanionsFor(base) {
+    if (!base) return [];
+    const known = window.SPINE_BG_MODELS;
+    const has = Array.isArray(known)
+      ? (name) => known.indexOf(name) >= 0
+      : () => false;
+    const cands = [base + '_BG', base + '_bg', base + '_book', base + '_frame'];
+    if (/_character$/i.test(base)) {
+      const stem = base.replace(/_character$/i, '');
+      cands.push(stem + '_bg', stem + '_BG', stem + '_book', stem + '_frame');
+    }
+    const out = [];
+    const seen = new Set();
+    for (const name of cands) {
+      if (!has(name) || seen.has(name)) continue;
+      seen.add(name);
+      out.push(name);
+    }
+    return out;
+  }
+  function spineBgFor(base) {
+    return spineCompanionsFor(base)[0] || '';
+  }
   function applyModelSkin(player) {
     if (!player || !player.skeleton || !player.skeleton.data || player.__skinApplied) return;
     try {
-      const names = (player.skeleton.data.skins || []).map((s) => s.name);
-      // Game models use the full "normal" skin; the runtime defaults to an incomplete "default" skin.
-      const preferred = ['normal', 'default', 'hexie'].find((n) => names.includes(n));
-      if (preferred) {
-        player.skeleton.setSkinByName(preferred);
-        player.skeleton.setSlotsToSetupPose();
+      const data = player.skeleton.data;
+      const skins = data.skins || [];
+      if (!skins.length) { player.__skinApplied = true; return; }
+      // default / hexie / normal are partial overlays on the same skeleton.
+      // Picking only one (e.g. "normal") leaves setup slots that live solely in
+      // another overlay empty. Merge every skin so no layer is dropped.
+      const combined = new spine.Skin('wiki-combined');
+      const order = ['default', 'hexie', 'normal'];
+      const seen = new Set();
+      for (const name of order) {
+        const skin = data.findSkin(name);
+        if (!skin) continue;
+        combined.addSkin(skin);
+        seen.add(name);
       }
+      for (const skin of skins) {
+        if (seen.has(skin.name)) continue;
+        combined.addSkin(skin);
+        seen.add(skin.name);
+      }
+      player.skeleton.setSkin(combined);
+      player.skeleton.setSlotsToSetupPose();
       player.__skinApplied = true;
     } catch (e) {}
   }
@@ -351,6 +394,7 @@
       if (typeof player.play === 'function') player.play();
       const track = player.animationState && player.animationState.getCurrent(0);
       if (track) track.loop = true;
+      if (player === fullPlayer || fullBgPlayers.indexOf(player) >= 0) scheduleCompanionViewportSync();
       return true;
     } catch (e) { return false; }
   }
@@ -364,8 +408,83 @@
   function firstAnimation(player) {
     try {
       const names = player.skeleton.data.animations.map((a) => a.name);
-      return ['idle','idle_01','idle_02','idle_03','action_01','move','run'].find((n) => names.includes(n)) || names[0];
+      return ['idle','Idle','idle_01','idle_02','idle_03','action_01','move','run'].find((n) => names.includes(n)) || names[0];
     } catch (e) { return null; }
+  }
+  function animViewport(player) {
+    const name = firstAnimation(player);
+    if (!name || !player.calculateAnimationViewport) return null;
+    const anim = player.skeleton.data.findAnimation(name);
+    if (!anim) return null;
+    const vp = {};
+    player.calculateAnimationViewport(anim, vp);
+    return validViewport(vp) ? vp : null;
+  }
+  function unionViewport(a, b) {
+    const minX = Math.min(a.x, b.x);
+    const minY = Math.min(a.y, b.y);
+    const maxX = Math.max(a.x + a.width, b.x + b.width);
+    const maxY = Math.max(a.y + a.height, b.y + b.height);
+    return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+  }
+  function applySharedViewport(player, shared) {
+    if (!player || !player.config) return;
+    player.config.viewport = Object.assign({}, player.config.viewport || {}, shared);
+    const name = firstAnimation(player);
+    if (!name) return;
+    try {
+      player.setAnimation(name, true);
+      if (typeof player.play === 'function') player.play();
+      const track = player.animationState && player.animationState.getCurrent(0);
+      if (track) track.loop = true;
+      if (typeof player.drawFrame === 'function') player.drawFrame(true);
+    } catch (e) {}
+  }
+  function resetAutoViewport(player) {
+    if (!player || !player.config || !player.config.viewport) return;
+    const vp = player.config.viewport;
+    delete vp.x; delete vp.y; delete vp.width; delete vp.height;
+    const name = firstAnimation(player);
+    if (!name) return;
+    try {
+      player.setAnimation(name, true);
+      if (typeof player.play === 'function') player.play();
+    } catch (e) {}
+  }
+  // Main + *_BG companions share one world space in-game. SpinePlayer otherwise
+  // auto-fits each skeleton independently, so dolls end up at the wrong scale.
+  function maybeSyncCompanionViewport(force) {
+    if (!fullPlayer || !fullPlayer.skeleton || !fullPlayer.__skinApplied) return false;
+    const comps = fullBgPlayers.filter((p) => p && p.skeleton && p.__skinApplied);
+    if (!comps.length) return false;
+    const key = fullBase + '|' + fullBgBases.join('+');
+    if (!force && fullPlayer.__viewportSynced === key) return true;
+    const vpMain = animViewport(fullPlayer);
+    if (!vpMain) return false;
+    let sharedVp = vpMain;
+    for (const p of comps) {
+      const vp = animViewport(p);
+      if (!vp) return false;
+      sharedVp = unionViewport(sharedVp, vp);
+    }
+    const shared = Object.assign(sharedVp, {
+      padLeft: '6%', padRight: '6%', padTop: '6%', padBottom: '6%',
+      transitionTime: 0,
+      animations: {}
+    });
+    applySharedViewport(fullPlayer, shared);
+    for (const p of comps) applySharedViewport(p, shared);
+    fullPlayer.__viewportSynced = key;
+    return true;
+  }
+  function scheduleCompanionViewportSync() {
+    let tries = 0;
+    const tick = () => {
+      if (maybeSyncCompanionViewport(tries > 0)) return;
+      if (++tries > 20) return;
+      setTimeout(tick, 200);
+    };
+    setTimeout(tick, 50);
   }
   function applyStageLayout(player, base) {
     if (!player || !player.canvas) return;
@@ -378,10 +497,73 @@
     if (!cfg) { player.canvas.style.transform = ''; return; }
     player.canvas.style.transform = 'translate(' + cfg.dx + '%, ' + cfg.dy + '%) scale(' + cfg.s + ')';
   }
+  function clearFullBg() {
+    for (const p of fullBgPlayers) disposePlayer(p);
+    fullBgPlayers = [];
+    fullBgPlayer = null;
+    fullBgBase = '';
+    fullBgBases = [];
+    const bg = $('#spine-full-bg');
+    if (bg) { bg.innerHTML = ''; bg.hidden = true; }
+    if (window.__charPlayers) {
+      delete window.__charPlayers.fullBg;
+      delete window.__charPlayers.fullBgs;
+    }
+    if (fullPlayer) {
+      fullPlayer.__viewportSynced = '';
+      resetAutoViewport(fullPlayer);
+    }
+  }
+  function createFullBg(base) {
+    const box = $('#spine-full-bg');
+    if (!box) return false;
+    const comps = spineCompanionsFor(base);
+    if (!comps.length || !canSpine()) { clearFullBg(); return false; }
+    if (fullBgBases.join('|') === comps.join('|') && fullBgPlayers.length === comps.length) {
+      box.hidden = false;
+      return true;
+    }
+    for (const p of fullBgPlayers) disposePlayer(p);
+    fullBgPlayers = [];
+    fullBgPlayer = null;
+    fullBgBase = '';
+    fullBgBases = [];
+    box.innerHTML = '';
+    try {
+      comps.forEach((comp, idx) => {
+        const id = 'spine-full-bg-' + idx;
+        const host = document.createElement('div');
+        host.id = id;
+        host.className = 'spine-companion-layer';
+        host.style.cssText = 'position:absolute;inset:0;';
+        box.appendChild(host);
+        const player = new window.spine.SpinePlayer(id, {
+          skelUrl: spinePath(comp) + '.skel', atlasUrl: spinePath(comp) + '.atlas',
+          showControls: false, premultipliedAlpha: false, backgroundColor: '#00000000',
+          alpha: true, width: 640, height: 1024
+        });
+        applyStageLayout(player, base);
+        fullBgPlayers.push(player);
+        waitAndLoop(player);
+      });
+      fullBgBases = comps.slice();
+      fullBgBase = comps[0];
+      fullBgPlayer = fullBgPlayers[0] || null;
+      box.hidden = false;
+      window.__charPlayers = window.__charPlayers || {};
+      window.__charPlayers.fullBg = fullBgPlayer;
+      window.__charPlayers.fullBgs = fullBgPlayers.slice();
+      return true;
+    } catch (e) {
+      console.warn('Spine full companions failed', comps, e);
+      clearFullBg();
+      return false;
+    }
+  }
   function createFull(base) {
     const box = $('#spine-full'); if (!box) return false;
     disposePlayer(fullPlayer); fullPlayer = null; box.innerHTML = '';
-    if (!base || !canSpine()) return false;
+    if (!base || !canSpine()) { clearFullBg(); return false; }
     try {
       fullPlayer = new window.spine.SpinePlayer('spine-full', {
         skelUrl: spinePath(base) + '.skel', atlasUrl: spinePath(base) + '.atlas',
@@ -392,8 +574,9 @@
       applyStageLayout(fullPlayer, base);
       window.__charPlayers = window.__charPlayers || {}; window.__charPlayers.full = fullPlayer;
       waitAndLoop(fullPlayer);
+      createFullBg(base);
       return true;
-    } catch (e) { console.warn('Spine full failed', base, e); fullPlayer = null; return false; }
+    } catch (e) { console.warn('Spine full failed', base, e); fullPlayer = null; clearFullBg(); return false; }
   }
   function createMini(base) {
     const box = $('#spine-mini'); if (!box) return false;
@@ -442,6 +625,7 @@
       if (miniBase !== mini || !miniPlayer) createMini(mini);
       $('#spine-mini').hidden = false;
       $('#spine-full').hidden = true; $('#spine-full-l2').hidden = true;
+      clearFullBg();
       $('#charStatic').hidden = true; note.hidden = true;
       $('#actions').hidden = false;
       $('#stageLive').textContent = 'SPINE / Q版';
@@ -452,14 +636,17 @@
     $('#spine-mini').hidden = true;
     if (hasFull) {
       if (fullBase !== full || !fullPlayer) createFull(full);
+      else createFullBg(full);
       if (fullPlayer) {
         $('#spine-full').hidden = false; $('#spine-full-l2').hidden = true;
+        if ($('#spine-full-bg')) $('#spine-full-bg').hidden = !fullBgPlayer;
         $('#charStatic').hidden = true; note.hidden = true;
         $('#stageLive').textContent = 'SPINE / LIVE 2D';
         return;
       }
     }
     $('#spine-full').hidden = true; $('#spine-full-l2').hidden = true;
+    clearFullBg();
     $('#charStatic').hidden = true; note.hidden = false;
     const art = skin.art || skin.avatar || skin.bust;
     if (art) { note.hidden = true; $('#charStatic').hidden = false; setImg($('#charStatic'), art); $('#stageLive').textContent = 'STATIC'; }

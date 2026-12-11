@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: "0.8.43"
-      TAG: "v0.8.43"
+      VERSION: "0.8.44"
+      TAG: "v0.8.44"
       MIN_APP_VERSION: "0.8.41"
       CHANGELOG: |
-        系统页去掉卡池，新增贸易补给许可（日奖含清剿承包许可）
-        技能描述不再截断，筛选与侧栏按钮更易读
-        站点 0.8.43，最低 App 0.8.41
+        角色立绘合并 default/hexie/normal，避免漏层
+        接入 *_BG/*_book/*_frame 伴生骨架，并与主模型统一视口比例
+        站点 0.8.44，最低 App 0.8.41
     steps:
       - uses: actions/checkout@v4
 
