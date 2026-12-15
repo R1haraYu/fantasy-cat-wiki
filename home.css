@@ -39,7 +39,7 @@ a { color: inherit; }
   min-height: 66px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
 }
 .pv-brand {
   display: flex;
@@ -70,12 +70,12 @@ a { color: inherit; }
 .pv-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
   flex: 1;
 }
 .pv-nav a {
-  padding: 8px 9px;
+  padding: 7px 7px;
   border-radius: 7px;
   color: rgba(248, 240, 223, .72);
   text-decoration: none;
@@ -88,7 +88,7 @@ a { color: inherit; }
   flex: none;
   display: flex;
   align-items: center;
-  width: 210px;
+  width: 180px;
   height: 34px;
   border: 1px solid rgba(234, 214, 173, .28);
   border-radius: 999px;
@@ -709,13 +709,20 @@ a { color: inherit; }
 
 /* ---------- mobile nav ---------- */
 .pv-mobile-nav { display: none; }
+/* The hero download CTA is the single mobile CTA; on desktop the header
+   actions slot carries the download entry instead. */
+body.v2 .app-download.app-download-hero { display: none; }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1080px) {
-  .pv-header-inner { gap: 14px; }
-  .pv-nav a { padding: 8px 6px; font-size: 11px; }
-  .pv-search { width: 170px; }
+@media (max-width: 1200px) {
+  .pv-header-inner { gap: 12px; }
+  .pv-nav { display: none; }
+  .pv-search { width: auto; flex: 1 1 auto; max-width: 260px; margin-left: auto; }
+  .pv-version { display: none; }
   .pv-char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1080px) {
+  .pv-header-inner { gap: 12px; }
 }
 @media (max-width: 900px) {
   .pv-hero { grid-template-columns: 1fr; }
@@ -741,6 +748,8 @@ a { color: inherit; }
   .pv-nav { display: none; }
   .pv-search { width: auto; flex: 1; max-width: 180px; margin-left: auto; }
   .pv-version { display: none; }
+  .header-actions { display: none; }
+  body.v2 .app-download.app-download-hero { display: inline-flex; }
   .pv-page { padding: 16px 0 28px; }
   .pv-hero { min-height: 0; border-radius: 18px; }
   .pv-hero-copy { padding: 26px 20px 20px; }

@@ -3,7 +3,8 @@ const META = window.SITE_META || {};
 const app = document.getElementById("app");
 const count = document.getElementById("count");
 
-const state = { q: "", type: "", element: "", appear: "" };
+const PAGE_SIZE = 40;
+const state = { q: "", type: "", element: "", appear: "", limit: PAGE_SIZE };
 state.q = new URLSearchParams(location.search).get("q") || "";
 
 function esc(text) {
@@ -35,7 +36,7 @@ function monsterCard(m) {
     ? (Math.min(...levels) === Math.max(...levels) ? `等级 ${Math.min(...levels)}` : `Lv.${Math.min(...levels)}~${Math.max(...levels)}`)
     : `初始等级 ${esc(m.initialLevel)}`;
   return `<a class="index-card monster-card" href="#/${m.id}">
-    <span class="index-art"><img src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.remove()"></span>
+    <span class="index-art"><img src="${esc(m.icon)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
     <span class="index-name">${esc(m.name)}</span>
     <span class="index-sub">${esc(m.element)} · ${m.isBoss ? "首领" : levelLabel}</span>
   </a>`;
@@ -43,9 +44,9 @@ function monsterCard(m) {
 
 const APPEAR_KINDS = ["主线", "困难", "支线", "活动", "冒险者委托"];
 
-function renderList() {
+function filteredRows() {
   const q = state.q.trim();
-  const rows = MONSTERS.filter((m) => {
+  return MONSTERS.filter((m) => {
     if (state.type === "boss" && !m.isBoss) return false;
     if (state.type === "normal" && m.isBoss) return false;
     if (state.element && m.element !== state.element) return false;
@@ -53,7 +54,37 @@ function renderList() {
     if (!q) return true;
     return `${m.name} ${m.element}`.includes(q);
   });
+}
+
+// Renders only the grid + "load more" footer so typing in the search box does
+// not rebuild (and blur) the toolbar. Initial page weight = PAGE_SIZE cards.
+function updateGrid() {
+  const rows = filteredRows();
+  const visible = rows.slice(0, state.limit);
+  const grid = document.getElementById("monster-grid");
+  const more = document.getElementById("monster-more");
+  if (!grid || !more) return;
   count.textContent = `${rows.length} 种怪物`;
+  grid.innerHTML = visible.length
+    ? visible.map(monsterCard).join("")
+    : `<p class="empty">没有符合条件的怪物，试试清空筛选。</p>`;
+  const remaining = rows.length - visible.length;
+  more.innerHTML = remaining > 0
+    ? `<p class="load-more-note" id="loadMoreNote">已显示 ${visible.length} / ${rows.length} 种</p><button type="button" class="load-more" id="loadMore">加载更多（还有 ${remaining} 种）</button>`
+    : (rows.length ? `<p class="load-more-note" id="loadMoreNote">已显示全部 ${rows.length} 种怪物</p>` : "");
+  const btn = document.getElementById("loadMore");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      state.limit += PAGE_SIZE;
+      updateGrid();
+      const next = document.getElementById("loadMore");
+      if (next) next.focus();
+      else if (document.getElementById("loadMoreNote")) document.getElementById("loadMoreNote").setAttribute("tabindex", "-1");
+    });
+  }
+}
+
+function renderList() {
   const options = (values, current, label = "全部") =>
     `<option value="">${label}</option>` + values.map((v) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(v)}</option>`).join("");
   const elements = [...new Set(MONSTERS.map((m) => m.element))];
@@ -62,15 +93,21 @@ function renderList() {
     <p class="lead">收录 ${MONSTERS.length} 种在游戏表中实际出现过的怪物，展示属性、技能与出现地点。怪物立绘由游戏内 Spine 模型渲染，非官方 2D 原画。</p>
     <div class="toolbar">
       <label>搜索<input id="f-q" value="${esc(state.q)}" placeholder="名称 / 代号" autocomplete="off"></label>
-      <label>类型<select id="f-type">${options([["boss", "首领"], ["normal", "普通"]].map((x) => x[1]), state.type === "boss" ? "首领" : state.type === "normal" ? "普通" : "")}</select></label>
+      <label>类型<select id="f-type">
+        <option value="" ${state.type === "" ? "selected" : ""}>全部</option>
+        <option value="boss" ${state.type === "boss" ? "selected" : ""}>首领</option>
+        <option value="normal" ${state.type === "normal" ? "selected" : ""}>普通</option>
+      </select></label>
       <label>属性<select id="f-el">${options(elements, state.element)}</select></label>
       <label>出现于<select id="f-appear">${options(APPEAR_KINDS, state.appear)}</select></label>
     </div>
-    <section class="index-grid">${rows.map(monsterCard).join("") || `<p class="empty"></p>`}</section>`;
-  document.getElementById("f-q").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
-  document.getElementById("f-type").addEventListener("change", (e) => { state.type = e.target.value; renderList(); });
-  document.getElementById("f-el").addEventListener("change", (e) => { state.element = e.target.value; renderList(); });
-  document.getElementById("f-appear").addEventListener("change", (e) => { state.appear = e.target.value; renderList(); });
+    <section class="index-grid" id="monster-grid" aria-live="polite"></section>
+    <div class="load-more-wrap" id="monster-more"></div>`;
+  document.getElementById("f-q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = PAGE_SIZE; updateGrid(); });
+  document.getElementById("f-type").addEventListener("change", (e) => { state.type = e.target.value; state.limit = PAGE_SIZE; updateGrid(); });
+  document.getElementById("f-el").addEventListener("change", (e) => { state.element = e.target.value; state.limit = PAGE_SIZE; updateGrid(); });
+  document.getElementById("f-appear").addEventListener("change", (e) => { state.appear = e.target.value; state.limit = PAGE_SIZE; updateGrid(); });
+  updateGrid();
 }
 
 function appearanceList(m) {

@@ -3,15 +3,18 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "0.8.44";
+  const WIKI_VERSION = "1.9.0";
   const IN_APP = location.hostname === "appassets.androidplatform.net";
-  const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-debug.apk";
+  const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
-  document.querySelectorAll(".codex-nav a").forEach((a) => {
+  document.querySelectorAll(".codex-nav a, .pv-nav a").forEach((a) => {
     const href = (a.getAttribute("href") || "").split("?")[0].toLowerCase();
-    if (href === here) a.classList.add("on");
+    if (href === here) {
+      a.classList.add("on");
+      a.setAttribute("aria-current", "page");
+    }
   });
 
   // Add the gacha simulator to the desktop shell without editing every page.
@@ -44,18 +47,24 @@
     });
     return button;
   }
+  // Explicit header action slot: markup ships the download link + version, so
+  // there is no late layout shift and no wrapping injection. In the App shell
+  // the same slot is upgraded to the "检查更新" button.
   const headerHost = document.querySelector(".pv-header-inner, .topbar");
-  if (IN_APP && headerHost && !here.startsWith("character_detail") && !headerHost.querySelector(".app-update-header")) {
-    const button = makeUpdateButton("app-download app-update-header");
-    const version = headerHost.querySelector(".pv-version");
-    if (version) version.before(button);
-    else headerHost.appendChild(button);
-  }
-  if (!IN_APP && headerHost && !headerHost.querySelector(".app-download")) {
-    const link = makeAppDownload("app-download", "下载 App");
-    const version = headerHost.querySelector(".pv-version");
-    if (version) version.before(link);
-    else headerHost.appendChild(link);
+  if (headerHost) {
+    let slot = headerHost.querySelector(".header-actions");
+    if (!slot) {
+      slot = document.createElement("div");
+      slot.className = "header-actions";
+      headerHost.appendChild(slot);
+    }
+    const download = slot.querySelector(".app-download");
+    if (IN_APP) {
+      if (download && download.tagName === "A") download.replaceWith(makeUpdateButton("app-download app-update-header"));
+      else if (!slot.querySelector(".app-update-header")) slot.appendChild(makeUpdateButton("app-download app-update-header"));
+    } else if (!download) {
+      slot.appendChild(makeAppDownload("app-download", "下载 App"));
+    }
   }
   const sideActions = document.querySelector(".side-actions");
   if (IN_APP && sideActions && !sideActions.querySelector(".app-update-side")) {
@@ -72,13 +81,15 @@
     else hero.appendChild(link);
   }
 
-  const brand = document.querySelector(".topbar .brand, .side .brand");
-  if (brand && !brand.querySelector(".v2-version")) {
+  // Character detail keeps its own compact side bar; other shells render the
+  // version badge statically in .header-actions.
+  const sideBrand = document.querySelector(".side .brand");
+  if (sideBrand && !sideBrand.querySelector(".v2-version")) {
     const badge = document.createElement("span");
     badge.className = "v2-version";
     badge.textContent = WIKI_VERSION;
     badge.title = "Wiki Site " + WIKI_VERSION;
-    brand.appendChild(badge);
+    sideBrand.appendChild(badge);
   }
 
   document.title = document.title.replace(/\s*·\s*2\.0$/, "") + " · " + WIKI_VERSION;
@@ -97,9 +108,9 @@
   new MutationObserver(markLazyImages).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("load", markLazyImages, { once: true });
 
-  // Mobile bottom navigation. The desktop top navigation is hidden on phones;
-  // the last tab opens a sheet with the remaining pages, so no page is lost in
-  // a horizontally-clipped nav.
+  // Mobile bottom navigation. The desktop top navigation is hidden below the
+  // tablet breakpoint (1200px); the last tab opens a sheet with the remaining
+  // pages, so no page is lost in a horizontally-clipped nav.
   if (!here.startsWith("character_detail")) {
     document.body.classList.add("has-mobile-nav");
     const main = [
@@ -150,29 +161,64 @@
       });
     });
     const moreBtn = nav.querySelector(".mn-more");
-    const closeSheet = () => {
+    const sheetCard = sheet.querySelector(".mobile-sheet-card");
+    const backdrop = () => {
+      [...document.body.children].forEach((el) => {
+        if (el === nav || el === sheet) return;
+        if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+        el.inert = true;
+      });
+    };
+    const releaseBackdrop = () => {
+      [...document.body.children].forEach((el) => {
+        if (el === nav || el === sheet) return;
+        if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+        el.inert = false;
+      });
+    };
+    const focusables = () => [...sheetCard.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length);
+    const closeSheet = (restoreFocus = true) => {
+      if (sheet.hidden) return;
       sheet.hidden = true;
       moreBtn.setAttribute("aria-expanded", "false");
       document.body.classList.remove("sheet-open");
+      releaseBackdrop();
+      if (restoreFocus) moreBtn.focus();
     };
     const openSheet = () => {
       sheet.hidden = false;
       moreBtn.setAttribute("aria-expanded", "true");
       document.body.classList.add("sheet-open");
+      backdrop();
       const close = sheet.querySelector(".mobile-sheet-close");
       if (close) close.focus();
     };
     moreBtn.addEventListener("click", () => {
       if (sheet.hidden) openSheet();
-      else closeSheet();
+      else closeSheet(true);
     });
     sheet.addEventListener("click", (e) => {
-      if (e.target === sheet || e.target.closest(".mobile-sheet-close")) closeSheet();
+      if (e.target === sheet || e.target.closest(".mobile-sheet-close")) closeSheet(true);
+    });
+    sheetCard.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) return;
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !sheetCard.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !sheet.hidden) closeSheet();
+      if (e.key === "Escape" && !sheet.hidden) {
+        e.preventDefault();
+        closeSheet(true);
+      }
     });
   }
 
 })();
-

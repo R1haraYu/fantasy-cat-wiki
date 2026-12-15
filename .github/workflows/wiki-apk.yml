@@ -7,21 +7,26 @@ on:
       - "v*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
-      VERSION: "0.8.44"
-      TAG: "v0.8.44"
-      MIN_APP_VERSION: "0.8.41"
+      VERSION: "1.9.0"
+      TAG: "v1.9.0"
+      MIN_APP_VERSION: "1.9.0"
       CHANGELOG: |
-        角色立绘合并 default/hexie/normal，避免漏层
-        接入 *_BG/*_book/*_frame 伴生骨架，并与主模型统一视口比例
-        站点 0.8.44，最低 App 0.8.41
+        站点与 App 版本统一 1.9.0；全部资源本地化，离线可用
+        修复道具隐藏项、剧情说话人、技能图标、角色头像与搜索索引
+        修复导航/标题/CLS、抽卡无障碍与存档交互、搜索与角色详情体验
+        强化更新路径/资源边界/WebView 边界；固定 release 签名
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v4
         with:
@@ -36,18 +41,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch app-local ultimate videos
-        run: |
-          mkdir -p media/ultimate
-          curl -L --fail --retry 3 -o /tmp/ultimate-videos.zip "https://github.com/${GITHUB_REPOSITORY}/releases/download/v0.8.30/ultimate-videos.zip"
-          unzip -oq /tmp/ultimate-videos.zip -d media/ultimate
-
       - name: Build site manifest
         run: |
           python apk/tools/build_site_manifest.py \
             --site . \
             --version "${VERSION}" \
-            --exclude apk --exclude .github --exclude .git --exclude media/ultimate \
+            --exclude apk --exclude .github --exclude .git \
             --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --out apk/app/src/main/assets/site_manifest.json
 
@@ -56,25 +55,25 @@ jobs:
           gradle -p apk \
             -PwikiSiteDir=../.. \
             -PupdateManifestUrl="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/latest.json" \
-            assembleDebug
+            assembleRelease
 
       - name: Stage APK
         run: |
           mkdir -p build-release
-          cp apk/app/build/outputs/apk/debug/app-debug.apk build-release/app-debug.apk
+          cp apk/app/build/outputs/apk/release/app-release.apk build-release/app-release.apk
 
       - name: Build site zip + latest.json
         run: |
           python apk/tools/make_release.py \
             --site . \
             --version "${VERSION}" \
-            --exclude apk --exclude .github --exclude .git --exclude media/ultimate \
+            --exclude apk --exclude .github --exclude .git \
             --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
             --repo "${GITHUB_REPOSITORY}" \
             --tag "${TAG}" \
             --out build-release \
-            --apk build-release/app-debug.apk \
-            --apk-name app-debug.apk \
+            --apk build-release/app-release.apk \
+            --apk-name app-release.apk \
             --changelog "${CHANGELOG}" \
             --min-app-version "${MIN_APP_VERSION}"
 
@@ -91,7 +90,7 @@ jobs:
           body: |
             Offline wiki APK and hash-verified update package.
           files: |
-            build-release/app-debug.apk
+            build-release/app-release.apk
             build-release/wiki-site-${{ env.VERSION }}.zip
             build-release/site_manifest.json
             build-release/latest.json

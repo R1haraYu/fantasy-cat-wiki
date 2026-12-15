@@ -1678,7 +1678,7 @@ window.CHAR_EXTRA = {
     "rarity": 1,
     "unlockMethod": 0,
     "unlockParam": "",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.webp",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_00.webp",
     "bust": "img/bust/10035.webp",
     "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.webp"
    },
@@ -1780,7 +1780,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_DefSingle.webp",
    "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10012_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10012_00.webp"
   }
  },
  "10013": {
@@ -1838,7 +1838,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
    "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10013_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10013_00.webp"
   }
  },
  "10014": {
@@ -1896,7 +1896,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_DefRange.webp",
    "技能 B": "img/skill/T_Icon_Skill_AtkRange.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10014_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10014_00.webp"
   }
  },
  "10015": {
@@ -1954,7 +1954,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
    "技能 B": "img/skill/T_Icon_Skill_AtkSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10015_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10015_00.webp"
   }
  },
  "10016": {
@@ -2012,7 +2012,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
    "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10016_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10016_00.webp"
   }
  },
  "10025": {
@@ -2070,7 +2070,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_AtkRange.webp",
    "技能 B": "img/skill/T_Icon_Skill_BuffSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10025_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10025_00.webp"
   }
  },
  "10036": {
@@ -2128,7 +2128,7 @@ window.CHAR_EXTRA = {
   "skillIcons": {
    "技能 A": "img/skill/T_Icon_Skill_AtkSingle.webp",
    "技能 B": "img/skill/T_Icon_Skill_HealSingle.webp",
-   "终结技": "img/skill/T_Icon_Weapon_10011_00.webp"
+   "终结技": "img/weapon/T_Icon_Weapon_10011_00.webp"
   }
  }
 };

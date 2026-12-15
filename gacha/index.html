@@ -5,65 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>许愿档案 · 幻想之都的黑猫 Wiki</title>
 <meta name="description" content="幻想之都的黑猫 Wiki 抽卡模拟器：常规祈愿、图鉴、商店与存档。">
-<link rel="stylesheet" href="gacha.css?v=11">
+<link rel="stylesheet" href="gacha.css?v=12">
 </head>
 <body>
 <header class="gacha-header">
   <a class="brand" href="../index.html">
-    <img class="brand-logo" src="../img/brand/game_title.webp" alt="幻想之都的黑猫">
+    <img class="brand-logo" src="ui/brand-title-light.webp" width="108" height="32" alt="幻想之都的黑猫">
     <span class="brand-sub">许愿档案</span>
   </a>
   <div class="currency-row">
     <div class="currency wish">
       <img class="cur-icon" src="../img/item/T_Icon_Item_3001.webp" alt="">
-      <span>许愿结晶</span><b id="cur-wish">0</b>
+      <span class="sr-only">许愿结晶</span><b id="cur-wish">0</b>
     </div>
     <div class="currency morning">
       <img class="cur-icon" src="../img/item/T_Icon_Item_4002.webp" alt="">
-      <span>晨之水晶</span><b id="cur-morning">0</b>
+      <span class="sr-only">晨之水晶</span><b id="cur-morning">0</b>
     </div>
   </div>
-  <a class="header-link app-download" href="https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-debug.apk">下载 App</a>
+  <a class="header-link app-download" href="https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk">下载 App</a>
   <a class="header-link" href="../index.html">返回 Wiki</a>
 </header>
+
+<div class="storage-warning" id="storage-warning" role="alert" hidden>
+  <span id="storage-warning-text">自动保存失败：本次进度可能不会保留。</span>
+  <button type="button" class="btn btn-sm" data-action="download">下载 JSON 备份</button>
+</div>
 
 <main>
   <section class="view active" id="view-draw"></section>
   <section class="view" id="view-collection"></section>
   <section class="view" id="view-shop"></section>
   <section class="view" id="view-save"></section>
-  <p class="footer-note">同人抽卡模拟器 · 概率为模拟设定</p>
+  <p class="footer-note">同人抽卡模拟器 · 概率为模拟设定 · <span id="save-indicator" role="status" aria-live="polite">本地自动保存</span></p>
 </main>
 
 <nav class="game-nav" aria-label="功能导航">
-  <button class="game-nav-item active" data-tab="draw">
+  <button type="button" class="game-nav-item active" data-tab="draw" aria-current="page">
     <span class="nav-icon"><img src="../img/item/T_Icon_Item_3001.webp" alt=""></span>
     <span>许愿</span>
   </button>
-  <button class="game-nav-item" data-tab="collection">
+  <button type="button" class="game-nav-item" data-tab="collection">
     <span class="nav-icon"><img src="../img/item/T_Icon_Item_1000.webp" alt=""></span>
     <span>图鉴</span>
   </button>
-  <button class="game-nav-item" data-tab="shop">
+  <button type="button" class="game-nav-item" data-tab="shop">
     <span class="nav-icon"><img src="../img/item/T_Icon_Item_4003.webp" alt=""></span>
     <span>商店</span>
   </button>
-  <button class="game-nav-item" data-tab="save">
+  <button type="button" class="game-nav-item" data-tab="save">
     <span class="nav-icon"><img src="../img/item/T_Icon_Item_4002.webp" alt=""></span>
     <span>存档</span>
   </button>
   <a class="game-nav-item" href="../index.html">
-    <span class="nav-icon home-icon">⌂</span>
+    <span class="nav-icon home-icon" aria-hidden="true">⌂</span>
     <span>Wiki</span>
   </a>
 </nav>
 
 <div class="modal-root" id="modal-root"></div>
-<div class="toast-wrap" id="toast-wrap"></div>
+<div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
-<script src="cinematics.js?v=2"></script>
+<script src="cinematics.js?v=3"></script>
 <script src="voices.js"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

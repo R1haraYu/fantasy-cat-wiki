@@ -5,3 +5,4 @@ local.properties
 *.aab
 build-release/
 release/
+icon_options/

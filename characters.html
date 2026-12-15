@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
   <title>角色图鉴 · 幻想之都的黑猫 Wiki</title>
-  <link rel="stylesheet" href="style.css?r=0.8.44">
-  <link rel="stylesheet" href="theme2.css?v=4&r=0.8.44">
-  <link rel="stylesheet" href="responsive.css?v=5&r=0.8.44">
-  <script src="site2.js?v=17&r=0.8.44" defer></script>
-  <link rel="stylesheet" href="home.css?v=2&r=0.8.44">
+  <link rel="stylesheet" href="style.css?r=1.9.0">
+  <link rel="stylesheet" href="theme2.css?v=4&r=1.9.0">
+  <link rel="stylesheet" href="responsive.css?v=5&r=1.9.0">
+  <script src="site2.js?v=17&r=1.9.0" defer></script>
+  <link rel="stylesheet" href="home.css?v=2&r=1.9.0">
 </head>
 <body class="v2 home-body">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="pv-header">
     <div class="pv-header-inner">
       <a class="pv-brand" href="index.html">
-        <img src="img/brand/game_icon.webp" alt="">
+        <img src="img/brand/icon-96.webp" alt="">
         <span><strong>幻想之都的黑猫</strong><small>攻略资料站</small></span>
       </a>
       <nav class="pv-nav" aria-label="站点导航">
         <a href="index.html">首页</a>
-        <a class="on" href="characters.html">角色</a>
+        <a class="on" href="characters.html" aria-current="page">角色</a>
       <a href="ultimates.html">终结技</a>
         <a href="equipment.html">装备</a>
         <a href="items.html">道具</a>
@@ -35,11 +38,14 @@
         <span aria-hidden="true">⌕</span>
         <input name="q" type="search" placeholder="全站搜索" aria-label="全站搜索">
       </form>
-      <span class="pv-version">0.8.44</span>
+      <div class="header-actions">
+        <span class="pv-version">1.9.0</span>
+        <a class="app-download" href="https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk" title="下载离线 Wiki App">下载 App</a>
+      </div>
     </div>
   </header>
 
-  <main class="pv-shell pv-page">
+  <main id="main-content" class="pv-shell pv-page" tabindex="-1">
     <div class="pv-page-head">
       <div>
         <p class="pv-kicker">CHARACTER ARCHIVE / INDEX</p>
@@ -66,9 +72,9 @@
   </main>
 
 
-  <script src="data.js?v=22&r=0.8.44"></script>
-  <script src="data/character_assets.js?v=21&r=0.8.44"></script>
-  <script src="characters.js?v=1&r=0.8.44"></script>
+  <script src="data.js?v=22&r=1.9.0"></script>
+  <script src="data/character_assets.js?v=21&r=1.9.0"></script>
+  <script src="characters.js?v=1&r=1.9.0"></script>
 </body>
 </html>
 

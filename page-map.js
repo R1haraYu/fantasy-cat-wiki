@@ -25,6 +25,10 @@ function currentMap() {
   return MAPS.find((m) => m.id === state.mapId) || MAPS[0];
 }
 
+function safeDecode(value) {
+  try { return decodeURIComponent(value); } catch (e) { return value; }
+}
+
 function readHash() {
   const raw = (location.hash || "").replace(/^#\/?/, "");
   if (!raw) return;
@@ -32,7 +36,7 @@ function readHash() {
   const map = MAPS.find((m) => m.id === mapId);
   if (!map) return;
   state.mapId = map.id;
-  state.selected = markerId ? map.markers.find((x) => x.id === decodeURIComponent(markerId)) || null : null;
+  state.selected = markerId ? map.markers.find((x) => x.id === safeDecode(markerId)) || null : null;
 }
 
 function writeHash() {
@@ -56,7 +60,7 @@ function filtered() {
 }
 
 function mapTabs() {
-  return `<div class="map-tabs" role="tablist">${MAPS.map((m) => `<button class="map-tab ${m.id === state.mapId ? "on" : ""}" data-map="${esc(m.id)}" role="tab" aria-selected="${m.id === state.mapId}">
+  return `<div class="map-tabs" role="tablist" aria-label="地图区域">${MAPS.map((m) => `<button class="map-tab ${m.id === state.mapId ? "on" : ""}" data-map="${esc(m.id)}" role="tab" id="map-tab-${esc(m.id)}" aria-controls="map-panel" aria-selected="${m.id === state.mapId}" tabindex="${m.id === state.mapId ? "0" : "-1"}">
     <b>${esc(m.name)}</b><em>${m.markers.length}</em>
   </button>`).join("")}</div>`;
 }
@@ -64,7 +68,7 @@ function mapTabs() {
 function filterChips() {
   const map = currentMap();
   const kinds = ["all", "NPC", "宝箱", "采集点", "修复点"].filter((k) => k === "all" || map.markers.some((m) => markerKindLabel(m.kind) === k));
-  return kinds.map((k) => `<button class="chip ${state.kind === k ? "on" : ""}" data-kind="${esc(k)}">${k === "all" ? "全部" : esc(k)}</button>`).join("");
+  return kinds.map((k) => `<button type="button" class="chip ${state.kind === k ? "on" : ""}" data-kind="${esc(k)}" aria-pressed="${state.kind === k}">${k === "all" ? "全部" : esc(k)}</button>`).join("");
 }
 
 function markerHtml(m, idx) {
@@ -115,7 +119,7 @@ function render() {
       <div class="chips map-chips">${filterChips()}</div>
     </div>
     <div class="map-layout">
-      <section class="map-panel">
+      <section class="map-panel" id="map-panel" role="tabpanel" aria-labelledby="map-tab-${esc(state.mapId)}" tabindex="0">
         <div class="map-bar"><b>${esc(map.name)}</b><span>${esc(map.city)} · ${esc(map.kind)} · 当前 ${rows.length} 个点位</span></div>
         <div class="map-stage" id="map-stage">
           <div class="map-canvas" id="map-canvas">
@@ -167,7 +171,7 @@ function selectMarker(id) {
   writeHash();
 }
 
-function setMap(mapId, markerId) {
+function setMap(mapId, markerId, focusTab) {
   const map = MAPS.find((m) => m.id === mapId);
   if (!map) return;
   state.mapId = map.id;
@@ -177,10 +181,28 @@ function setMap(mapId, markerId) {
   state.ty = 0;
   render();
   writeHash();
+  if (focusTab) {
+    const active = document.querySelector(".map-tab.on");
+    if (active) active.focus();
+  }
 }
 
 function bind() {
-  document.querySelectorAll(".map-tab").forEach((el) => el.addEventListener("click", () => setMap(el.dataset.map)));
+  document.querySelectorAll(".map-tab").forEach((el) => el.addEventListener("click", () => setMap(el.dataset.map, undefined, true)));
+  const mapTabsEl = document.querySelector(".map-tabs");
+  if (mapTabsEl) {
+    mapTabsEl.addEventListener("keydown", (e) => {
+      const idx = MAPS.findIndex((m) => m.id === state.mapId);
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = MAPS[(idx + 1) % MAPS.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = MAPS[(idx - 1 + MAPS.length) % MAPS.length];
+      else if (e.key === "Home") next = MAPS[0];
+      else if (e.key === "End") next = MAPS[MAPS.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      setMap(next.id, undefined, true);
+    });
+  }
   document.querySelectorAll(".map-chips .chip").forEach((el) => el.addEventListener("click", () => {
     state.kind = el.dataset.kind;
     render();

@@ -866,7 +866,7 @@ window.CHARACTER_ASSETS = {
     "index": 0,
     "name": "欧米伽",
     "desc": "伙伴们与风旅者结识时的装束。\n大家的出身和经历截然不同，服装风格也是五花八门。",
-    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_10.webp",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10035_00.webp",
     "bust": "img/bust/10035.webp",
     "weaponIcon": "img/weapon/T_Icon_Weapon_10035_00.webp",
     "art": "img/bust/10035.webp",

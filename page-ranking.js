@@ -19,6 +19,11 @@
       .replaceAll("&", "&amp;").replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   }
+  function safeUrl(url) {
+    const value = String(url == null ? "" : url).trim();
+    if (!value || /^(?:javascript|data|vbscript|file):/i.test(value)) return "";
+    return value;
+  }
   function fmt(n, digits = 1) {
     if (n == null || !Number.isFinite(Number(n))) return "—";
     return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -48,27 +53,30 @@
     return `<span class="rank-element"><i>${esc(r.elementSymbol || "—")}</i>${esc(r.elementName || "无")}</span>`;
   }
   function nameLink(r, cls) {
-    return r.link ? `<a class="${cls}" href="${esc(r.link)}">${esc(r.name)}</a>` : `<span class="${cls}">${esc(r.name)}</span>`;
+    const href = safeUrl(r.link);
+    return href ? `<a class="${cls}" href="${esc(href)}">${esc(r.name)}</a>` : `<span class="${cls}">${esc(r.name)}</span>`;
   }
   function champion() {
     const top = boardRows()[0];
     if (!top) return "";
-    return `<a class="rank-champion" href="${top.link ? esc(top.link) : "javascript:void(0)"}">
+    const href = safeUrl(top.link);
+    const tag = href ? "a" : "span";
+    return `<${tag} class="rank-champion"${href ? ` href="${esc(href)}"` : ""}>
       ${avatar(top)}
       <span class="rank-champion-text"><small>当前输出榜首</small><b>${esc(top.name)}</b><em>${primary(top)} DPS</em></span>
-    </a>`;
+    </${tag}>`;
   }
   function outputTabs() {
     return `<div class="rank-subbar">
       <div class="rank-subtabs" role="tablist" aria-label="输出场景">
-        ${Object.entries(OUTPUT_MODES).map(([key, m]) => `<button class="rank-tab ${key === activeOutput ? "on" : ""}" type="button" role="tab" aria-selected="${key === activeOutput}" data-output="${key}">${m.label}</button>`).join("")}
+        ${Object.entries(OUTPUT_MODES).map(([key, m]) => `<button class="rank-tab ${key === activeOutput ? "on" : ""}" type="button" role="tab" id="rank-tab-${key}" aria-controls="rank-panel" aria-selected="${key === activeOutput}" tabindex="${key === activeOutput ? "0" : "-1"}" data-output="${key}">${m.label}</button>`).join("")}
       </div>
     </div>`;
   }
   function podium() {
     return `<section class="rank-podium" aria-label="前三名">${boardRows().slice(0, 3).map((r, i) => `
       <article class="rank-podium-card">
-        <span class="rank-podium-rank">${i + 1}</span>
+        <span class="rank-podium-rank" aria-hidden="true">${i + 1}</span>
         ${avatar(r)}
         <span class="rank-podium-main">
           ${nameLink(r, "rank-podium-name")}
@@ -90,7 +98,7 @@
       const m = activeOutput === "single" ? r.single : r.group;
       return `<tr class="${cls}"><td><span class="rank-place">${r.rank}</span></td><td>${player(r)}</td><td>${element(r)}</td><td class="num">${fmt(m.effective, 0)}</td><td class="num rank-primary">${fmt(m.dps, 1)}</td><td class="num">${kill(m.killTime)}</td><td class="rank-muted">${activeOutput === "single" ? "单 Boss" : "4 目标"}</td></tr>`;
     }).join("");
-    return `<section class="rank-panel">
+    return `<section class="rank-panel" id="rank-panel" role="tabpanel" aria-labelledby="rank-tab-${activeOutput}" tabindex="0">
       <div class="rank-panel-head"><h2>${esc(OUTPUT_MODES[activeOutput].title)}</h2><span>${boardRows().length} 名角色 · 完整显示</span></div>
       <div class="rank-table-wrap"><table class="rank-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>
     </section>`;
@@ -98,7 +106,7 @@
   function scenarioLine() {
     return "模拟木桩：50级究极大食花（非实际关卡）· 属性无";
   }
-  function render() {
+  function render(focusTab) {
     activeRows = outputData()[activeOutput];
     $("#app").innerHTML = `
       <section class="rank-hero">
@@ -118,8 +126,27 @@
     `;
     document.querySelectorAll("[data-output]").forEach((btn) => btn.addEventListener("click", () => {
       activeOutput = btn.dataset.output;
-      render();
+      render(true);
     }));
+    const tablist = document.querySelector(".rank-subtabs");
+    if (tablist) {
+      tablist.addEventListener("keydown", (e) => {
+        const keys = Object.keys(OUTPUT_MODES);
+        let next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = keys[(keys.indexOf(activeOutput) + 1) % keys.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = keys[(keys.indexOf(activeOutput) - 1 + keys.length) % keys.length];
+        else if (e.key === "Home") next = keys[0];
+        else if (e.key === "End") next = keys[keys.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        activeOutput = next;
+        render(true);
+      });
+    }
+    if (focusTab) {
+      const active = document.querySelector('.rank-subtabs [data-output].on');
+      if (active) active.focus();
+    }
   }
   render();
 })();

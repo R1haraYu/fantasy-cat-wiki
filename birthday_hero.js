@@ -15,11 +15,14 @@
   const caption = document.getElementById("heroCaption");
   const chip = document.getElementById("heroChip");
   const dots = document.getElementById("heroDots");
-  const WIKI_VERSION = "0.8.44";
+  const WIKI_VERSION = "1.9.0";
   if (!hero || !media || !caption) return;
 
   const roster = (window.CODEX || []).filter((c) => !c.hidden);
   const assets = window.CHARACTER_ASSETS || {};
+  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
   const params = new URLSearchParams(location.search);
   const forced = params.get("date");
   const now = new Date();
@@ -61,7 +64,7 @@
     const img = new Image();
     img.alt = "幻想之都的黑猫官方QQ群";
     img.loading = "eager";
-    img.src = `${SITE}img/brand/qq_group.webp`;
+    img.src = `${SITE}img/brand/qq_group-800.webp`;
     img.classList.add("pv-hero-slide-in");
     media.appendChild(img);
   }
@@ -112,7 +115,7 @@
     hero.setAttribute("tabindex", "0");
     hero.style.cursor = "pointer";
     setImage(imageCandidates(c), c.name);
-    caption.innerHTML = `<small>TODAY'S BIRTHDAY</small><b>今日是${c.name}的生日。</b><span>生日快乐 · 点击查看角色档案 →</span>`;
+    caption.innerHTML = `<small>TODAY'S BIRTHDAY</small><b>今日是${esc(c.name)}的生日。</b><span>生日快乐 · 点击查看角色档案 →</span>`;
     chip.textContent = `BIRTHDAY ${todayBirthdays.length > 1 ? `${index + 1}/${todayBirthdays.length}` : ""}`.trim();
   }
 
@@ -148,4 +151,3 @@
   renderSlide(0);
   play();
 })();
-

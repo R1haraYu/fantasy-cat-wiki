@@ -84,7 +84,9 @@ def main():
             z.write(p, rel)
     package_sha = sha256_file(zip_path)
 
-    apk_sha = sha256_file(Path(args.apk)) if args.apk else ""
+    apk_path = Path(args.apk) if args.apk else None
+    apk_sha = sha256_file(apk_path) if apk_path else ""
+    apk_bytes = apk_path.stat().st_size if apk_path and apk_path.is_file() else 0
     latest = {
         "version": args.version,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
@@ -94,6 +96,7 @@ def main():
         "packageSha256": package_sha,
         "apkUrl": f"https://github.com/{args.repo}/releases/download/{args.tag}/{args.apk_name}",
         "apkSha256": apk_sha,
+        "apkBytes": apk_bytes,
         "changelog": args.changelog,
         "minAppVersion": args.min_app_version,
     }

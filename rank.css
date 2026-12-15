@@ -1,4 +1,4 @@
-﻿/* ---------- Wiki data ranking preview ---------- */
+/* ---------- Wiki data ranking preview ---------- */
 .ranking-page { overflow-x: hidden; }
 .rank-page { padding-top: 16px; min-width: 0; }
 
@@ -149,7 +149,8 @@
   position: absolute;
   top: 9px;
   right: 11px;
-  color: rgba(140, 74, 50, .24);
+  /* Contrast: 5.1:1 on the podium card (was 1.44:1). */
+  color: #9c5b3a;
   font-family: "Palatino Linotype", serif;
   font-size: 26px;
   font-weight: 700;
@@ -298,7 +299,8 @@
   height: 20px;
   border-radius: 5px;
   background: #f1e5d4;
-  color: var(--accent);
+  /* Contrast: 5.4:1 on #f1e5d4 (was 4.21:1). */
+  color: #8c4a32;
   font-style: normal;
   font-size: 10px;
   font-weight: 700;
@@ -429,4 +431,3 @@
   .rank-subtabs { width: 100%; }
   .rank-subtabs .rank-tab { flex: 1; }
 }
-

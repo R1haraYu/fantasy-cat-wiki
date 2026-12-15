@@ -2,8 +2,10 @@
   const CODEX = window.CODEX || [];
   const EXTRA = window.CHAR_EXTRA || {};
   const ASSETS = window.CHARACTER_ASSETS || {};
-  const VOICE = window.CHARACTER_VOICE || {};
   const GROWTH = window.CHARACTER_GROWTH || {};
+  // Voice data (data/characters_voice.js) is lazy-loaded when the 语音 tab opens.
+  const VOICE_SRC = 'data/characters_voice.js?v=21&r=1.9.0';
+  let voiceRequest = null;
   const query = new URLSearchParams(location.search);
   const id = Number(query.get('id') || 10001);
   const c = CODEX.find((item) => item.id === id) || CODEX[0];
@@ -120,13 +122,18 @@
     $('#panel-tag').textContent = 'Lv.' + level + ' · ' + star + '★';
     const v = atLevel(rawStats, level, star);
     document.querySelectorAll('[data-stat]').forEach((el) => { el.textContent = fmt(el.dataset.stat, v[el.dataset.stat]); });
+    paintMobileSummary();
   }
   $('#lv').addEventListener('input', (e) => { level = Math.min(80, Math.max(1, Number(e.target.value) || 1)); $('#lv-range').value = level; paintStats(); });
   $('#lv-range').addEventListener('input', (e) => { level = Number(e.target.value); $('#lv').value = level; paintStats(); });
   $('#starBtns').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-star]'); if (!b) return;
     star = Number(b.dataset.star);
-    $('#starBtns').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    $('#starBtns').querySelectorAll('button').forEach((x) => {
+      const on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     paintStats();
   });
   paintStats();
@@ -195,26 +202,106 @@
   $('#stageSkinSwitch').addEventListener('click', (e) => { const b = e.target.closest('button[data-stage-skin]'); if (b) selectSkin(Number(b.dataset.stageSkin)); });
   // Initial stage is rendered after stage setup.
 
-  // Voice
-  (function renderVoice() {
-    const raw = VOICE[String(c.id)] || [];
+  // Voice (lazy): the 199KB voice table is only fetched when 语音 is opened.
+  const voiceHost = $('#voiceList');
+  function renderVoice() {
+    if (!voiceHost) return;
+    const voice = window.CHARACTER_VOICE || {};
+    const raw = voice[String(c.id)] || [];
     const seen = new Set();
     const rows = raw.filter((r) => { const key = r.scene + '|' + r.text + '|' + (r.voice || ''); if (seen.has(key)) return false; seen.add(key); return true; });
     const groups = new Map();
     rows.forEach((r) => { if (!groups.has(r.scene)) groups.set(r.scene, []); groups.get(r.scene).push(r); });
-    $('#voiceList').innerHTML = groups.size ? [...groups.entries()].map(([scene, list]) =>
+    voiceHost.innerHTML = groups.size ? [...groups.entries()].map(([scene, list]) =>
       '<div class="voice-group"><h4>' + esc(scene) + '</h4>' + list.map((r) => '<div class="voice-line"><span class="txt">' + esc(r.text) + '</span>' + (r.audio ? '<button type="button" class="voice-play" data-audio="' + esc(r.audio) + '" title="播放" aria-label="播放">▶</button>' : '') + '</div>').join('') + '</div>'
-    ).join('') : '';
-  })();
-
-  // Tabs
-  document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.nav button').forEach((x) => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'panel-' + b.dataset.tab; });
-  }));
-  if (query.get('tab')) {
-    const tab = document.querySelector('.nav button[data-tab="' + query.get('tab') + '"]'); if (tab) tab.click();
+    ).join('') : '<p class="empty">该角色暂无语音资料。</p>';
   }
+  function ensureVoice() {
+    if (!voiceHost) return;
+    if (window.CHARACTER_VOICE) { renderVoice(); return; }
+    if (!voiceRequest) {
+      voiceHost.innerHTML = '<p class="empty">语音资料加载中…</p>';
+      voiceRequest = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = VOICE_SRC;
+        s.async = true;
+        s.onload = () => { voiceRequest = null; resolve(); };
+        s.onerror = () => { voiceRequest = null; reject(new Error('voice load failed')); };
+        document.head.appendChild(s);
+      });
+    }
+    voiceRequest.then(renderVoice).catch(() => {
+      if (voiceHost) voiceHost.innerHTML = '<p class="empty">语音资料加载失败，请检查网络后重试。</p>';
+    });
+  }
+
+  // Tabs: ARIA tablist/tab/tabpanel + roving tabindex + arrow keys.
+  const navButtons = [...document.querySelectorAll('.nav button[data-tab]')];
+  const panelEls = [...document.querySelectorAll('.panel')];
+  const tabNames = navButtons.map((b) => b.dataset.tab);
+  function activateTab(name, opts) {
+    if (!tabNames.includes(name)) return;
+    const focus = !!(opts && opts.focus);
+    const syncUrl = !!(opts && opts.url);
+    navButtons.forEach((b) => {
+      const on = b.dataset.tab === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    panelEls.forEach((p) => { p.hidden = p.id !== 'panel-' + name; });
+    if (name === 'voice') ensureVoice();
+    if (syncUrl && history.replaceState) {
+      const url = new URL(location.href);
+      if (name === 'info') url.searchParams.delete('tab'); else url.searchParams.set('tab', name);
+      history.replaceState(null, '', url);
+    }
+  }
+  navButtons.forEach((b, i) => {
+    b.addEventListener('click', () => activateTab(b.dataset.tab, { url: true }));
+    b.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % navButtons.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + navButtons.length) % navButtons.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = navButtons.length - 1;
+      if (next == null) return;
+      e.preventDefault();
+      activateTab(navButtons[next].dataset.tab, { focus: true, url: true });
+    });
+  });
+  const requestedTab = query.get('tab');
+  activateTab(tabNames.includes(requestedTab) ? requestedTab : 'info');
+
+  // Compact mobile summary strip shown above the portrait stage so the first
+  // viewport contains the character name, tags and key stats.
+  function paintMobileSummary() {
+    const el = document.getElementById('mobileSummary');
+    if (!el || !el.querySelector('[data-ms-stat]')) return;
+    const v = atLevel(rawStats, level, star);
+    el.querySelectorAll('[data-ms-stat]').forEach((node) => { node.textContent = fmt(node.dataset.msStat, v[node.dataset.msStat]); });
+    const lv = el.querySelector('[data-ms-level]');
+    if (lv) lv.textContent = 'Lv.' + level + ' · ' + star + '★';
+  }
+  function buildMobileSummary() {
+    const el = document.getElementById('mobileSummary');
+    if (!el) return;
+    const tag = (name) => name ? '<span>' + esc(name) + '</span>' : '';
+    el.innerHTML = '<div class="ms-top"><strong class="ms-name">' + esc(c.name) + '</strong><span class="ms-tags">' + tag(c.rarity) + tag(c.element) + tag(c.job) + tag(c.race) + '</span></div>'
+      + '<div class="ms-stats">' + [['hp', '生命'], ['atk', '攻击'], ['def', '防御'], ['mind', '精神']].map(([k, label]) => '<div><em>' + label + '</em><b data-ms-stat="' + k + '">—</b></div>').join('') + '</div>'
+      + '<div class="ms-foot"><span data-ms-level>Lv.' + level + ' · ' + star + '★</span><a class="ms-jump" href="#panel-info">查看完整资料 ↓</a></div>';
+    el.addEventListener('click', (e) => {
+      const jump = e.target.closest('.ms-jump');
+      if (!jump) return;
+      e.preventDefault();
+      activateTab('info', { url: true });
+      const target = document.getElementById('panel-info');
+      if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    paintMobileSummary();
+  }
+  buildMobileSummary();
 
   function fitShowroom() {
     const stage = document.querySelector('.stage');
@@ -750,8 +837,20 @@
     const modal = document.getElementById('switchModal');
     const list = document.getElementById('switchList');
     const search = document.getElementById('switchSearch');
+    const trigger = document.getElementById('switchCharacter');
     if (!modal || !list) return;
     const visible = CODEX.filter((c) => !c.hidden);
+    function setBackgroundInert(on) {
+      [...document.body.children].forEach((el) => {
+        if (el === modal) return;
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'LINK') return;
+        el.inert = on;
+      });
+    }
+    function focusables() {
+      return [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.getClientRects().length);
+    }
     function draw(q) {
       const word = String(q || '').trim().toLowerCase();
       const rows = visible.filter((c) => !word || `${c.name} ${c.element} ${c.job}`.toLowerCase().includes(word));
@@ -761,13 +860,43 @@
       }).join('');
       list.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => { location.href = 'character_detail.html?id=' + b.dataset.id; }));
     }
-    function close() { modal.hidden = true; document.body.style.overflow = ''; }
-    function open() { modal.hidden = false; document.body.style.overflow = 'hidden'; draw(search.value); setTimeout(() => search.focus(), 30); }
-    document.getElementById('switchCharacter').addEventListener('click', open);
-    document.getElementById('switchClose').addEventListener('click', close);
-    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    function close(restoreFocus = true) {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      setBackgroundInert(false);
+      if (restoreFocus && trigger) trigger.focus();
+    }
+    function open() {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      setBackgroundInert(true);
+      draw(search.value);
+      setTimeout(() => search.focus(), 30);
+    }
+    if (trigger) trigger.addEventListener('click', open);
+    document.getElementById('switchClose').addEventListener('click', () => close(true));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(true); });
     search.addEventListener('input', () => draw(search.value));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
   })();
 
   // Playable voice

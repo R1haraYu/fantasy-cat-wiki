@@ -28,12 +28,31 @@
   const SITE = D.sitePrefix || "../";
   const SAVE_KEY = "fantasy-cat-wiki-gacha-v2";
   const LEGACY_SAVE_KEY = "fantasy-cat-wiki-gacha-v1";
+  const BACKUP_KEY = "fantasy-cat-wiki-gacha-v2-backup";
+  const RECOVERY_KEY = "fantasy-cat-wiki-gacha-v2-recovery";
+  // Economy / rules constants: keep UI, rates modal and RULES.md in sync with these values.
+  const INITIAL_WISH = 100;
+  const DAILY_WISH = 30;
+  const SINGLE_COST = 1;
+  const TEN_COST = 10;
+  const PITY_LIMIT = 80;
+  const UP_CONDITIONAL = 0.5;
+  const MAX_CURRENCY = 9999999;
+  const MAX_DUP = 9999;
+  const MAX_TOTAL_DRAWS = 9999999;
+  const MAX_PITY = PITY_LIMIT - 1;
+  const RULES_REVISION = "2026-12-15";
   const TIERS = ["N", "R", "SR", "SSR", "UR"];
   const TIER_RANK = { N: 0, R: 1, SR: 2, SSR: 3, UR: 4 };
   const TIER_COLOR = { N: "#9e9a8f", R: "#6f9cc2", SR: "#a47eb6", SSR: "#d3a24c", UR: "#cf724d" };
   const GRADE_FILE = { N: "T_Avatar_Rarity_1.webp", R: "T_Avatar_Rarity_2.webp", SR: "T_Avatar_Rarity_3.webp", SSR: "T_Avatar_Rarity_4.webp" };
-  const POOL_ART = {
-    main: "assets_bg/academy.webp",
+  // Fixed card-back mapping: never interpolate data into a CSS url() (SEC-05).
+  const CARD_BG = {
+    N: "ui/card-N.png",
+    R: "ui/card-R.png",
+    SR: "ui/card-SR.png",
+    SSR: "ui/card-SSR.png",
+    UR: "ui/card-SSR.png",
   };
   const ICON_WISH = "../img/item/T_Icon_Item_3001.webp";
   const ICON_MORNING = "../img/item/T_Icon_Item_4002.webp";
@@ -106,7 +125,7 @@
   function freshState() {
     return {
       version: 1,
-      wish: 100,
+      wish: INITIAL_WISH,
       morning: 0,
       owned: {},
       dup: {},
@@ -118,39 +137,234 @@
     };
   }
 
-  function normalizeState(input) {
+  const KNOWN_STATE_KEYS = ["version", "wish", "morning", "owned", "dup", "pity", "tickets", "lastDaily", "totalDraws", "createdAt"];
+  const PITY_LABELS = { main: "主池", forest: "回声之森", elpis: "埃尔皮斯城邦", harbor: "海利欧斯港" };
+  const TICKET_LABELS = { forest: "回声之森许愿券", elpis: "埃尔皮斯城邦许愿券", harbor: "海利欧斯港许愿券" };
+
+  function isPlainObject(value) {
+    return !!value && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function summarizeState(s) {
+    return {
+      wish: s.wish,
+      morning: s.morning,
+      owned: Object.keys(s.owned).length,
+      totalDraws: s.totalDraws,
+      pityMain: Number(s.pity.main) || 0,
+      lastDaily: s.lastDaily || "",
+    };
+  }
+
+  // Normalize + validate untrusted import JSON and stored saves. Out-of-range values are
+  // clamped and reported, unknown keys are ignored; no key can reach the prototype.
+  function normalizeStateDetailed(input) {
     const s = freshState();
-    if (!input || typeof input !== "object") return s;
-    if (typeof input.wish === "number" && isFinite(input.wish)) s.wish = Math.max(0, Math.floor(input.wish));
-    if (typeof input.morning === "number" && isFinite(input.morning)) s.morning = Math.max(0, Math.floor(input.morning));
-    if (input.owned && typeof input.owned === "object") {
-      Object.keys(input.owned).forEach((k) => {
-        if (BY_KEY.has(k)) s.owned[k] = 1;
-      });
+    const warnings = [];
+    let recognized = false;
+    if (!isPlainObject(input)) {
+      return { state: s, warnings: ["存档内容不是 JSON 对象"], recognized: false };
     }
-    if (input.dup && typeof input.dup === "object") {
-      Object.keys(input.dup).forEach((k) => {
-        if (BY_KEY.has(k)) s.dup[k] = Math.max(0, Math.floor(Number(input.dup[k]) || 0));
-      });
+    const has = (key) => Object.prototype.hasOwnProperty.call(input, key);
+    const clampInt = (value, min, max, label) => {
+      const n = typeof value === "number" ? value : Number(value);
+      if (value === "" || value === null || !isFinite(n)) {
+        warnings.push(`${label} 不是有效数字，已重置为 ${min}`);
+        return min;
+      }
+      let v = Math.floor(n);
+      if (v < min) {
+        warnings.push(`${label} ${String(value)} 小于下限，已修正为 ${min}`);
+        v = min;
+      }
+      if (v > max) {
+        warnings.push(`${label} ${String(value)} 超出上限，已限制为 ${max}`);
+        v = max;
+      }
+      return v;
+    };
+
+    if (has("wish")) {
+      recognized = true;
+      s.wish = clampInt(input.wish, 0, MAX_CURRENCY, "许愿结晶");
     }
-    if (input.pity && typeof input.pity === "object") {
-      Object.keys(s.pity).forEach((k) => {
-        s.pity[k] = Math.max(0, Math.floor(Number(input.pity[k]) || 0));
-      });
+    if (has("morning")) {
+      recognized = true;
+      s.morning = clampInt(input.morning, 0, MAX_CURRENCY, "晨之水晶");
     }
-    if (input.tickets && typeof input.tickets === "object") {
-      Object.keys(s.tickets).forEach((k) => {
-        s.tickets[k] = Math.max(0, Math.floor(Number(input.tickets[k]) || 0));
-      });
+    if (has("owned")) {
+      recognized = true;
+      if (isPlainObject(input.owned)) {
+        let ignored = 0;
+        Object.keys(input.owned).forEach((k) => {
+          if (BY_KEY.has(k)) {
+            if (input.owned[k]) s.owned[k] = 1;
+          } else {
+            ignored += 1;
+          }
+        });
+        if (ignored) warnings.push(`已忽略 ${ignored} 个未知图鉴条目`);
+      } else {
+        warnings.push("owned 字段格式不正确，已忽略");
+      }
     }
-    s.lastDaily = typeof input.lastDaily === "string" ? input.lastDaily : "";
-    s.totalDraws = Math.max(0, Math.floor(Number(input.totalDraws) || 0));
-    s.createdAt = Number(input.createdAt) || s.createdAt;
-    return s;
+    if (has("dup")) {
+      recognized = true;
+      if (isPlainObject(input.dup)) {
+        let ignored = 0;
+        let fixed = 0;
+        Object.keys(input.dup).forEach((k) => {
+          if (!BY_KEY.has(k)) {
+            ignored += 1;
+            return;
+          }
+          const raw = input.dup[k];
+          const n = typeof raw === "number" ? raw : Number(raw);
+          const next = isFinite(n) ? Math.min(MAX_DUP, Math.max(0, Math.floor(n))) : 0;
+          if (next !== (isFinite(n) ? Math.floor(n) : NaN)) fixed += 1;
+          if (next > 0) s.dup[k] = next;
+        });
+        if (ignored) warnings.push(`dup 中已忽略 ${ignored} 个未知图鉴条目`);
+        if (fixed) warnings.push(`dup 中有 ${fixed} 个重复次数越界或无效，已修正`);
+      } else {
+        warnings.push("dup 字段格式不正确，已忽略");
+      }
+    }
+    if (has("pity")) {
+      recognized = true;
+      if (isPlainObject(input.pity)) {
+        Object.keys(s.pity).forEach((k) => {
+          if (Object.prototype.hasOwnProperty.call(input.pity, k)) {
+            s.pity[k] = clampInt(input.pity[k], 0, MAX_PITY, `${PITY_LABELS[k] || k} SR 保底进度`);
+          }
+        });
+      } else {
+        warnings.push("pity 字段格式不正确，已忽略");
+      }
+    }
+    if (has("tickets")) {
+      recognized = true;
+      if (isPlainObject(input.tickets)) {
+        Object.keys(s.tickets).forEach((k) => {
+          if (Object.prototype.hasOwnProperty.call(input.tickets, k)) {
+            s.tickets[k] = clampInt(input.tickets[k], 0, MAX_DUP, TICKET_LABELS[k] || `${k} 许愿券`);
+          }
+        });
+      } else {
+        warnings.push("tickets 字段格式不正确，已忽略");
+      }
+    }
+    if (has("lastDaily")) {
+      recognized = true;
+      if (typeof input.lastDaily === "string" && (input.lastDaily === "" || /^\d{4}-\d{2}-\d{2}$/.test(input.lastDaily))) {
+        s.lastDaily = input.lastDaily;
+      } else {
+        warnings.push("每日领取日期格式无效，已重置");
+      }
+    }
+    if (has("totalDraws")) {
+      recognized = true;
+      s.totalDraws = clampInt(input.totalDraws, 0, MAX_TOTAL_DRAWS, "累计抽卡次数");
+    }
+    if (has("createdAt")) {
+      const created = Number(input.createdAt);
+      if (isFinite(created) && created > 0) s.createdAt = Math.min(Math.floor(created), Date.now() + 86400000);
+      else warnings.push("创建时间无效，已重置");
+    }
+    if (has("version") && Number(input.version) !== 1) {
+      warnings.push(`存档版本 ${String(input.version)} 与当前版本 1 不同，已按当前版本读取`);
+    }
+    const unknown = Object.keys(input).filter((k) => !KNOWN_STATE_KEYS.includes(k));
+    if (unknown.length) {
+      const shown = unknown.slice(0, 6).join("、");
+      warnings.push(`已忽略未知字段：${shown}${unknown.length > 6 ? ` 等 ${unknown.length} 个` : ""}`);
+    }
+    return { state: s, warnings, recognized };
+  }
+
+  function normalizeState(input) {
+    return normalizeStateDetailed(input).state;
   }
 
   let state = freshState();
   let saveKeyPromise = null;
+  let saveToken = 0;
+  let saveState = { status: "idle", at: 0, error: "" };
+  let importError = "";
+  let pendingImport = null;
+
+  function readStorage(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeStorage(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function formatClock(ts) {
+    const d = new Date(ts || Date.now());
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+  }
+  function formatDateTime(ts) {
+    const d = new Date(ts || 0);
+    if (!ts) return "未知时间";
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+  function saveStatusText() {
+    if (saveState.status === "saved") return `已自动保存 · ${formatClock(saveState.at)}`;
+    if (saveState.status === "saving") return "正在自动保存…";
+    if (saveState.status === "error") return `自动保存失败：${saveState.error}`;
+    return "尚未保存";
+  }
+  function updateSaveStatus() {
+    const indicator = $("#save-indicator");
+    if (indicator) {
+      indicator.textContent = saveState.status === "saved"
+        ? `自动保存 ${formatClock(saveState.at)}`
+        : saveState.status === "saving"
+          ? "正在保存…"
+          : saveState.status === "error"
+            ? "自动保存失败"
+            : "本地自动保存";
+    }
+    const statusEl = $("#save-status");
+    if (statusEl) {
+      statusEl.textContent = saveStatusText();
+      statusEl.classList.toggle("error", saveState.status === "error");
+    }
+    const warning = $("#storage-warning");
+    if (warning) {
+      if (saveState.status === "error") {
+        warning.hidden = false;
+        const text = $("#storage-warning-text");
+        if (text) text.textContent = `自动保存失败：${saveState.error}。本次进度可能无法在刷新后保留，请先下载 JSON 备份。`;
+      } else {
+        warning.hidden = true;
+      }
+    }
+  }
+  function setImportError(message) {
+    importError = message || "";
+    const el = $("#import-error");
+    if (el) {
+      el.textContent = importError;
+      el.hidden = !importError;
+    }
+    if (importError) toast(importError);
+  }
+  function readBackup() {
+    const raw = readStorage(BACKUP_KEY);
+    if (!raw) return null;
+    try {
+      const data = JSON.parse(raw);
+      if (!isPlainObject(data) || !isPlainObject(data.state)) return null;
+      const stateNorm = normalizeState(data.state);
+      return { savedAt: Number(data.savedAt) || 0, state: stateNorm, summary: summarizeState(stateNorm) };
+    } catch (e) {
+      return null;
+    }
+  }
+  function writeBackup(prevState) {
+    return writeStorage(BACKUP_KEY, JSON.stringify({ savedAt: Date.now(), state: prevState }));
+  }
 
   function bytesToB64(bytes) {
     let text = "";
@@ -217,24 +431,51 @@
   }
 
   function save() {
+    const token = ++saveToken;
     const snapshot = state;
+    saveState = { status: "saving", at: saveState.at, error: "" };
+    updateSaveStatus();
     encryptState(snapshot).then((packed) => {
       if (snapshot !== state) return;
-      localStorage.setItem(SAVE_KEY, packed);
-      localStorage.removeItem(LEGACY_SAVE_KEY);
-    }).catch(() => {});
+      if (!writeStorage(SAVE_KEY, packed)) throw new Error("storage");
+      try { localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) { /* legacy key is best-effort */ }
+      if (token !== saveToken) return;
+      saveState = { status: "saved", at: Date.now(), error: "" };
+      updateSaveStatus();
+    }).catch((err) => {
+      if (token !== saveToken) return;
+      const subtle = window.crypto && window.crypto.subtle;
+      const reason = !subtle
+        ? "浏览器不支持所需的编码接口"
+        : err && err.message === "storage"
+          ? "浏览器本地存储写入失败（空间不足或被禁用）"
+          : "存档编码或写入失败";
+      saveState = { status: "error", at: saveState.at, error: reason };
+      updateSaveStatus();
+      toast("自动保存失败：" + reason);
+    });
   }
 
   async function loadStoredState() {
-    const packed = localStorage.getItem(SAVE_KEY);
+    let notice = "";
+    let packed = null;
+    try { packed = localStorage.getItem(SAVE_KEY); } catch (e) { notice = "浏览器本地存储不可读取"; }
     if (packed) {
-      try { return normalizeState(await decryptState(packed)); } catch (e) { /* replace corrupt blob below */ }
+      try {
+        return { state: normalizeState(await decryptState(packed)), notice };
+      } catch (e) {
+        // Never silently discard unreadable data: keep a raw recovery copy before falling back.
+        notice = writeStorage(RECOVERY_KEY, packed)
+          ? "旧存档无法读取，原始数据已保留为恢复副本"
+          : "旧存档无法读取";
+      }
     }
-    const legacy = localStorage.getItem(LEGACY_SAVE_KEY);
+    let legacy = null;
+    try { legacy = localStorage.getItem(LEGACY_SAVE_KEY); } catch (e) { /* ignore */ }
     if (legacy) {
-      try { return normalizeState(JSON.parse(legacy)); } catch (e) { /* ignore */ }
+      try { return { state: normalizeState(JSON.parse(legacy)), notice }; } catch (e) { /* ignore */ }
     }
-    return freshState();
+    return { state: freshState(), notice };
   }
 
   function $(sel, root = document) {
@@ -248,7 +489,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
   function enc(s) {
     return esc(s);
@@ -276,13 +518,15 @@
       p = c ? c.art : "";
     }
     if (!p) return "";
-    if (/^https?:\/\//.test(p)) return p;
+    // Only relative site assets are allowed; external/protocol-relative art is rejected.
+    if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith("//")) return "";
     return SITE + p.replace(/^\.?\//, "");
   }
-  function imgTag(e, cls = "", alt = "") {
+  function imgTag(e, cls = "", alt = null) {
     const src = artPath(e);
     if (!src) return `<div class="no-art ${cls}">?</div>`;
-    return `<img class="${cls}" loading="lazy" src="${enc(src)}" alt="${enc(alt || e.name || "")}" onerror="this.style.opacity=0">`;
+    const altText = alt === null ? (e.name || "") : alt;
+    return `<img class="${cls}" loading="lazy" src="${enc(src)}" alt="${enc(altText)}" onerror="this.style.opacity=0">`;
   }
   function displayName(e) {
     if (!e) return "";
@@ -302,7 +546,7 @@
     return "";
   }
   function tierClass(tier) {
-    return `tier-${tier || "N"}`;
+    return `tier-${TIERS.includes(tier) ? tier : "N"}`;
   }
   function tierTag(tier) {
     if (tier === "UR") return `<span class="grade-text">UR</span>`;
@@ -464,7 +708,7 @@
   }
 
   function drawCost(pool, count) {
-    if (pool.isMain) return count === 10 ? 10 : 1;
+    if (pool.isMain) return count === 10 ? TEN_COST : SINGLE_COST;
     return count === 10 ? 225 : 25;
   }
 
@@ -503,7 +747,7 @@
 
     for (let i = 0; i < count; i++) {
       let result;
-      if (pity >= 79) {
+      if (pity >= PITY_LIMIT - 1) {
         const forced = guaranteedTier(pool, "SR");
         result = rollCard(pool, forced);
         pity = 0;
@@ -537,18 +781,6 @@
     return results;
   }
 
-  function upBannerHTML() {
-    const up = getUp();
-    if (!up) return "";
-    const c = up.char;
-    return `
-      <div class="up-banner">
-        <img class="up-icon" src="${enc(artPath(c))}" alt="" onerror="this.style.opacity=0">
-        <div class="up-meta"><span>TODAY'S SSR UP</span><b>${esc(c.name)}</b></div>
-        <div class="up-rate">SSR 时 50% 为 UP<br>每日 5:00 轮换</div>
-      </div>`;
-  }
-
   function rateRows(pool) {
     const rates = effectiveRates(pool);
     return TIERS.filter((t) => rates[t] != null)
@@ -564,41 +796,43 @@
   }
 
   function pityHTML(pool) {
-    const p = Number(state.pity[pool.id]) || 0;
-    const pctv = Math.min(100, (p / 80) * 100);
+    const p = Math.min(MAX_PITY, Math.max(0, Number(state.pity[pool.id]) || 0));
+    const pctv = Math.min(100, (p / PITY_LIMIT) * 100);
     const hasSR = (pool.tiers.SR || []).length > 0;
     return `
       <div class="pity-box">
-        <div class="pity-top"><span>80 抽高级保底</span><b>${p} / 80</b></div>
-        <div class="pity-track"><i style="width:${pctv}%"></i></div>
-        <p class="pity-hint">${hasSR ? "80 抽未出 SR 时保底" : "80 抽按池内高档位保底"} · 无 SSR/UR 保底</p>
+        <div class="pity-top"><span>${PITY_LIMIT} 抽 SR 保底进度</span><b>${p} / ${PITY_LIMIT}</b></div>
+        <div class="pity-track" role="progressbar" aria-label="${PITY_LIMIT} 抽 SR 保底进度" aria-valuemin="0" aria-valuemax="${PITY_LIMIT}" aria-valuenow="${p}"><i style="width:${pctv}%"></i></div>
+        <p class="pity-hint">${hasSR ? `连续 ${PITY_LIMIT - 1} 抽未出 SR 或更高时，下一抽必出 SR 或更高` : "按池内高档位保底"} · 无 SSR/UR 保底</p>
       </div>`;
   }
 
   function openRatesModal() {
     const pool = currentPool();
     const up = getUp();
+    const rates = effectiveRates(pool);
+    const ssrRate = Number(rates.SSR) || 0;
+    const upUncond = ssrRate * UP_CONDITIONAL;
+    const srPlus = (Number(rates.SR) || 0) + ssrRate + (Number(rates.UR) || 0);
+    const rateLine = TIERS.filter((t) => rates[t] != null).map((t) => `${t} ${pct(rates[t])}`).join(" / ");
     openModal(`
-      <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
-      <h2>概率详情</h2>
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭概率详情">×</button>
+      <h2 id="modal-title">概率详情</h2>
       <p class="section-sub">${esc(pool.label)} · 以下为模拟设定，请以游戏内为准。</p>
       ${rateRows(pool)}
-      ${up ? `<p class="pity-hint">今日 UP：${esc(up.char.name)}。出 SSR 时有 50% 是这位，每日 5:00 轮换。</p>` : ""}
-      <p class="pity-hint">十连至少有一张 R 或更高。没有 SSR、UR 保底。</p>
+      ${up ? `<p class="pity-hint">今日 UP：${esc(up.char.name)}（每日 5:00 轮换）。抽中 SSR 时 ${Math.round(UP_CONDITIONAL * 100)}% 为 UP（综合 ${pct(upUncond)}），其余 ${Math.round((1 - UP_CONDITIONAL) * 100)}% 在非 UP SSR 中分配（综合 ${pct(ssrRate - upUncond)}）；UR 不参与 UP。</p>` : ""}
+      <div class="rules-box">
+        <h3>规则与当前实现</h3>
+        <ul>
+          <li>初始 ${INITIAL_WISH} 许愿结晶；每日补给 +${DAILY_WISH}；单抽 ${SINGLE_COST}、十连 ${TEN_COST} 许愿结晶。</li>
+          <li>每抽概率：${rateLine}，档内等权。</li>
+          <li>十连至少 1 张 R 或更高。</li>
+          <li>${PITY_LIMIT} 抽 SR 保底（无 SSR/UR 保底）：连续 ${PITY_LIMIT - 1} 抽未出 SR 或更高时，下一抽必出 SR 或更高；每抽自然出 SR 或更高的合计概率为 ${pct(srPlus)}，因此该保底极少触发。</li>
+          <li>保底只保证 SR 或更高，不提高 SSR/UR 概率，也不保证 SSR/UR。</li>
+          <li>规则版本：${RULES_REVISION}，与当前实现常量一致。</li>
+        </ul>
+      </div>
       ${pityHTML(pool)}`);
-  }
-
-  function packCoverHTML(pool, count) {
-    const title = pool ? pool.label : "常规祈愿";
-    return `
-      <div class="wish-cover">
-        <div class="wish-cover-frame">
-          <img class="wish-cover-art" src="${POOL_ART[pool.id] || POOL_ART.main}" alt="" draggable="false">
-          <div class="wish-cover-copy"><small>幻想之都的黑猫</small><b>${esc(title)}</b></div>
-          <span class="wish-seal" aria-hidden="true">印</span>
-          ${count ? `<span class="wish-cover-count">×${count}</span>` : ""}
-        </div>
-      </div>`;
   }
 
   function renderDraw() {
@@ -607,28 +841,30 @@
     const pool = currentPool();
     const up = getUp();
     const daily = canDaily();
-    const singleOk = state.wish >= 1;
-    const tenOk = state.wish >= 10;
-    const pity = Number(state.pity.main) || 0;
+    const singleOk = state.wish >= SINGLE_COST;
+    const tenOk = state.wish >= TEN_COST;
+    const pity = Math.min(MAX_PITY, Math.max(0, Number(state.pity.main) || 0));
+    const upUncond = (Number(effectiveRates(pool).SSR) || 0) * UP_CONDITIONAL;
     root.innerHTML = `
       <section class="sky">
         <div class="sky-title">
           <h1>许愿</h1>
           <p>选择一颗结晶交给艾琳娜</p>
-          ${up ? `<p class="sky-up">今日 ${esc(up.char.name)} · SSR 50%</p>` : ""}
+          ${up ? `<p class="sky-up">今日 UP：${esc(up.char.name)} · SSR 时 ${Math.round(UP_CONDITIONAL * 100)}%（综合 ${pct(upUncond)}）</p>` : ""}
         </div>
-        <button class="orb" id="wish-orb" data-action="draw" data-pool="main" data-count="10" ${tenOk ? "" : "disabled"}>
+        <button class="orb" id="wish-orb" type="button" data-action="draw" data-pool="main" data-count="10" aria-label="十连许愿，消耗 ${TEN_COST} 许愿结晶" ${tenOk ? "" : "disabled"}>
           <img src="ui/stone-5.png" alt="">
-          <span class="orb-count">×10</span>
+          <span class="orb-count" aria-hidden="true">×10</span>
         </button>
-        <p class="sky-hint">轻触结晶。保底 ${pity}/80</p>
-        <div class="docks">
-          <button type="button" data-action="set-count" data-count="1" ${singleOk ? "" : "disabled"}>1</button>
-          <button type="button" class="on" data-action="set-count" data-count="10" ${tenOk ? "" : "disabled"}>10</button>
+        <p class="sky-hint">单抽 ${SINGLE_COST} / 十连 ${TEN_COST} 许愿结晶 · 十连至少 1 张 R</p>
+        <p class="sky-pity">${PITY_LIMIT} 抽 SR 保底（无 SSR/UR 保底） · 当前 SR 保底进度 ${pity}/${PITY_LIMIT}</p>
+        <div class="docks" role="group" aria-label="选择抽卡次数">
+          <button type="button" data-action="set-count" data-count="1" aria-label="单抽 1 次" aria-pressed="false" ${singleOk ? "" : "disabled"}>1</button>
+          <button type="button" class="on" data-action="set-count" data-count="10" aria-label="十连 10 次" aria-pressed="true" ${tenOk ? "" : "disabled"}>10</button>
         </div>
         <div class="sky-actions">
           <button type="button" data-action="open-rates">概率详情</button>
-          <button type="button" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "领取每日 30 结晶" : "今日已领取"}</button>
+          <button type="button" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? `领取每日 ${DAILY_WISH} 结晶` : "今日已领取"}</button>
         </div>
       </section>`;
   }
@@ -673,8 +909,8 @@
       meta = `形态 ${group ? group.forms.indexOf(e) + 1 : "?"}${group && group.forms.length > 1 ? `/${group.forms.length}` : ""} · ${e.element || ""}`;
     }
     return `
-      <button type="button" class="card-tile ${tierClass(e.tier)} ${owned ? "" : "unowned"}" data-action="detail" data-key="${enc(e.key)}" title="${enc(name)}">
-        ${imgTag(e, "", name)}
+      <button type="button" class="card-tile ${tierClass(e.tier)} ${owned ? "" : "unowned"}" data-action="detail" data-key="${enc(e.key)}" title="${enc(name)}" aria-label="${enc(name)}，${enc(typeLabel(e))}，${enc(e.tier || "")}，${owned ? "已解锁" : "未解锁"}">
+        ${imgTag(e, "", "")}
         ${tierTag(e.tier)}
         ${e.kind === "sp" ? '<span class="sp-tag">SP</span>' : ""}
         <div class="tile-info">
@@ -703,14 +939,14 @@
           <div style="text-align:right"><div class="badge gold">${st.total} 个图鉴条目</div><div class="badge" style="margin-top:6px">已解锁 ${Object.keys(state.owned).length} / ${st.total}</div></div>
         </div>
         <p class="section-sub">角色 ${st.baseChars}/${D.chars.length} · 怪物 ${st.baseForms}/${D.collection.filter((e) => e.kind === "monster").length} · SP ${st.sps}/${D.sps.length}</p>
-        <div class="collection-toolbar">
-          ${typeChips.map(([v, l]) => `<button class="chip ${UI.collType === v ? "active" : ""}" data-action="filter-type" data-value="${v}">${l}</button>`).join("")}
+        <div class="collection-toolbar" role="group" aria-label="图鉴筛选">
+          ${typeChips.map(([v, l]) => `<button type="button" class="chip ${UI.collType === v ? "active" : ""}" data-action="filter-type" data-value="${v}" aria-pressed="${UI.collType === v}">${l}</button>`).join("")}
           <span class="filter-spacer"></span>
           <select data-filter-tier aria-label="按稀有度筛选">
             ${tierOptions.map((t) => `<option value="${t}" ${UI.collTier === t ? "selected" : ""}>${t === "all" ? "全部稀有度" : t}</option>`).join("")}
           </select>
-          <button class="chip ${UI.collOwned ? "active" : ""}" data-action="toggle-owned">只看已解锁</button>
-          <span class="badge">显示 ${arr.length}</span>
+          <button type="button" class="chip ${UI.collOwned ? "active" : ""}" data-action="toggle-owned" aria-pressed="${UI.collOwned}">只看已解锁</button>
+          <span class="badge" role="status" aria-live="polite">显示 ${arr.length}</span>
         </div>
         <div class="collection-grid">${arr.length ? arr.map(collectionTile).join("") : '<div class="collection-empty">当前筛选没有结果</div>'}</div>
       </div>`;
@@ -736,16 +972,21 @@
       ["ur", "UR", CARD_PRICE.UR],
       ["sp", "SP", 0],
     ];
-    const product = ([kind, label, price]) => `
+    const product = ([kind, label, price]) => {
+      const actionLabel = kind === "sp"
+        ? "选择自选 SP 皮肤（晨之水晶价格按档位 ×2）"
+        : `用 ${price} 晨之水晶兑换 ${label} 档案`;
+      return `
       <article class="market-product tier-${label === "SP" ? "UR" : label}">
         <div class="mp-art"><img src="${reps[kind]}" alt="" loading="lazy" onerror="this.style.opacity=0"></div>
         <div class="mp-copy">
           <div class="mp-tier">${label === "SP" ? "SP · 皮肤" : label + " 档案"}</div>
           <h4>自选 ${label}</h4>
           <p>${kind === "sp" ? "按 SP 档位" : "直接补全图鉴"}</p>
-          <button class="btn btn-sm" data-action="picker" data-kind="${kind}">${kind === "sp" ? "选择 SP" : coinCost(price, "morning")}</button>
+          <button type="button" class="btn btn-sm" data-action="picker" data-kind="${kind}" aria-label="${enc(actionLabel)}">${kind === "sp" ? "选择 SP" : coinCost(price, "morning")}</button>
         </div>
       </article>`;
+    };
     root.innerHTML = `
       <section class="market-page">
         <div class="market-head">
@@ -755,8 +996,8 @@
             <p class="market-sub">重复卡换晨之水晶 · 补全图鉴 · 直接十连</p>
           </div>
           <div class="market-head-stats">
-            <span><img src="${SITE}img/item/T_Icon_Item_3001.webp" alt="">${state.wish}</span>
-            <span><img src="${SITE}img/item/T_Icon_Item_4002.webp" alt="">${state.morning}</span>
+            <span title="许愿结晶"><img src="${SITE}img/item/T_Icon_Item_3001.webp" alt=""><span class="sr-only">许愿结晶</span>${state.wish}</span>
+            <span title="晨之水晶"><img src="${SITE}img/item/T_Icon_Item_4002.webp" alt=""><span class="sr-only">晨之水晶</span>${state.morning}</span>
           </div>
         </div>
         <div class="market-banner-grid">
@@ -767,8 +1008,8 @@
             <div class="mb-copy">
               <span class="mb-kicker">DAILY SUPPLY</span>
               <h3>每日补给</h3>
-              <p>登录即领 30 许愿结晶</p>
-              <button class="btn ${daily ? "btn-primary" : ""} btn-sm" data-action="claim-daily" ${daily ? "" : "disabled"}>${daily ? "领取 30 结晶" : "今日已领取"}</button>
+              <p>登录即领 ${DAILY_WISH} 许愿结晶</p>
+              <button type="button" class="btn ${daily ? "btn-primary" : ""} btn-sm" data-action="claim-daily" aria-label="领取每日 ${DAILY_WISH} 许愿结晶" ${daily ? "" : "disabled"}>${daily ? `领取 ${DAILY_WISH} 结晶` : "今日已领取"}</button>
             </div>
           </article>
           <article class="market-banner market-ten">
@@ -779,7 +1020,7 @@
               <span class="mb-kicker">MORNING TEN</span>
               <h3>晨光十连</h3>
               <p>一次常规十连 · 120 晨之水晶</p>
-              <button class="btn btn-primary btn-sm" data-action="shop-ten" ${state.morning < SHOP_TEN_COST ? "disabled" : ""}>立即十连 ${coinCost(SHOP_TEN_COST, "morning")}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="shop-ten" aria-label="用 ${SHOP_TEN_COST} 晨之水晶立即十连" ${state.morning < SHOP_TEN_COST ? "disabled" : ""}>立即十连 ${coinCost(SHOP_TEN_COST, "morning")}</button>
             </div>
           </article>
         </div>
@@ -789,12 +1030,12 @@
             <article class="market-exchange">
               <img src="${SITE}img/item/T_Icon_Item_4002.webp" alt="">
               <div><b>晨之水晶 ×15</b><span>兑换 1 许愿结晶</span></div>
-              <button class="btn btn-sm" data-action="exchange">兑换 ${coinCost(1)}</button>
+              <button type="button" class="btn btn-sm" data-action="exchange" aria-label="用 15 晨之水晶兑换 1 许愿结晶">兑换 ${coinCost(1)}</button>
             </article>
             <article class="market-exchange">
               <img src="${SITE}img/item/T_Icon_Item_4002.webp" alt="">
               <div><b>晨之水晶 ×150</b><span>兑换 10 许愿结晶</span></div>
-              <button class="btn btn-sm" data-action="exchange-ten">兑换 ${coinCost(10)}</button>
+              <button type="button" class="btn btn-sm" data-action="exchange-ten" aria-label="用 150 晨之水晶兑换 10 许愿结晶">兑换 ${coinCost(10)}</button>
             </article>
           </div>
         </section>
@@ -805,14 +1046,28 @@
       </section>`;
   }
 
-    function renderSave() {
+  function renderSave() {
     const root = $("#view-save");
     if (!root) return;
     const st = collectionStats();
+    const backup = readBackup();
+    const recovery = readStorage(RECOVERY_KEY);
+    const pity = Math.min(MAX_PITY, Math.max(0, Number(state.pity.main) || 0));
+    const backupHTML = backup
+      ? `<div class="backup-box">
+          <div><b>覆盖前备份</b><span>${esc(formatDateTime(backup.savedAt))} · 许愿结晶 ${backup.summary.wish} · 已解锁 ${backup.summary.owned}</span></div>
+          <div class="save-actions">
+            <button type="button" class="btn btn-sm" data-action="download-backup">下载备份</button>
+            <button type="button" class="btn btn-sm" data-action="restore-backup">恢复备份</button>
+          </div>
+        </div>`
+      : '<p class="field-hint">暂无覆盖前备份。首次确认导入时会自动创建。</p>';
     root.innerHTML = `
       <div class="panel" style="padding:22px">
-        <div class="panel-heading"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2 class="section-title" style="font-size:clamp(26px,3vw,38px)">存档</h2></div><div class="badge">已加密</div></div>
-        <p class="section-sub">本地存档已加密。导出时才会生成可读 JSON。</p>
+        <div class="panel-heading"><div><p class="eyebrow">LOCAL ARCHIVE</p><h2 class="section-title" style="font-size:clamp(26px,3vw,38px)">存档</h2></div><div class="badge">本地编码存储</div></div>
+        <p class="section-sub">存档保存在当前浏览器中，使用内置密钥做编码混淆——它不是安全加密，能访问此浏览器的人仍可还原内容，请勿存放敏感信息。导出时才生成可读 JSON。</p>
+        <p class="save-status${saveState.status === "error" ? " error" : ""}" id="save-status" role="status" aria-live="polite">${esc(saveStatusText())}</p>
+        ${recovery ? '<p class="field-hint">检测到一份无法读取的旧存档原始副本（已保留，不会被自动覆盖）；如需排查请勿清除浏览器站点数据。</p>' : ""}
         <div class="save-grid">
           <section class="save-card panel">
             <h3 style="margin:0;font-family:Georgia,serif;font-weight:500">当前记录</h3>
@@ -825,17 +1080,20 @@
             <div class="shop-line"><span>基础角色</span><span>${st.baseChars}/${D.chars.length}</span></div>
             <div class="shop-line"><span>怪物形态</span><span>${st.baseForms}/${D.collection.filter((e) => e.kind === "monster").length}</span></div>
             <div class="shop-line"><span>SP 皮肤</span><span>${st.sps}/${D.sps.length}</span></div>
-            <div class="shop-line"><span>主池 80 计数</span><span>${state.pity.main}/80</span></div>
-            <div class="save-actions"><button class="btn btn-sm" data-action="export">刷新导出文本</button><button class="btn btn-sm" data-action="download">下载 JSON</button></div>
+            <div class="shop-line"><span>主池 ${PITY_LIMIT} 抽 SR 保底进度（无 SSR/UR 保底）</span><span>${pity}/${PITY_LIMIT}</span></div>
+            <div class="save-actions"><button type="button" class="btn btn-sm" data-action="export">复制 JSON</button><button type="button" class="btn btn-sm" data-action="download">下载 JSON</button></div>
           </section>
           <section class="save-card panel">
-            <h3 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:500">导入 / 导出</h3>
-            <textarea id="save-box" spellcheck="false" placeholder="粘贴存档 JSON 后导入"></textarea>
+            <h3 style="margin:0 0 6px;font-family:Georgia,serif;font-weight:500">导入 / 导出</h3>
+            <label class="field-label" for="save-box">当前存档 JSON（明文；可编辑后预览导入）</label>
+            <textarea id="save-box" spellcheck="false" aria-describedby="save-box-hint">${esc(JSON.stringify(state, null, 2))}</textarea>
+            <p class="field-hint" id="save-box-hint">导入会先显示预览并核对越界/未知字段；确认后才会覆盖，且会先自动备份当前存档。</p>
+            <p class="field-error" id="import-error" role="alert" ${importError ? "" : "hidden"}>${esc(importError)}</p>
             <div class="save-actions">
-              <button class="btn btn-primary btn-sm" data-action="import">导入这份数据</button>
-              <button class="btn btn-danger btn-sm" data-action="clear">清空存档</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="import">预览并导入</button>
+              <button type="button" class="btn btn-danger btn-sm" data-action="clear">清空存档</button>
             </div>
-    
+            ${backupHTML}
           </section>
         </div>
       </div>`;
@@ -847,11 +1105,18 @@
     else if (UI.tab === "collection") renderCollection();
     else if (UI.tab === "shop") renderShop();
     else if (UI.tab === "save") renderSave();
+    updateSaveStatus();
   }
 
   function setTab(tab) {
     UI.tab = tab;
-    $$("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    if (tab !== "save") importError = "";
+    $$("[data-tab]").forEach((b) => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
     document.body.dataset.screen = tab;
     $$(".view").forEach((v) => v.classList.remove("active"));
     const el = document.getElementById("view-" + tab);
@@ -860,96 +1125,149 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // ---- Overlay / focus management -------------------------------------------------
+  const overlayStack = [];
+  let scrollLockOverflow = "";
+  let lastDrawReturn = "#wish-orb";
+
+  function focusElement(el) {
+    if (!el || typeof el.focus !== "function") return false;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { return false; } }
+    return document.activeElement === el;
+  }
+
+  function focusablesIn(container) {
+    return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container)
+      .filter((el) => el.tabIndex !== -1 && el.getClientRects().length > 0 && !el.closest("[hidden]") && !el.closest("[inert]"));
+  }
+
+  function syncOverlayState() {
+    const active = overlayStack.length > 0;
+    [".gacha-header", "main", ".game-nav", "#storage-warning"].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      if (active) {
+        el.setAttribute("inert", "");
+        el.setAttribute("aria-hidden", "true");
+      } else {
+        el.removeAttribute("inert");
+        el.removeAttribute("aria-hidden");
+      }
+    });
+    document.body.classList.toggle("has-overlay", active);
+    document.body.classList.toggle("result-open", overlayStack.some((entry) => entry.kind === "results"));
+    overlayStack.forEach((entry, index) => {
+      if (index === overlayStack.length - 1) {
+        entry.el.removeAttribute("inert");
+        entry.el.removeAttribute("aria-hidden");
+      } else {
+        entry.el.setAttribute("inert", "");
+        entry.el.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+
+  function restoreFocus(entry) {
+    const candidates = [];
+    if (entry.prevFocus && entry.prevFocus !== document.body && entry.prevFocus.isConnected) candidates.push(entry.prevFocus);
+    if (entry.returnSelector) {
+      const alt = $(entry.returnSelector);
+      if (alt) candidates.push(alt);
+    }
+    for (const el of candidates) {
+      if (!el || !el.isConnected || el.disabled || el.closest("[inert]") || el.getClientRects().length === 0) continue;
+      if (focusElement(el)) return;
+    }
+    const fallback = $(".game-nav-item.active") || $(".game-nav-item") || $("#wish-orb");
+    if (fallback && focusElement(fallback)) return;
+    const mainEl = $("main");
+    if (mainEl) {
+      if (!mainEl.hasAttribute("tabindex")) mainEl.setAttribute("tabindex", "-1");
+      focusElement(mainEl);
+    }
+  }
+
+  function pushOverlay(kind, el, opts = {}) {
+    const entry = {
+      kind,
+      el,
+      prevFocus: document.activeElement,
+      returnSelector: opts.returnSelector || "",
+      initialFocus: opts.initialFocus || "",
+      onClose: opts.onClose || null,
+    };
+    overlayStack.push(entry);
+    if (overlayStack.length === 1) {
+      scrollLockOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
+    // Move focus before marking the background inert/aria-hidden.
+    let target = entry.initialFocus ? $(entry.initialFocus, el) : null;
+    if (!target && el.querySelector) target = el.querySelector(".modal-card, .pull-card, button, a[href]");
+    if (!focusElement(target || el)) focusElement(el);
+    syncOverlayState();
+    return entry;
+  }
+
+  function popOverlay(el) {
+    const index = overlayStack.findIndex((entry) => entry.el === el);
+    if (index < 0) return null;
+    const entry = overlayStack.splice(index, 1)[0];
+    if (!overlayStack.length) document.body.style.overflow = scrollLockOverflow;
+    syncOverlayState();
+    if (index === overlayStack.length) restoreFocus(entry);
+    return entry;
+  }
+
+  function trapTab(event, entry) {
+    const container = entry.el;
+    const list = focusablesIn(container);
+    if (!list.length) {
+      event.preventDefault();
+      focusElement(container);
+      return;
+    }
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement;
+    if (!container.contains(active)) {
+      event.preventDefault();
+      focusElement(event.shiftKey ? last : first);
+      return;
+    }
+    if (event.shiftKey) {
+      if (active === first || active === container) {
+        event.preventDefault();
+        focusElement(last);
+      }
+    } else if (active === last) {
+      event.preventDefault();
+      focusElement(first);
+    }
+  }
+
   function modalClose() {
     const root = $("#modal-root");
     if (!root) return;
+    pendingImport = null;
+    if (overlayStack.some((entry) => entry.el === root)) popOverlay(root);
     root.classList.remove("open");
     root.innerHTML = "";
-    document.body.style.overflow = "";
   }
 
-  function openModal(html) {
+  function openModal(html, opts = {}) {
     const root = $("#modal-root");
     if (!root) return;
-    root.innerHTML = `<div class="modal-card">${html}</div>`;
+    const existing = overlayStack.find((entry) => entry.el === root);
+    root.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">${html}</div>`;
     root.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function resultCardHTML(r) {
-    const e = r.entry;
-    const badge = r.isNew
-      ? `<span class="rc-new">NEW</span>`
-      : `<span class="rc-dup">重复</span>`;
-    return `
-      <div class="result-card ${tierClass(e.tier)}">
-        ${imgTag(e, "", displayName(e))}
-        ${badge}
-        <div class="rc-info">
-          <div class="rc-name">${esc(displayName(e))}</div>
-          <div class="rc-meta"><span>${esc(e.kind === "sp" ? "SP" : typeLabel(e))}${r.up ? " · UP" : ""}</span><span style="color:${TIER_COLOR[e.tier]}">${esc(e.tier)}</span></div>
-        </div>
-      </div>`;
-  }
-
-  function showDrawPack(pool, count, onOpen) {
-    const overlay = document.createElement("div");
-    overlay.className = "draw-overlay";
-    overlay.innerHTML = `
-      <div class="seal-pack" id="sealPack">
-        ${packCoverHTML(pool, count)}
-        <button type="button" class="seal-tab" id="sealTab" aria-label="向右拖动蜡封印">印</button>
-      </div>
-      <p class="seal-hint">点击开包，或向右拖动封口 · ${count} 张</p>`;
-    document.body.appendChild(overlay);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const pack = overlay.querySelector("#sealPack");
-    const tab = overlay.querySelector("#sealTab");
-    let opened = false;
-    let dragging = false;
-    let startX = 0;
-    let moved = 0;
-    function open() {
-      if (opened) return;
-      opened = true;
-      pack.classList.add("torn");
-      setTimeout(() => {
-        overlay.remove();
-        document.body.style.overflow = previousOverflow;
-        onOpen();
-      }, 420);
+    const initial = opts.initialFocus || ".modal-close";
+    if (existing) {
+      if (opts.returnSelector) existing.returnSelector = opts.returnSelector;
+      focusElement($(initial, root) || root.querySelector(".modal-card"));
+      return;
     }
-    tab.addEventListener("pointerdown", (event) => {
-      dragging = true;
-      startX = event.clientX;
-      moved = 0;
-      tab.setPointerCapture(event.pointerId);
-    });
-    tab.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      moved = Math.max(0, event.clientX - startX);
-      tab.style.transform = `translateX(${Math.min(moved, 160)}px)`;
-      if (moved > 96) open();
-    });
-    tab.addEventListener("pointerup", () => {
-      dragging = false;
-      if (!opened && moved < 96) tab.style.transform = "";
-    });
-    tab.addEventListener("pointercancel", () => {
-      dragging = false;
-      if (!opened) tab.style.transform = "";
-    });
-    pack.addEventListener("click", () => {
-      if (moved > 8) return;
-      open();
-    });
-    overlay.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
-    });
+    pushOverlay("modal", root, { initialFocus: initial, returnSelector: opts.returnSelector || "" });
   }
 
   function clipFor(entry) {
@@ -976,12 +1294,14 @@
     }
     const overlay = document.createElement("div");
     overlay.className = "cinematic";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "获得演出");
+    overlay.setAttribute("tabindex", "-1");
     overlay.innerHTML = `<button type="button" class="cinematic-skip">跳过</button><div class="cin-stage"></div>`;
     document.body.appendChild(overlay);
     const stage = overlay.querySelector(".cin-stage");
     const skipBtn = overlay.querySelector(".cinematic-skip");
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     let index = 0;
     let finished = false;
     let audio = null;
@@ -1014,14 +1334,9 @@
       finished = true;
       clearTimer();
       stopMedia();
-      document.removeEventListener("keydown", onKey);
+      popOverlay(overlay);
       overlay.remove();
-      document.body.style.overflow = previousOverflow;
       onDone();
-    }
-
-    function onKey(event) {
-      if (event.key === "Escape") finish();
     }
 
     function videoCandidates(item) {
@@ -1033,8 +1348,6 @@
       };
       if (name) {
         // 旧安装包片子在 gacha/media/ultimate，优先这一条，避免先 404 再跳过。
-        push("media/ultimate/" + name);
-        // 新安装包片子在站点根 media/ultimate。
         push("../media/ultimate/" + name);
       }
       push(primary);
@@ -1086,7 +1399,10 @@
           const ms = Math.min(7000, Math.max(2600, (isFinite(duration) && duration > 0 ? duration : 4) * 1000 + 350));
           timer = setTimeout(go, ms);
         };
-        audio.onloadedmetadata = () => schedule(audio.duration);
+        audio.onloadedmetadata = () => {
+          if (finished || !audio) return;
+          schedule(audio.duration);
+        };
         schedule(4.2);
       } else {
         clearTimer();
@@ -1224,14 +1540,14 @@
       event.stopPropagation();
       finish();
     });
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    pushOverlay("cinematic", overlay, { initialFocus: ".cinematic-skip", returnSelector: lastDrawReturn, onClose: finish });
     nextItem();
   }
 
   function startDrawSequence(results, pool) {
     const burst = document.createElement("div");
     burst.className = "burst";
+    burst.setAttribute("aria-hidden", "true");
     const best = results.reduce((m, r) => Math.max(m, TIER_RANK[r.tier] || 0), 0);
     const stone = ["stone-1", "stone-2", "stone-3", "stone-4", "stone-5"][best] || "stone-5";
     burst.innerHTML = `<img src="ui/${stone}.png" alt="">`;
@@ -1247,13 +1563,14 @@
   function pullCardHTML(r, index) {
     const e = r.entry;
     const mark = r.isNew ? `<span class="rc-new">新</span>` : `<span class="rc-dup">重复</span>`;
+    const bg = CARD_BG[e.tier] || CARD_BG.N;
     return `
-      <button type="button" class="pull-card tier-${esc(e.tier)}" data-index="${index}" style="animation-delay:${index * 55}ms" aria-label="翻开 ${esc(displayName(e))}">
+      <button type="button" class="pull-card ${tierClass(e.tier)}" data-index="${index}" style="animation-delay:${index * 55}ms" aria-label="第 ${index + 1} 张，背面，点击翻开">
         <span class="pull-card-inner">
           <span class="pull-back"></span>
-          <span class="pull-face" style="background-image:url('ui/card-${esc(e.tier === "UR" ? "SSR" : e.tier)}.png')">
+          <span class="pull-face" style="background-image:url('${bg}')">
             ${mark}
-            ${imgTag(e, "card-art", displayName(e))}
+            ${imgTag(e, "card-art", "")}
             <span class="pull-meta"><b>${esc(displayName(e))}</b><em>${esc(e.tier)}</em></span>
           </span>
         </span>
@@ -1263,40 +1580,58 @@
   function showResults(results, pool) {
     const overlay = document.createElement("div");
     overlay.className = "pull-stage";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "pull-title");
+    overlay.setAttribute("tabindex", "-1");
     const newCount = results.filter((r) => r.isNew).length;
     const morningGain = results.reduce((s, r) => s + (r.morningGain || 0), 0);
+    const summary = `新 ${newCount} · 重复 ${results.length - newCount}${morningGain ? ` · 晨之水晶 +${morningGain}` : ""}`;
     overlay.innerHTML = `
       <div class="pull-bar">
-        <span>${esc(pool.label)} · ${results.length} 张</span>
+        <h2 class="pull-title" id="pull-title">${esc(pool.label)} · ${results.length} 张</h2>
         <span class="pull-tools">
-          <button type="button" data-pull="one">逐张</button>
-          <button type="button" data-pull="all">全开</button>
-          <button type="button" data-pull="back">返回</button>
+          <button type="button" data-pull="one" aria-label="逐张翻开">逐张</button>
+          <button type="button" data-pull="all" aria-label="全部翻开">全开</button>
+          <button type="button" data-pull="back" aria-label="返回许愿界面">返回</button>
         </span>
       </div>
-      <div class="pull-grid${results.length === 1 ? " one" : ""}">${results.map(pullCardHTML).join("")}</div>
+      <p class="sr-only" id="pull-live" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="pull-grid${results.length === 1 ? " one" : ""}" role="group" aria-label="抽卡结果卡片">${results.map(pullCardHTML).join("")}</div>
       <div class="pull-foot" hidden>
-        <span>新 ${newCount} · 重复 ${results.length - newCount}${morningGain ? ` · 晨之水晶 +${morningGain}` : ""}</span>
+        <span>${summary}</span>
         <span>
           <button type="button" class="btn-primary" data-pull="again">再来 ${results.length} 次</button>
-          <button type="button" data-pull="back">返回</button>
+          <button type="button" data-pull="back" aria-label="返回许愿界面">返回</button>
         </span>
       </div>`;
     document.body.appendChild(overlay);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const cards = [...overlay.querySelectorAll(".pull-card")];
     const foot = overlay.querySelector(".pull-foot");
+    const live = overlay.querySelector("#pull-live");
+    const total = cards.length;
     function revealCount() {
       return cards.filter((card) => card.classList.contains("open")).length;
     }
+    function announce(text) {
+      if (live) live.textContent = text;
+    }
     function finishIfDone() {
-      if (revealCount() === cards.length) foot.hidden = false;
+      if (revealCount() === cards.length) {
+        foot.hidden = false;
+        announce(`全部翻开：${summary}`);
+      }
     }
     function openCard(card) {
       if (!card || card.classList.contains("open")) return;
+      const r = results[Number(card.dataset.index)];
       card.classList.add("open");
-      finishIfDone();
+      if (r && r.entry) {
+        card.setAttribute("aria-label", `第 ${Number(card.dataset.index) + 1} 张，${displayName(r.entry)}，${r.entry.tier}${r.up ? "，UP" : ""}，${r.isNew ? "新获得" : "重复"}`);
+      }
+      const done = revealCount();
+      if (done === total) finishIfDone();
+      else announce(`已翻开 ${done} / ${total} 张`);
     }
     function openNext() {
       const card = cards.find((item) => !item.classList.contains("open"));
@@ -1306,9 +1641,10 @@
       cards.forEach((card, index) => setTimeout(() => openCard(card), index * 70));
     }
     function close() {
+      popOverlay(overlay);
       overlay.remove();
-      document.body.style.overflow = previousOverflow;
     }
+    pushOverlay("results", overlay, { initialFocus: '.pull-bar [data-pull="one"]', returnSelector: lastDrawReturn, onClose: close });
     overlay.addEventListener("click", (event) => {
       const pull = event.target.closest("[data-pull]");
       if (pull) {
@@ -1429,12 +1765,12 @@
         ? "../monsters.html"
         : `../character_detail.html?id=${entry.id}`;
     return `
-      <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭档案详情">×</button>
       <div class="card-detail">
         <div class="detail-art ${tierClass(entry.tier)}">
           ${imgTag(entry, "", name)}
           <div class="detail-art-meta">
-            <h2>${esc(name)}</h2>
+            <h2 id="modal-title">${esc(name)}</h2>
             <p>${esc(sub)}</p>
           </div>
         </div>
@@ -1445,7 +1781,7 @@
             ${entry.kind === "sp" ? '<span class="badge gold">SP 皮肤</span>' : ""}
             ${owned ? '<span class="badge gold">已解锁</span>' : '<span class="badge">未解锁</span>'}
           </div>
-          ${entry.kind === "monster" && forms.length > 1 ? `<div class="region-selector">${forms.map((f, i) => `<button class="region-form-btn ${f.key === entry.key ? "active" : ""}" data-action="detail" data-key="${enc(f.key)}">形态 ${i + 1}</button>`).join("")}</div>` : ""}
+          ${entry.kind === "monster" && forms.length > 1 ? `<div class="region-selector" role="group" aria-label="切换怪物形态">${forms.map((f, i) => `<button type="button" class="region-form-btn ${f.key === entry.key ? "active" : ""}" data-action="detail" data-key="${enc(f.key)}" aria-pressed="${f.key === entry.key}">形态 ${i + 1}</button>`).join("")}</div>` : ""}
           <div class="detail-top">
             <div class="detail-stats">
               ${STAT_DEFS.map(([k, l]) => `<div class="stat-line"><span>${l}</span><b>${k === "crit" ? (Number(stats[k] || 0) * 100).toFixed(1) + "%" : Math.round(Number(stats[k] || 0))}</b></div>`).join("")}
@@ -1458,9 +1794,9 @@
           ${entry.kind === "monster" && entry.appearances && entry.appearances.length ? `<div class="detail-section"><h4>出现记录</h4><p class="detail-desc">${entry.appearances.slice(0, 6).map((a) => `${esc(a.kind || "")} ${esc(a.code || "")} ${esc(a.stage || "")}`).join("<br>")}</p></div>` : ""}
           <div class="owned-note">重复转化：+${dupMorning(entry)} 晨之水晶${entry.kind === "sp" ? "（SP 双倍）" : ""}</div>
           <div class="detail-actions">
-            ${CHARACTER_VOICES[entry.id] && CHARACTER_VOICES[entry.id].voice ? `<button class="btn btn-sm" data-action="play-voice" data-id="${entry.id}">获得语音</button>` : ""}
+            ${CHARACTER_VOICES[entry.id] && CHARACTER_VOICES[entry.id].voice ? `<button type="button" class="btn btn-sm" data-action="play-voice" data-id="${entry.id}">获得语音</button>` : ""}
             <a class="btn btn-sm" href="${enc(wiki)}" target="_blank" rel="noopener">打开 Wiki 详情</a>
-            <button class="btn btn-sm btn-ghost" data-action="close-modal">关闭</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-action="close-modal">关闭</button>
           </div>
         </div>
       </div>`;
@@ -1503,22 +1839,26 @@
     }[kind];
     if (!config) return;
     const items = pickerEntries(kind);
+    const entryLabel = kind === "sp" ? "SP 皮肤" : `${kind.toUpperCase()} 档案`;
     const body = items.length
       ? items
           .map(
-            (e) => `
-          <button class="picker-item" data-action="buy-pick" data-key="${enc(e.key)}" data-kind="${esc(kind)}">
-            ${imgTag(e, "", displayName(e))}
+            (e) => {
+              const price = pickerPrice(kind, e);
+              return `
+          <button type="button" class="picker-item" data-action="buy-pick" data-key="${enc(e.key)}" data-kind="${esc(kind)}" aria-label="用 ${price} 晨之水晶兑换 ${esc(entryLabel)}：${esc(displayName(e))}">
+            ${imgTag(e, "", "")}
             <div><b>${esc(displayName(e))}</b><span>${esc(typeLabel(e))} · ${esc(e.element || "")} · ${esc(e.tier)}</span></div>
-            <span class="pk-price">${priceLine(pickerPrice(kind, e), "morning")}</span>
-          </button>`
+            <span class="pk-price">${priceLine(price, "morning")}</span>
+          </button>`;
+            }
           )
           .join("")
       : '<div class="picker-empty">该分类已全部解锁</div>';
     openModal(`
-      <button class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
-      <div class="picker-head"><h3>${esc(config)}</h3><span class="badge gold">${kind === "sp" ? "SP 价格 ×2" : "晨之水晶自选"}</span></div>
-      <div class="picker-list">${body}</div>`);
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭自选档案">×</button>
+      <div class="picker-head"><h3 id="modal-title">${esc(config)}</h3><span class="badge gold">${kind === "sp" ? "SP 价格 ×2" : "晨之水晶自选"}</span></div>
+      <div class="picker-list">${body}</div>`, { returnSelector: `[data-action="picker"][data-kind="${kind}"]` });
   }
 
     function buyPick(key, kind) {
@@ -1538,6 +1878,12 @@
     save();
     modalClose();
     renderAll();
+    const back = document.querySelector(`[data-action="picker"][data-kind="${kind}"]`);
+    if (back) focusElement(back);
+    else {
+      const nav = $(".game-nav-item.active");
+      if (nav) focusElement(nav);
+    }
     toast(`已解锁 ${displayName(entry)}`);
   }
 
@@ -1552,6 +1898,7 @@
       state.morning += SHOP_TEN_COST;
       return;
     }
+    lastDrawReturn = '[data-action="shop-ten"]';
     renderAll();
     startDrawSequence(results, POOLS.main);
   }
@@ -1562,10 +1909,10 @@
       return;
     }
     state.lastDaily = dayKey();
-    state.wish += 30;
+    state.wish += DAILY_WISH;
     save();
     renderAll();
-    toast("每日补给：+30 许愿结晶");
+    toast(`每日补给：+${DAILY_WISH} 许愿结晶`);
   }
 
   function exchangeWish(n) {
@@ -1590,65 +1937,196 @@
     }
     const results = drawPool(poolId, count);
     if (!results) return;
+    lastDrawReturn = UI.tab === "draw" ? "#wish-orb" : UI.tab === "shop" ? '[data-action="shop-ten"]' : ".game-nav-item.active";
     renderAll();
     startDrawSequence(results, pool);
   }
 
-  function exportText() {
-    const box = $("#save-box");
-    if (box) box.value = JSON.stringify(state, null, 2);
-    const text = JSON.stringify(state, null, 2);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => toast("存档已复制到剪贴板")).catch(() => {});
-    } else {
-      toast("已刷新导出文本");
-    }
+  function stampForFile(ts = Date.now()) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}${String(d.getSeconds()).padStart(2, "0")}`;
   }
-
-  function downloadSave() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  function downloadJSON(data, prefix) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    const d = new Date();
-    const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     a.href = URL.createObjectURL(blob);
-    a.download = `fantasy-cat-gacha-${stamp}.json`;
+    a.download = `${prefix}-${stampForFile()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast("存档已下载");
+  }
+
+  function exportText() {
+    const text = JSON.stringify(state, null, 2);
+    const box = $("#save-box");
+    if (box) box.value = text;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast("当前存档 JSON 已复制到剪贴板")).catch(() => {
+        if (box) { box.focus(); box.select(); }
+        toast("复制失败，已选中文本，请手动复制");
+      });
+    } else {
+      if (box) { box.focus(); box.select(); }
+      toast("已生成导出文本，请手动复制");
+    }
+  }
+
+  function downloadSave() {
+    downloadJSON(state, "fantasy-cat-gacha");
+    toast("当前存档已下载");
+  }
+
+  function downloadCurrentBackup() {
+    downloadJSON(state, "fantasy-cat-gacha-backup");
+    toast("当前存档备份已下载");
+  }
+
+  function downloadBackup() {
+    const backup = readBackup();
+    if (!backup) {
+      toast("没有可下载的备份");
+      return;
+    }
+    downloadJSON(backup.state, "fantasy-cat-gacha-backup-stored");
+    toast("备份已下载");
+  }
+
+  function compareRow(label, current, next) {
+    return `<tr><td>${esc(label)}</td><td>${esc(String(current))}</td><td>${esc(String(next))}</td></tr>`;
+  }
+
+  function compareTable(current, next) {
+    const daily = (value) => value || "未领取";
+    return `<table class="import-compare">
+      <thead><tr><th scope="col">项目</th><th scope="col">当前</th><th scope="col">导入后</th></tr></thead>
+      <tbody>
+        ${compareRow("许愿结晶", current.wish, next.wish)}
+        ${compareRow("晨之水晶", current.morning, next.morning)}
+        ${compareRow("已解锁图鉴", current.owned, next.owned)}
+        ${compareRow("累计抽卡", current.totalDraws, next.totalDraws)}
+        ${compareRow("主池 SR 保底进度", `${current.pityMain}/${PITY_LIMIT}`, `${next.pityMain}/${PITY_LIMIT}`)}
+        ${compareRow("上次领取每日", daily(current.lastDaily), daily(next.lastDaily))}
+      </tbody>
+    </table>`;
+  }
+
+  function importPreviewHTML(pending) {
+    const current = summarizeState(state);
+    const warnings = pending.warnings.length
+      ? `<div class="import-warnings"><b>校验提示（${pending.warnings.length}）</b><ul>${pending.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`
+      : '<p class="field-hint import-ok">校验通过：未发现越界或未知字段。</p>';
+    return `
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭导入预览">×</button>
+      <h3 id="modal-title">导入预览</h3>
+      <p class="section-sub">确认后将先自动备份当前存档，再覆盖当前记录；导入后仍可在存档页恢复备份。</p>
+      ${compareTable(current, pending.summary)}
+      ${warnings}
+      <p class="field-hint">仅接受已知字段；许愿结晶/晨之水晶上限 ${MAX_CURRENCY}，SR 保底进度范围 0–${MAX_PITY}；未知图鉴键与字段会被忽略。</p>
+      <div class="save-actions modal-actions">
+        <button type="button" class="btn btn-danger btn-sm" data-action="confirm-import">确认覆盖导入</button>
+        <button type="button" class="btn btn-sm" data-action="download-current">下载当前存档备份</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">取消</button>
+      </div>`;
   }
 
   function importSave() {
     const box = $("#save-box");
     if (!box) return;
-    try {
-      const next = normalizeState(JSON.parse(box.value));
-      state = next;
-      save();
-      renderAll();
-      toast("存档已导入");
-    } catch (e) {
-      toast("导入失败：JSON 格式不正确");
+    const raw = box.value.trim();
+    if (!raw) {
+      setImportError("导入失败：请先粘贴存档 JSON，或点击“复制 JSON”生成当前存档。");
+      return;
     }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      setImportError("导入失败：JSON 格式不正确，请检查是否完整复制。");
+      return;
+    }
+    if (!isPlainObject(parsed)) {
+      setImportError("导入失败：内容不是存档对象（应为 JSON 对象）。");
+      return;
+    }
+    const result = normalizeStateDetailed(parsed);
+    if (!result.recognized) {
+      setImportError("导入失败：未找到可识别的存档字段（如 wish、morning、owned）。");
+      return;
+    }
+    setImportError("");
+    pendingImport = { state: result.state, warnings: result.warnings, summary: summarizeState(result.state) };
+    openModal(importPreviewHTML(pendingImport), { initialFocus: '.modal-actions [data-action="close-modal"]', returnSelector: '[data-action="import"]' });
+  }
+
+  function confirmImport() {
+    const pending = pendingImport;
+    if (!pending) {
+      modalClose();
+      return;
+    }
+    if (!writeBackup(state)) {
+      toast("导入失败：无法写入导入前备份，已取消覆盖");
+      return;
+    }
+    state = pending.state;
+    importError = "";
+    save();
+    renderAll();
+    modalClose();
+    toast("存档已导入，原存档已自动备份");
+  }
+
+  function restoreBackup() {
+    const backup = readBackup();
+    if (!backup) {
+      toast("没有可恢复的备份");
+      return;
+    }
+    openModal(`
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭恢复备份">×</button>
+      <h3 id="modal-title">恢复备份</h3>
+      <p class="section-sub">将用 ${esc(formatDateTime(backup.savedAt))} 的备份替换当前存档；当前存档会另存为新的备份。</p>
+      ${compareTable(summarizeState(state), backup.summary)}
+      <div class="save-actions modal-actions">
+        <button type="button" class="btn btn-danger btn-sm" data-action="confirm-restore-backup">确认恢复</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">取消</button>
+      </div>`, { initialFocus: '.modal-actions [data-action="close-modal"]', returnSelector: '[data-action="restore-backup"]' });
+  }
+
+  function confirmRestoreBackup() {
+    const backup = readBackup();
+    if (!backup) {
+      modalClose();
+      toast("没有可恢复的备份");
+      return;
+    }
+    const ok = writeBackup(state);
+    state = backup.state;
+    importError = "";
+    save();
+    renderAll();
+    modalClose();
+    toast(ok ? "已恢复备份（当前存档已另存为新的备份）" : "已恢复备份（当前存档未能另存）");
   }
 
   function clearSave() {
     openModal(`
-      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>
-      <h3>清空存档</h3>
-      <p>许愿结晶、晨之水晶和图鉴记录都会重置。</p>
-      <div class="save-actions">
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭清空确认">×</button>
+      <h3 id="modal-title">清空存档</h3>
+      <p>许愿结晶、晨之水晶和图鉴记录都会重置，且无法撤销。覆盖前备份不会被清除；如需保留当前记录请先下载 JSON。</p>
+      <div class="save-actions modal-actions">
         <button type="button" class="btn btn-danger btn-sm" data-action="confirm-clear">确认清空</button>
         <button type="button" class="btn btn-sm" data-action="close-modal">取消</button>
-      </div>`);
+      </div>`, { initialFocus: '.modal-actions [data-action="close-modal"]' });
   }
 
   function confirmClear() {
-    modalClose();
     state = freshState();
+    importError = "";
     save();
     renderAll();
+    modalClose();
     toast("存档已清空");
   }
 
@@ -1665,15 +2143,19 @@
     }
     if (action === "set-count") {
       const n = String(el.dataset.count || "1");
+      const cost = n === "10" ? TEN_COST : SINGLE_COST;
       const orb = document.getElementById("wish-orb");
       if (orb) {
         orb.dataset.count = n;
-        orb.disabled = state.wish < (n === "10" ? 10 : 1);
+        orb.disabled = state.wish < cost;
         const badge = orb.querySelector(".orb-count");
         if (badge) badge.textContent = "×" + n;
+        orb.setAttribute("aria-label", `${n === "10" ? "十连" : "单抽"}许愿，消耗 ${cost} 许愿结晶`);
       }
       document.querySelectorAll("[data-action='set-count']").forEach((node) => {
-        node.classList.toggle("on", node.dataset.count === n);
+        const on = node.dataset.count === n;
+        node.classList.toggle("on", on);
+        node.setAttribute("aria-pressed", on ? "true" : "false");
       });
       return;
     }
@@ -1718,11 +2200,6 @@
       buyPick(el.dataset.key, el.dataset.kind);
       return;
     }
-    if (action === "go-collection") {
-      modalClose();
-      setTab("collection");
-      return;
-    }
     if (action === "filter-type") {
       UI.collType = el.dataset.value || "all";
       renderCollection();
@@ -1753,6 +2230,26 @@
       confirmClear();
       return;
     }
+    if (action === "download-current") {
+      downloadCurrentBackup();
+      return;
+    }
+    if (action === "download-backup") {
+      downloadBackup();
+      return;
+    }
+    if (action === "restore-backup") {
+      restoreBackup();
+      return;
+    }
+    if (action === "confirm-import") {
+      confirmImport();
+      return;
+    }
+    if (action === "confirm-restore-backup") {
+      confirmRestoreBackup();
+      return;
+    }
   }
 
   document.addEventListener("click", (event) => {
@@ -1781,40 +2278,23 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") modalClose();
+    const top = overlayStack[overlayStack.length - 1];
+    if (!top) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (top.kind === "modal") modalClose();
+      else if (typeof top.onClose === "function") top.onClose();
+      return;
+    }
+    if (event.key === "Tab") trapTab(event, top);
   });
 
-  // Expose a tiny debug surface for the simulator.
-  window.__gacha = {
-    state: () => state,
-    draw: (poolId, count = 1) => {
-      const results = drawPool(poolId, count);
-      if (results) {
-        renderAll();
-        startDrawSequence(results, POOLS[poolId]);
-      }
-      return results;
-    },
-    clear: () => {
-      state = freshState();
-      save();
-      renderAll();
-    },
-    up: getUp,
-    cinematics: CINEMATICS,
-    playCinematic: (key) => {
-      const item = CINEMATICS[key];
-      if (item) playCinematics([item], () => {});
-      return item;
-    },
-    pools: POOLS,
-    data: D,
-  };
-
   document.body.dataset.screen = UI.tab;
-  loadStoredState().then((loaded) => {
+  loadStoredState().then(({ state: loaded, notice }) => {
     state = loaded;
     save();
     renderAll();
+    updateSaveStatus();
+    if (notice) toast(notice);
   });
 })();

@@ -230,18 +230,46 @@ const RENDER = {
 };
 
 function currentTab() {
-  const key = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
+  let key = (location.hash || "").replace(/^#\/?/, "");
+  try { key = decodeURIComponent(key); } catch (e) { key = ""; }
   if (key === "卡池") return "贸易补给";
-  return RENDER[key] ? key : "战令";
+  // Hash is user-controlled: only accept known tabs (no __proto__/constructor).
+  return TABS.includes(key) && Object.prototype.hasOwnProperty.call(RENDER, key) ? key : "战令";
 }
+
+let restoreTabFocus = false;
 
 function render() {
   const tab = currentTab();
   count.textContent = "玩法系统";
+  const tabIndex = Math.max(0, TABS.indexOf(tab));
   app.innerHTML = `
     <h1 class="page-title">玩法系统</h1>
-    <div class="sys-tabs" role="tablist">${TABS.map((name) => `<a class="tab ${name === tab ? "on" : ""}" href="#${encodeURIComponent(name)}" role="tab" aria-selected="${name === tab ? "true" : "false"}">${esc(name)}</a>`).join("")}</div>
-    <div id="sys-body">${RENDER[tab]()}</div>`;
+    <div class="sys-tabs" role="tablist" aria-label="玩法系统分类">${TABS.map((name, i) => `<a class="tab sys-tab ${name === tab ? "on" : ""}" id="sys-tab-${i}" data-tab="${esc(name)}" href="#${encodeURIComponent(name)}" role="tab" aria-controls="sys-body" aria-selected="${name === tab ? "true" : "false"}" tabindex="${name === tab ? "0" : "-1"}">${esc(name)}</a>`).join("")}</div>
+    <div id="sys-body" role="tabpanel" aria-labelledby="sys-tab-${tabIndex}" tabindex="0">${RENDER[tab]()}</div>`;
+  const tabsEl = app.querySelector(".sys-tabs");
+  if (tabsEl) {
+    tabsEl.addEventListener("click", (e) => {
+      if (e.target.closest(".sys-tab")) restoreTabFocus = true;
+    });
+    tabsEl.addEventListener("keydown", (e) => {
+      const idx = TABS.indexOf(tab);
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % TABS.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + TABS.length) % TABS.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = TABS.length - 1;
+      if (next == null) return;
+      e.preventDefault();
+      restoreTabFocus = true;
+      location.hash = "#" + encodeURIComponent(TABS[next]);
+    });
+  }
+  if (restoreTabFocus) {
+    restoreTabFocus = false;
+    const active = app.querySelector(".sys-tab.on");
+    if (active) active.focus();
+  }
   window.scrollTo(0, 0);
 }
 
