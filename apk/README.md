@@ -48,6 +48,19 @@ manifest SHA-256  dc69f5b1ee7f016ef73027ae88b839f484f6eaf538ca295b8ee04fef3e8d16
 latest.json       app/release/latest.json
 ```
 
+GitHub Release `v1.9.0`（CI 构建，已发布）：
+
+```text
+app-release.apk           487,800,865 bytes
+  SHA-256                 4247549fd1e1cf827d528a47aa9e5b98ba2f983101b9d8420ac4fe7e209eac72
+wiki-site-1.9.0.zip       430,166,936 bytes
+  SHA-256                 0bc00a40c13811e1c5ac37bc0e02d05321626d2604fd6d7d71b66044b9945128
+site_manifest.json        388,653 bytes
+  SHA-256                 b01e5102c9f32e42521783beeb4a572b4a09d8dcfb589aea0662038acac9932c
+```
+
+> 本地构建与 CI 构建哈希不同（本地工作树 CRLF，CI checkout LF）；各自与同批 `latest.json` 一致。分发以 GitHub Release 的 `latest.json` 为准。
+
 APK 证书：
 
 ```text
