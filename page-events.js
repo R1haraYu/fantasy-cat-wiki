@@ -105,7 +105,7 @@ function renderEvent(event) {
       </div>
       <div class="ev-side">
         ${exchangeCard(event.exchange)}
-        <div class="ev-card"><b>活动入口</b><small>青叶镇喷泉右侧 NPC / 游戏内活动面板。活动时间与开放条件以游戏内公告为准。</small></div>
+        <div class="ev-card"><b>活动入口</b><small>${esc(event.entry || event.location || "游戏内活动面板")}。活动时间与开放条件以游戏内公告为准。</small></div>
       </div>
     </div>
     ${tutorials(event)}
