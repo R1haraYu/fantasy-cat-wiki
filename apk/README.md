@@ -33,8 +33,8 @@ Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 本地已构建：
 
 ```text
-app/release/app-release.apk        487,993,005 bytes
-app/release/wiki-site-1.10.0.zip   430,359,016 bytes
+app/release/app-release.apk        487,993,017 bytes
+app/release/wiki-site-1.10.0.zip   430,359,032 bytes
 app/release/site_manifest.json     2,267 files
 app/release/latest.json
 ```
@@ -42,13 +42,21 @@ app/release/latest.json
 哈希：
 
 ```text
-APK SHA-256       e4fef30c9f250b51623fd6326665119e306f839377117e1320169933279bef04
-站点 zip SHA-256  aea5bf1d1ab5bc5f5f2193cd33431ce7ab916c2681e3e6bb322259f1eaf18ea3
-manifest SHA-256  45cd434deed23e40e0f3ed88b1ac8d018a01a4566d0c27dc93e8c494e5a07514
+APK SHA-256       9fd24bd8c26bf52a2615fcea6db454b29178003671581354976cc634603a26dc
+站点 zip SHA-256  613eed5a070ae6833fac9cf6ef55f824cdaefe7e8a4ece96045c5f380d8bf682
+manifest SHA-256  1d2296344e5e246a308bea57ab2b73e791f0b894aaf4253606d030e0dbf07f0c
 latest.json       app/release/latest.json
 ```
 
-GitHub Release `v1.10.0` 由 CI 构建；CI 与本地产物哈希因行尾不同会略有差异，分发以 Release 的 `latest.json` 为准。
+GitHub Release `v1.10.0`（CI 构建，已发布，tag `02bfa3f`）：
+
+```text
+app-release.apk           487,989,877 bytes  SHA-256 a182d070f87ebbfc4b88ed9f3bb040672ad945b3eb88ddc6e96f653ab2a22018
+wiki-site-1.10.0.zip      430,355,876 bytes  SHA-256 e8b0b7575c048809b6334749470026a729d9702718ca92078b2326bd1ea08af6
+site_manifest.json        390,387 bytes      SHA-256 80420c024b380fd7c591617fad544ef9a5f4d56d88e57c4b63b2e489629d7efe
+```
+
+> CI 与本地产物哈希因行尾（本地 CRLF / CI LF）不同；各自与同批 `latest.json` 一致，分发以 GitHub Release 的 `latest.json` 为准。
 
 APK 证书：
 
