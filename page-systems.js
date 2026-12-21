@@ -125,11 +125,11 @@ function renderTradeSupply() {
 function renderGrowth() {
   return panel("角色养成", `
     <ul class="kv-list">
-      <li><b>星级上限</b><span>每个角色最高 5 星；星级提升会提高基础生命、攻击、防御与精神。</span></li>
-      <li><b>升星材料</b><span>角色使用自己的专属梦境水晶，不是通用碎片；具体每星级消耗数量以游戏内界面为准。</span></li>
-      <li><b>稀有度</b><span>角色初始稀有度分为 N / R / SR / SSR；目前规则表只为艾琳娜、奈亚配置了稀有度突破材料，其余角色暂未配置。</span></li>
-      <li><b>查看角色</b><span>进入角色详情可以查看当前面板、技能、皮肤与 Q版；排行榜使用 80 级 0 星模型。</span></li>
-    </ul>`, "这里只记录可以从规则表确认的养成规则；未公开的消耗数字不做推测。");
+      <li><b>星级上限</b><span>5 星</span></li>
+      <li><b>升星材料</b><span>角色专属梦境水晶</span></li>
+      <li><b>稀有度</b><span>N / R / SR / SSR</span></li>
+      <li><b>排行模型</b><span>80 级 0 星</span></li>
+    </ul>`);
 }
 
 function renderArena() {

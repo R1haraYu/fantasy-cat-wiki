@@ -99,19 +99,18 @@
       return `<tr class="${cls}"><td><span class="rank-place">${r.rank}</span></td><td>${player(r)}</td><td>${element(r)}</td><td class="num">${fmt(m.effective, 0)}</td><td class="num rank-primary">${fmt(m.dps, 1)}</td><td class="num">${kill(m.killTime)}</td><td class="rank-muted">${activeOutput === "single" ? "单 Boss" : "4 目标"}</td></tr>`;
     }).join("");
     return `<section class="rank-panel" id="rank-panel" role="tabpanel" aria-labelledby="rank-tab-${activeOutput}" tabindex="0">
-      <div class="rank-panel-head"><h2>${esc(OUTPUT_MODES[activeOutput].title)}</h2><span>${boardRows().length} 名角色 · 完整显示</span></div>
+      <div class="rank-panel-head"><h2>${esc(OUTPUT_MODES[activeOutput].title)}</h2><span>${boardRows().length} 名角色</span></div>
       <div class="rank-table-wrap"><table class="rank-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>
     </section>`;
   }
   function scenarioLine() {
-    return "模拟木桩：50级究极大食花（非实际关卡）· 属性无";
+    return "木桩：50级究极大食花";
   }
   function render(focusTab) {
     activeRows = outputData()[activeOutput];
     $("#app").innerHTML = `
       <section class="rank-hero">
         <div>
-          <p class="rank-kicker">DATA RANKING · ${esc(DATA.version)}</p>
           <h1>输出排行</h1>
           <p class="rank-lead">${esc(scenarioLine())}</p>
         </div>

@@ -4,7 +4,7 @@
   const ASSETS = window.CHARACTER_ASSETS || {};
   const GROWTH = window.CHARACTER_GROWTH || {};
   // Voice data (data/characters_voice.js) is lazy-loaded when the 语音 tab opens.
-  const VOICE_SRC = 'data/characters_voice.js?v=21&r=1.10.0';
+  const VOICE_SRC = 'data/characters_voice.js?v=21&r=1.10.1';
   let voiceRequest = null;
   const query = new URLSearchParams(location.search);
   const id = Number(query.get('id') || 10001);

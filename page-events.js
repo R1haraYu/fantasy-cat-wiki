@@ -45,7 +45,7 @@ function milestones(event) {
   const rows = event.milestones || [];
   if (!rows.length) return "";
   return `<section class="ev-section" aria-labelledby="ms-${esc(event.id)}">
-    <div class="ev-section-head"><h3 id="ms-${esc(event.id)}">累计开箱奖励</h3><span>累计开启 ${rows[rows.length - 1].count} 次可领取全部</span></div>
+    <div class="ev-section-head"><h3 id="ms-${esc(event.id)}">累计开箱奖励</h3></div>
     <div class="ev-milestones">${rows.map((m) => `
       <div class="ev-milestone">
         <b>${esc(m.count)} 次</b>
@@ -60,7 +60,7 @@ function rewards(event) {
   const rows = event.rewards || [];
   if (!rows.length) return "";
   return `<section class="ev-section" aria-labelledby="rw-${esc(event.id)}">
-    <div class="ev-section-head"><h3 id="rw-${esc(event.id)}">礼盒奖励池</h3><span>共 ${esc(event.sequenceTotal || "")} 次开箱 · ${rows.length} 种奖励</span></div>
+    <div class="ev-section-head"><h3 id="rw-${esc(event.id)}">礼盒奖励池</h3></div>
     <div class="ev-rewards">${rows.map((r) => `
       <div class="ev-reward">
         ${r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy" decoding="async">` : ""}
@@ -73,8 +73,8 @@ function tutorials(event) {
   const rows = event.tutorials || [];
   if (!rows.length) return "";
   return `<section class="ev-section" aria-labelledby="tu-${esc(event.id)}">
-    <div class="ev-section-head"><h3 id="tu-${esc(event.id)}">活动说明图</h3><span>游戏内活动面板</span></div>
-    <div class="ev-tutorials">${rows.map((t) => `<figure><img src="${esc(t.src)}" alt="${esc(t.alt || "")}" loading="lazy" decoding="async"><figcaption>${esc(t.alt || "")}</figcaption></figure>`).join("")}</div>
+    <div class="ev-section-head"><h3 id="tu-${esc(event.id)}">活动说明</h3></div>
+    <div class="ev-tutorials">${rows.map((t) => `<figure><img src="${esc(t.src)}" alt="${esc(t.alt || "")}" loading="lazy" decoding="async"></figure>`).join("")}</div>
   </section>`;
 }
 
@@ -105,7 +105,6 @@ function renderEvent(event) {
       </div>
       <div class="ev-side">
         ${exchangeCard(event.exchange)}
-        <div class="ev-card"><b>活动入口</b><small>${esc(event.entry || event.location || "游戏内活动面板")}。活动时间与开放条件以游戏内公告为准。</small></div>
       </div>
     </div>
     ${tutorials(event)}
@@ -123,12 +122,10 @@ function render() {
     <div class="ev-head">
       <div>
         <h1 class="page-title">活动</h1>
-        <p class="lead">当前游戏内活动、奖励与代币说明。活动时间、开放条件与奖励以游戏内公告为准。</p>
       </div>
       <span class="ev-count">更新 ${esc(DATA.updated || "")} · 收录 ${order.length} 个</span>
     </div>
-    ${order.map(renderEvent).join("")}
-    <p class="ev-foot">数据来源：<code>EVENTACTIVITYINFOTABLE</code>、<code>CHRISTMASEVENTDEFINESTABLE</code>、<code>CHRISTMASEVENTMILESTONEREWARDTABLE</code>、<code>CHRISTMASEVENTREWARDTABLE</code>、<code>CHRISTMASEVENTREWARDSEQUENCETABLE</code>（2026-12-21 热更）。累计奖励与奖励池为规则表静态内容；实际抽取/开启概率与活动时间以游戏内为准。<a href="items.html?q=圣诞雪晶">查看活动道具 →</a></p>`;
+    ${order.map(renderEvent).join("")}`;
 
   const hash = safeDecode(location.hash.replace(/^#/, ""));
   if (hash) {

@@ -201,7 +201,6 @@ function detailHtml(e) {
       </div>
     </div>
     <h2 class="section-title">词条概率（鉴定 / 开箱）</h2>
-    <p class="section-sub">该装备可用词条组共 ${esc(traitData.groups)} 组。单次鉴定从可用组中等概率抽 1 组，再按组内档位概率抽 1 条；表中概率 = 100% ÷ ${esc(traitData.groups)} × 组内档位概率。强化等级不改变词条。</p>
     <div class="table-wrap"><table class="data-table">
       <thead><tr><th>标签</th><th>词条</th><th>效果</th><th>单次概率</th></tr></thead>
       <tbody>${rows}</tbody>

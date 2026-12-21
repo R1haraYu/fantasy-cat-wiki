@@ -92,7 +92,6 @@ function render() {
   count.textContent = `${STORY.dramas.length} 段剧情 · ${STORY.databank.length} 条资料`;
   app.innerHTML = `
     <h1 class="page-title">剧情</h1>
-    <p class="lead">主线、困难、支线、活动剧情的回顾，以及游戏内资料库（地理建筑 / 人物组织 / 冒险回顾 / 历史人文）。</p>
     ${dramaSection()}
     <h2 class="section-title">资料库</h2>
     ${databankSection()}`;

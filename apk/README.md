@@ -18,23 +18,23 @@ BlackCatRankCalculator
 ## 当前版本
 
 ```text
-站点版本         1.10.0
-App 版本         1.10.0
+站点版本         1.10.1
+App 版本         1.10.1
 App versionCode  19100
-最低 App 版本    1.10.0
+最低 App 版本    1.10.1
 发布方式         GitHub Actions（推送 v* tag 触发）
 Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 ```
 
-站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.10.0**。
+站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.10.1**。
 
-## 1.10.0 发布物（本地构建）
+## 1.10.1 发布物（本地构建）
 
 本地已构建：
 
 ```text
-app/release/app-release.apk        487,993,017 bytes
-app/release/wiki-site-1.10.0.zip   430,359,032 bytes
+app/release/app-release.apk        487,988,097 bytes
+app/release/wiki-site-1.10.1.zip   430,354,113 bytes
 app/release/site_manifest.json     2,267 files
 app/release/latest.json
 ```
@@ -42,21 +42,13 @@ app/release/latest.json
 哈希：
 
 ```text
-APK SHA-256       9fd24bd8c26bf52a2615fcea6db454b29178003671581354976cc634603a26dc
-站点 zip SHA-256  613eed5a070ae6833fac9cf6ef55f824cdaefe7e8a4ece96045c5f380d8bf682
-manifest SHA-256  1d2296344e5e246a308bea57ab2b73e791f0b894aaf4253606d030e0dbf07f0c
+APK SHA-256       3934fd00a79232a6b7a4e4b911f93f4b71957f3032252ce8d293a02cdfa5d12b
+站点 zip SHA-256  df89367437ec6b29500a27523b3e841f1be06ffb74418086a6daf24ed20e9de7
+manifest SHA-256  2153d9fde4e1c043b5c7d79529dc291f3f9b290b1389404c8f1384c439db9ab4
 latest.json       app/release/latest.json
 ```
 
-GitHub Release `v1.10.0`（CI 构建，已发布，tag `02bfa3f`）：
-
-```text
-app-release.apk           487,989,877 bytes  SHA-256 a182d070f87ebbfc4b88ed9f3bb040672ad945b3eb88ddc6e96f653ab2a22018
-wiki-site-1.10.0.zip      430,355,876 bytes  SHA-256 e8b0b7575c048809b6334749470026a729d9702718ca92078b2326bd1ea08af6
-site_manifest.json        390,387 bytes      SHA-256 80420c024b380fd7c591617fad544ef9a5f4d56d88e57c4b63b2e489629d7efe
-```
-
-> CI 与本地产物哈希因行尾（本地 CRLF / CI LF）不同；各自与同批 `latest.json` 一致，分发以 GitHub Release 的 `latest.json` 为准。
+GitHub Release `v1.10.1` 由 CI 构建；CI 与本地产物哈希因行尾略有差异，分发以 Release 的 `latest.json` 为准。
 
 APK 证书：
 
@@ -80,7 +72,13 @@ APK 内置全部站点内容与媒体，不依赖外网读取：
 
 站点 `page-ultimates.js` 与抽卡均使用本地 `media/ultimate`；`gacha/media`、`gacha/audio` 与 `site/download` 的重复/旧资源已删除。除站内「下载 App」导航链接外，站点不再引用任何外部资源。
 
-## 1.10.0 主要更新（2026-12-21 热更）
+## 1.10.1 精简页面文字（2026-12-21）
+
+- 移除各页大段副标题、引导说明与冗余页脚；统一页脚为单行免责声明
+- 保留 H1/计数/筛选、活动奖励、角色数据与必要状态提示
+- 角色详情合并中英双语小标题；地图/任务/排行/搜索/终结技等页去掉重复说明
+
+## 1.10.1 主要更新（2026-12-21 热更）
 
 - 新增活动 **圣诞礼物屋（EV_CHRISTMAS_2026）**：青叶镇喷泉右侧，每日 05:00 刷新 3 个礼盒、每个 100 圣诞雪晶、首次免费、未开礼盒不保留；累计 90 次奖励 10/25/45/60/75/90 档。
 - 新道具 **圣诞雪晶（Item_4202）**：活动代币，可查道具页与活动页；新隐藏钥匙 **星夜华服（K_SkinKey_10023_30）**。
@@ -108,7 +106,7 @@ APK 内置全部站点内容与媒体，不依赖外网读取：
   tools/verify_release.py         校验发布物
   tools/check_scope.py            检查发布范围
   app/src/main/assets/site_manifest.json
-  release/                        1.10.0 本地发布物
+  release/                        1.10.1 本地发布物
 ```
 
 ## 本地构建
@@ -126,7 +124,7 @@ Gradle 8.7
 ```bash
 python app/tools/build_site_manifest.py \
   --site site \
-  --version 1.10.0 \
+  --version 1.10.1 \
   --exclude apk --exclude .github --exclude .git \
   --exclude-glob 'img/**/*.png' --exclude-glob 'img/**/*.jpg' --exclude-glob 'img/**/*.jpeg' \
   --out app/app/src/main/assets/site_manifest.json
@@ -147,21 +145,21 @@ gradle -p apk -PwikiSiteDir=../.. assembleRelease
 ```text
 1. 生成站点 manifest（排除 apk/.github/.git 与 img png/jpg）
 2. 构建 release APK（固定 keystore）
-3. 生成 wiki-site-1.10.0.zip / latest.json（含 apkBytes）
+3. 生成 wiki-site-1.10.1.zip / latest.json（含 apkBytes）
 4. 校验发布包与范围
 5. 创建 GitHub Release 并上传 4 个文件
 ```
 
 ```bash
-git tag v1.10.0
-git push origin v1.10.0
+git tag v1.10.1
+git push origin v1.10.1
 ```
 
 Release 附件：
 
 ```text
 app-release.apk
-wiki-site-1.10.0.zip
+wiki-site-1.10.1.zip
 site_manifest.json
 latest.json
 ```
@@ -198,7 +196,7 @@ files/wiki/update.zip         完整更新包（成功后删除）
 
 `apk/keystore/` 内的 `blackcat-release.jks` 是**项目公开的固定发布密钥**（密码在 `keystore.properties`，随仓库公开）。它用于保证发布 APK 的签名连续、关闭 debuggable，并让后续版本可覆盖安装；它**不是秘密**，不能证明发布者身份。正式对外分发建议改为 GitHub Encrypted Secrets 保存私钥（README 的构建流程已兼容固定 keystore）。
 
-> 0.8.x/1.8.x 旧版 APK 为 debug 签名或旧密钥签名，**无法直接覆盖安装** 1.10.0 release APK。请先卸载旧版，再安装 `app-release.apk`；抽卡本地存档在 WebView localStorage 中，卸载会丢失，请先在旧版存档页导出 JSON。
+> 0.8.x/1.8.x 旧版 APK 为 debug 签名或旧密钥签名，**无法直接覆盖安装** 1.10.1 release APK。请先卸载旧版，再安装 `app-release.apk`；抽卡本地存档在 WebView localStorage 中，卸载会丢失，请先在旧版存档页导出 JSON。
 
 ### 更新签名
 

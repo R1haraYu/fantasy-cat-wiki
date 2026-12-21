@@ -53,11 +53,10 @@ function render(q) {
   if (!word) {
     activeType = "";
     typeFilterEl.innerHTML = "";
-    hintEl.textContent = "输入关键词开始搜索；也可以直接浏览顶部各图鉴页面。";
+    hintEl.textContent = "";
     countEl.textContent = "";
     resultsEl.innerHTML = `
       <div class="search-tips">
-        <p class="section-sub">热门入口</p>
         <p>${HOT_TERMS.map((w) => `<a class="chip" href="search.html?q=${encodeURIComponent(w)}">${esc(w)}</a>`).join(" ")}</p>
       </div>`;
     syncUrl("", "");
@@ -84,11 +83,11 @@ function render(q) {
     render(qInput.value);
   }));
   const shown = activeType ? (groups[activeType] || []) : rows;
-  hintEl.textContent = `找到 ${shown.length} 条与「${q.trim()}」相关的内容${activeType ? `（${activeType}）` : ""}`;
+  hintEl.textContent = "";
   countEl.textContent = `${shown.length} 条结果`;
   syncUrl(q.trim(), activeType);
   if (!shown.length) {
-    resultsEl.innerHTML = `<p class="empty">没有找到相关内容。可以试试更短的关键词，或者浏览上方图鉴页面。</p>`;
+    resultsEl.innerHTML = `<p class="empty">没有找到相关内容，试试更短的关键词。</p>`;
     return;
   }
   const shownGroups = {};

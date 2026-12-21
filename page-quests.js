@@ -40,7 +40,7 @@ function questCard(q) {
 
 function group(title, list, sub) {
   if (!list.length) return "";
-  return `<h2 class="section-title">${esc(title)} <span class="badge soft">${list.length}</span></h2>${sub ? `<p class="section-sub">${esc(sub)}</p>` : ""}<div class="stage-list">${list.map(questCard).join("")}</div>`;
+  return `<h2 class="section-title">${esc(title)} <span class="badge soft">${list.length}</span></h2><div class="stage-list">${list.map(questCard).join("")}</div>`;
 }
 
 function filtered(list) {
@@ -57,14 +57,13 @@ function render() {
   count.textContent = `${(QUESTS.main || []).length + (QUESTS.sub || []).length + (QUESTS.board || []).length + (QUESTS.rarity || []).length} 个任务`;
   app.innerHTML = `
     <h1 class="page-title">任务</h1>
-    <p class="lead">主线任务、支线任务、委托板与角色升阶任务的目标与奖励。</p>
     <div class="toolbar" style="grid-template-columns:minmax(0,1fr)">
       <label>搜索任务<input id="q" type="search" value="${esc(query)}" placeholder="任务名 / 目标 / 描述" autocomplete="off"></label>
     </div>
     ${group("主线任务", main)}
     ${group("支线任务", sub)}
-    ${group("委托板", board, "每日/常驻委托，完成后可获得对应奖励。")}
-    ${group("角色升阶任务", rarity, "角色升阶任务用于提升角色稀有度，不额外发放道具奖励。")}
+    ${group("委托板", board)}
+    ${group("角色升阶任务", rarity)}
     ${main.length + sub.length + board.length + rarity.length ? "" : `<p class="empty"></p>`}`;
   document.getElementById("q").addEventListener("input", (e) => {
     query = e.target.value;

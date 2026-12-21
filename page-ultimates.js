@@ -40,13 +40,10 @@ function render() {
     <div class="ult-head">
       <div>
         <h1 class="page-title">终结技动画</h1>
-        <p class="lead">游戏内全屏 CGI 终结技。点击卡片播放；视频为原片压制，非官方 2D 原画。</p>
       </div>
       <span class="ult-count">收录 ${ULTIMATES.length} 段</span>
     </div>
     <section class="ult-grid">${cards}</section>
-    <p class="ult-note">部分角色的终结技是实时战斗特效，没有全屏 CGI 影片，因此不在本页；可前往角色详情查看技能与立绘。</p>
-    <p class="ult-note">视频源：游戏内 <code>Res_FullScreenUSM</code> · 720×1280 · H.264。全部视频随站点与离线安装包本地提供，不访问外网。</p>
     <div class="ult-modal" id="ultModal" hidden>
       <div class="ult-dialog" role="dialog" aria-modal="true" aria-label="终结技播放器">
         <button type="button" class="ult-close" id="ultClose" aria-label="关闭">×</button>

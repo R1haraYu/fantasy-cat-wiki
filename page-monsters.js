@@ -67,11 +67,11 @@ function updateGrid() {
   count.textContent = `${rows.length} 种怪物`;
   grid.innerHTML = visible.length
     ? visible.map(monsterCard).join("")
-    : `<p class="empty">没有符合条件的怪物，试试清空筛选。</p>`;
+    : `<p class="empty">没有符合条件的怪物。</p>`;
   const remaining = rows.length - visible.length;
   more.innerHTML = remaining > 0
-    ? `<p class="load-more-note" id="loadMoreNote">已显示 ${visible.length} / ${rows.length} 种</p><button type="button" class="load-more" id="loadMore">加载更多（还有 ${remaining} 种）</button>`
-    : (rows.length ? `<p class="load-more-note" id="loadMoreNote">已显示全部 ${rows.length} 种怪物</p>` : "");
+    ? `<button type="button" class="load-more" id="loadMore">加载更多（还有 ${remaining} 种）</button>`
+    : "";
   const btn = document.getElementById("loadMore");
   if (btn) {
     btn.addEventListener("click", () => {
@@ -79,7 +79,7 @@ function updateGrid() {
       updateGrid();
       const next = document.getElementById("loadMore");
       if (next) next.focus();
-      else if (document.getElementById("loadMoreNote")) document.getElementById("loadMoreNote").setAttribute("tabindex", "-1");
+
     });
   }
 }
@@ -90,7 +90,6 @@ function renderList() {
   const elements = [...new Set(MONSTERS.map((m) => m.element))];
   app.innerHTML = `
     <h1 class="page-title">怪物</h1>
-    <p class="lead">收录 ${MONSTERS.length} 种在游戏表中实际出现过的怪物，展示属性、技能与出现地点。怪物立绘由游戏内 Spine 模型渲染，非官方 2D 原画。</p>
     <div class="toolbar">
       <label>搜索<input id="f-q" value="${esc(state.q)}" placeholder="名称 / 代号" autocomplete="off"></label>
       <label>类型<select id="f-type">

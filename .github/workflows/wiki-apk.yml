@@ -15,13 +15,13 @@ jobs:
     permissions:
       contents: write
     env:
-      VERSION: "1.10.0"
-      TAG: "v1.10.0"
-      MIN_APP_VERSION: "1.10.0"
+      VERSION: "1.10.1"
+      TAG: "v1.10.1"
+      MIN_APP_VERSION: "1.10.1"
       CHANGELOG: |
-        2026-12-21 热更：圣诞礼物屋活动、圣诞雪晶、星夜华服、累计奖励与礼盒奖励池
-        道具/装备箱/收藏战令/贸易商店/委托描述同步；新增活动页与搜索入口
-        站点与 App 版本统一 1.10.0；最低 App 1.10.0
+        精简页面副标题、引导说明与冗余页脚，统一标题层级
+        保留核心数据、筛选、活动奖励与必要状态提示
+        站点与 App 版本统一 1.10.1；最低 App 1.10.1
     steps:
       - uses: actions/checkout@v4
         with:
