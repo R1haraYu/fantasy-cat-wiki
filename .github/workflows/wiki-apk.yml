@@ -15,14 +15,13 @@ jobs:
     permissions:
       contents: write
     env:
-      VERSION: "1.9.0"
-      TAG: "v1.9.0"
-      MIN_APP_VERSION: "1.9.0"
+      VERSION: "1.10.0"
+      TAG: "v1.10.0"
+      MIN_APP_VERSION: "1.10.0"
       CHANGELOG: |
-        站点与 App 版本统一 1.9.0；全部资源本地化，离线可用
-        修复道具隐藏项、剧情说话人、技能图标、角色头像与搜索索引
-        修复导航/标题/CLS、抽卡无障碍与存档交互、搜索与角色详情体验
-        强化更新路径/资源边界/WebView 边界；固定 release 签名
+        2026-12-21 热更：圣诞礼物屋活动、圣诞雪晶、星夜华服、累计奖励与礼盒奖励池
+        道具/装备箱/收藏战令/贸易商店/委托描述同步；新增活动页与搜索入口
+        站点与 App 版本统一 1.10.0；最低 App 1.10.0
     steps:
       - uses: actions/checkout@v4
         with:

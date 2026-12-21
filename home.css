@@ -872,3 +872,15 @@ body.v2 .app-download.app-download-hero { display: none; }
   .hgb-copy em{font-size:9px}
   .hgb-cta{font-size:10px}
 }
+
+/* 2026 Christmas event banner */
+.home-event-banner{
+  margin-top:10px;
+  border-color:rgba(96,140,120,.55);
+  background:linear-gradient(100deg,rgba(244,251,246,.97),rgba(224,240,231,.94));
+}
+.home-event-banner:hover{border-color:rgba(62,118,94,.82);box-shadow:0 11px 26px rgba(34,74,56,.13)}
+.home-event-banner .hgb-icon{border-color:rgba(96,140,120,.5);background:rgba(250,255,251,.86)}
+.home-event-banner .hgb-copy small{color:#4f7a66}
+.home-event-banner .hgb-copy b{color:#a23d32}
+.home-event-banner .hgb-cta{color:#2f6c55}

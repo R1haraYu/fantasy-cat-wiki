@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "1.9.0";
+  const WIKI_VERSION = "1.10.0";
   const IN_APP = location.hostname === "appassets.androidplatform.net";
   const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -121,6 +121,7 @@
       { href: "gacha/index.html", label: "抽卡", icon: "✦" },
     ];
     const more = [
+      { href: "events.html", label: "活动" },
       { href: "items.html", label: "道具" },
       { href: "ultimates.html", label: "终结技" },
       { href: "monsters.html", label: "怪物" },
