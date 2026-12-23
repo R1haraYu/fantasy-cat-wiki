@@ -18,42 +18,42 @@ BlackCatRankCalculator
 ## 当前版本
 
 ```text
-站点版本         1.10.1
-App 版本         1.10.1
-App versionCode  19100
-最低 App 版本    1.10.1
+站点版本         1.11.0
+App 版本         1.11.0
+App versionCode  19110
+最低 App 版本    1.11.0
 发布方式         GitHub Actions（推送 v* tag 触发）
 Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 ```
 
-站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.10.1**。
+站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.11.0**。
 
-## 1.10.1 发布物（本地构建）
+## 1.11.0 发布物（本地构建）
 
 本地已构建：
 
 ```text
-app/release/app-release.apk        487,988,097 bytes
-app/release/wiki-site-1.10.1.zip   430,354,113 bytes
-app/release/site_manifest.json     2,267 files
+app/release/app-release.apk        488,393,179 bytes
+app/release/wiki-site-1.11.0.zip   430,753,759 bytes
+app/release/site_manifest.json     2,277 files
 app/release/latest.json
 ```
 
 哈希：
 
 ```text
-APK SHA-256       3934fd00a79232a6b7a4e4b911f93f4b71957f3032252ce8d293a02cdfa5d12b
-站点 zip SHA-256  df89367437ec6b29500a27523b3e841f1be06ffb74418086a6daf24ed20e9de7
-manifest SHA-256  2153d9fde4e1c043b5c7d79529dc291f3f9b290b1389404c8f1384c439db9ab4
+APK SHA-256       4dc884db4984ab29a706576c4973d7994b99dff39ea5e1cf38f15b4f5b4f2586
+站点 zip SHA-256  5647dfbb1e551c70f806e0daa3352e1a0dde9aa643b36d5f5164026f463f9bc0
+manifest SHA-256  447347c6be248da5547a132f15a3ed1070680a6b09dc452ad66f69643aa16cd8
 latest.json       app/release/latest.json
 ```
 
-GitHub Release `v1.10.1`（CI 构建，已发布，tag `a97a31d`）：
+GitHub Release `v1.11.0`（CI 构建，已发布，tag `dee835c`）：
 
 ```text
-app-release.apk           487,984,893 bytes  SHA-256 d39326ef0e7b3f16aa843e50457c1f57cee4ec19cce6ce212d22ce6967ae2570
-wiki-site-1.10.1.zip      430,350,891 bytes  SHA-256 b1db2d067adaa9257340c329f1714e334b02b4bf9e15b878ab6a49089980f781
-site_manifest.json        390,387 bytes      SHA-256 3fbfea7efce9bfd504d0ab239f7c36722c4e460c949a9f13b758ce3800ac1d8a
+app-release.apk           488,389,971 bytes  SHA-256 0ac3daea23625dcbda928c25d0bea6fe46410b42bcbc5541d33a01c63fe08b06
+wiki-site-1.11.0.zip      430,750,532 bytes  SHA-256 6a781b401762816c91cf91ce709753e411cfe201be45f655ad1b30d5287ca4e1
+site_manifest.json        392,023 bytes      SHA-256 b6b429b030b6f49f14abb5fecf117f5c5d0e28ec3b080d09d7dcbdee728e66cf
 ```
 
 > CI 与本地产物哈希因行尾（本地 CRLF / CI LF）不同；各自与同批 `latest.json` 一致，分发以 GitHub Release 的 `latest.json` 为准。
@@ -79,6 +79,15 @@ APK 内置全部站点内容与媒体，不依赖外网读取：
 ```
 
 站点 `page-ultimates.js` 与抽卡均使用本地 `media/ultimate`；`gacha/media`、`gacha/audio` 与 `site/download` 的重复/旧资源已删除。除站内「下载 App」导航链接外，站点不再引用任何外部资源。
+
+## 1.11.0 同步 2026-12-23 热更（2026-12-23）
+
+- 温妮弗德「星夜华服」上线：角色详情皮肤 3、官方头像/半身、官方皮肤钥匙与圣诞雪晶图标
+- 莉娜「雪映晶心」预售预告：付费商店 880 紫晶，2026-12-24 预售、2027-01-23 上线；角色页暂不展示（无皮肤表行）
+- 新首领「终极大食花」（Id 98，HP 20,000）；怪物 101、搜索 995
+- 付费商店 45 项（新增星夜华服 78 时装券、雪映晶心 880 紫晶）
+- 圣诞礼物屋累计奖励末档 90→80；奖励序列仍 90 次
+- 道具 277（隐藏 13 / 可见 264）；角色 30；活动 2
 
 ## 1.10.1 精简页面文字（2026-12-21）
 
