@@ -15,13 +15,13 @@ jobs:
     permissions:
       contents: write
     env:
-      VERSION: "1.11.0"
-      TAG: "v1.11.0"
-      MIN_APP_VERSION: "1.11.0"
+      VERSION: "1.11.1"
+      TAG: "v1.11.1"
+      MIN_APP_VERSION: "1.11.1"
       CHANGELOG: |
-        2026-12-23 热更：温妮弗德「星夜华服」上线、莉娜「雪映晶心」预告、新增首领「终极大食花」
-        圣诞礼物屋累计奖励上限调整为 80 次；付费商店新增两款皮肤；补发圣诞雪晶/星夜华服官方图标
-        站点与 App 版本统一 1.11.0；最低 App 1.11.0
+        温妮弗德「星夜华服」接入 Spine 立绘与 Q 版渲染；修复 atlas 行尾异常
+        未实装内容暂时隐藏：莉娜「雪映晶心」付费条目、终极大食花（均保留数据与素材）
+        站点与 App 版本统一 1.11.1；最低 App 1.11.1
     steps:
       - uses: actions/checkout@v4
         with:

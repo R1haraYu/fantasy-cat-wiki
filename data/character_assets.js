@@ -576,8 +576,8 @@ window.CHARACTER_ASSETS = {
     "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp",
     "art": "img/bust/T_Bust_10023_30.webp",
     "rarity": 3,
-    "spine": "",
-    "mini": ""
+    "spine": "SK_Avatar_Winifred_Skin_01",
+    "mini": "SK_MiniAvatar_Winifred_Skin_01"
    }
   ]
  },
