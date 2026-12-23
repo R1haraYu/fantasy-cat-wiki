@@ -1,5 +1,5 @@
 window.EVENTS = {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "events": [
     {
       "id": "EV_CHRISTMAS_2026",
@@ -25,15 +25,15 @@ window.EVENTS = {
       "mechanics": [
         "通关主线普通/困难关卡可获得圣诞雪晶，每次固定掉落。",
         "每日最多开启 3 个礼盒，每个消耗 100 圣诞雪晶，首次免费；05:00 刷新，未开启不保留。",
-        "累计开启 90 次可领取全部累计奖励。"
+        "累计开启 80 次可领取全部累计奖励（礼盒奖励序列共 90 次）。"
       ],
       "milestones": [
         {"count": 10, "itemId": "Item_3001", "name": "许愿结晶", "icon": "img/item/T_Icon_Item_3001.webp", "amount": 2},
         {"count": 25, "itemId": "Item_5007", "name": "贵重装备部件", "icon": "img/item/T_Icon_Item_5007.webp", "amount": 2},
-        {"count": 45, "itemId": "K_SkinKey_10023_30", "name": "星夜华服", "icon": "img/event/christmas_gift.webp", "amount": 1},
+        {"count": 45, "itemId": "K_SkinKey_10023_30", "name": "星夜华服", "icon": "img/item/T_Icon_Item_SkinKey_10023_30.webp", "amount": 1},
         {"count": 60, "itemId": "Item_5103", "name": "高级装备箱", "icon": "img/item/T_Icon_Item_5103.webp", "amount": 1},
         {"count": 75, "itemId": "Item_5113", "name": "定制高级装备箱", "icon": "img/item/T_Icon_Item_5113.webp", "amount": 1},
-        {"count": 90, "itemId": "Item_3001", "name": "许愿结晶", "icon": "img/item/T_Icon_Item_3001.webp", "amount": 10}
+        {"count": 80, "itemId": "Item_3001", "name": "许愿结晶", "icon": "img/item/T_Icon_Item_3001.webp", "amount": 10}
       ],
       "rewards": [
         {"id": 1, "itemId": "Item_4003", "name": "金币", "icon": "img/item/T_Icon_Item_4003.webp", "amount": 3000, "times": 14},
@@ -51,8 +51,8 @@ window.EVENTS = {
       ],
       "sequenceTotal": 90,
       "notes": [
-        "累计奖励中的「星夜华服」为角色温妮弗德（10023）的皮肤钥匙；本次热更快照未包含该皮肤的角色数据与美术资源，角色页暂不展示该皮肤。",
-        "本次热更快照未包含 T_Icon_Item_4202 与 T_Icon_Item_SkinKey_10023_30 官方图标：本页圣诞雪晶图标取自活动说明图，星夜华服暂以礼盒图代替。"
+        "累计奖励 45 次为「星夜华服」皮肤钥匙，可在温妮弗德角色页查看该皮肤。",
+        "圣诞雪晶与星夜华服使用官方图标；温妮弗德「星夜华服」已上线，莉娜「雪映晶心」将于 2027-01-23 上线。"
         ,"礼盒奖励与累计奖励来自 2026-12-21 热更规则表；活动起止时间以游戏内公告为准。"
       ]
     },

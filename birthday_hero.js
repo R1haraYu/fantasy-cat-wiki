@@ -15,7 +15,7 @@
   const caption = document.getElementById("heroCaption");
   const chip = document.getElementById("heroChip");
   const dots = document.getElementById("heroDots");
-  const WIKI_VERSION = "1.10.1";
+  const WIKI_VERSION = "1.11.0";
   if (!hero || !media || !caption) return;
 
   const roster = (window.CODEX || []).filter((c) => !c.hidden);

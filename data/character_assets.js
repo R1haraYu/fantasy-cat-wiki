@@ -566,6 +566,18 @@ window.CHARACTER_ASSETS = {
     "rarity": 2,
     "spine": "SK_Avatar_PrincessPea_L2",
     "mini": "SK_MiniAvatar_Winifred_01"
+   },
+   {
+    "index": 30,
+    "name": "星夜华服",
+    "desc": "在宁静的夜晚，翻动泛黄的书页。\n不变的星光倾泻而下，将她带回往昔。",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_30.webp",
+    "bust": "img/bust/T_Bust_10023_30.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp",
+    "art": "img/bust/T_Bust_10023_30.webp",
+    "rarity": 3,
+    "spine": "",
+    "mini": ""
    }
   ]
  },

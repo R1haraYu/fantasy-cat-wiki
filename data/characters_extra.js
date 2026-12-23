@@ -1054,6 +1054,17 @@ window.CHAR_EXTRA = {
     "avatar": "img/avatar_skin/T_Icon_Avatar_10023_10.webp",
     "bust": "",
     "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp"
+   },
+   {
+    "index": 30,
+    "name": "星夜华服",
+    "desc": "在宁静的夜晚，翻动泛黄的书页。\n不变的星光倾泻而下，将她带回往昔。",
+    "rarity": 3,
+    "unlockMethod": 3,
+    "unlockParam": "K_SkinKey_10023_30",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10023_30.webp",
+    "bust": "img/bust/T_Bust_10023_30.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10023_00.webp"
    }
   ],
   "battle": {
