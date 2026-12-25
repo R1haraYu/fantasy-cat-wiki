@@ -18,23 +18,23 @@ BlackCatRankCalculator
 ## 当前版本
 
 ```text
-站点版本         1.12.0
-App 版本         1.12.0
-App versionCode  19120
-最低 App 版本    1.12.0
+站点版本         1.12.1
+App 版本         1.12.1
+App versionCode  19121
+最低 App 版本    1.12.1
 发布方式         GitHub Actions（推送 v* tag 触发）
 Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 ```
 
-站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.12.0**。
+站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.12.1**。
 
-## 1.12.0 发布物（本地构建）
+## 1.12.1 发布物（本地构建）
 
 本地已构建：
 
 ```text
-app/release/app-release.apk        509,077,791 bytes
-app/release/wiki-site-1.12.0.zip   451,290,090 bytes
+app/release/app-release.apk        509,076,803 bytes
+app/release/wiki-site-1.12.1.zip   451,289,105 bytes
 app/release/site_manifest.json     2,303 files
 app/release/latest.json
 ```
@@ -42,18 +42,18 @@ app/release/latest.json
 哈希：
 
 ```text
-APK SHA-256       468258c9873bcc14fa114180b3507c3797fe741c660b03c7f3fc4f21cf4a4482
-站点 zip SHA-256  952e7bfb66bac45dafeeaf5481d18d333c51b382fa9874cd83b4255ee52c626b
-manifest SHA-256  6c161540b9a3907e6c9b221761dc5fe5e1e13415dbc3b22b96ccefaa3bed024b
+APK SHA-256       cdbd134885ed9ab35ba5716a30ffb5a9e20a25d2c13a085c474f03d94c57b397
+站点 zip SHA-256  feef71a0192684798c5d77358f1581ec22afdb8968dd99e21566e8220550c2cd
+manifest SHA-256  f3bf8100db1a93a83e1f8d7e885fefe90ea05f5ac7fd24bbf655c8610c367745
 latest.json       app/release/latest.json
 ```
 
-GitHub Release `v1.12.0`（CI 构建，已发布，tag `e010b9e`）：
+GitHub Release `v1.12.1`（CI 构建，已发布，tag `2b68c7c`）：
 
 ```text
-app-release.apk           509,074,595 bytes  SHA-256 0bd63e2488a2d215474918151a54cd33282871f6e135fd6f420df7a00a63abc8
-wiki-site-1.12.0.zip      451,286,878 bytes  SHA-256 d2aba15362d872074692be04fe21dbfb46e8a03ab4295528c9281bb623616fb6
-site_manifest.json        398,573 bytes      SHA-256 fd5ed98593a6d6e70538b4b186af2a813c9ebbf8258518e21c404b09c237666a
+app-release.apk           509,073,607 bytes  SHA-256 d41deaef499e94972e17c89d2ca70d1ca9ba654ab73c88f5c0419cc79f3624d6
+wiki-site-1.12.1.zip      451,285,889 bytes  SHA-256 27f9c3c9dac460b6b600b4eb04031b084365fb0018d96a91d9b94756f3577637
+site_manifest.json        398,573 bytes      SHA-256 2f086a3a3eb29fd143c3c06cf5e22093a3970e0c30220745980166c7fe0f9615
 ```
 
 > CI 与本地产物哈希因行尾（本地 CRLF / CI LF）不同；各自与同批 `latest.json` 一致，分发以 GitHub Release 的 `latest.json` 为准。
@@ -79,6 +79,12 @@ APK 内置全部站点内容与媒体，不依赖外网读取：
 ```
 
 站点 `page-ultimates.js` 与抽卡均使用本地 `media/ultimate`；`gacha/media`、`gacha/audio` 与 `site/download` 的重复/旧资源已删除。除站内「下载 App」导航链接外，站点不再引用任何外部资源。
+
+## 1.12.1 属性公式与详情精简（2026-12-25）
+
+- 角色属性：移除 HP/ATK 的 `RarityLevel_f` 稀有度加成；实机 1★辛德瑞拉 / 3★凯茜 / 2★奈亚逐项一致
+- 角色详情：删除移动端顶部概览摘要卡（名称/标签/四项数据/Lv·★/查看完整资料）及对应 JS/CSS
+- 站点与 App 1.12.1
 
 ## 1.12.0 同步 2026-12-25 热更（2026-12-25）
 
