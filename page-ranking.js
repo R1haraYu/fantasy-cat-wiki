@@ -104,7 +104,7 @@
     </section>`;
   }
   function scenarioLine() {
-    return "木桩：50级究极大食花";
+    return "木桩：50级究极大食花 · 11-30 快照";
   }
   function render(focusTab) {
     activeRows = outputData()[activeOutput];

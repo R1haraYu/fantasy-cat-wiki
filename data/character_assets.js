@@ -450,6 +450,18 @@ window.CHARACTER_ASSETS = {
     "rarity": 2,
     "spine": "SK_Avatar_YeYing_L2",
     "mini": "SK_MiniAvatar_Rina_01"
+   },
+   {
+    "index": 30,
+    "name": "雪映晶心",
+    "desc": "雪粒闪亮，小小的仙子漫步在银白的梦境之中。\n闭上眼睛，也许她会悄悄为你捎来祝福……",
+    "avatar": "img/avatar_skin/T_Icon_Avatar_10019_30.webp",
+    "bust": "img/bust/T_Bust_10019_30.webp",
+    "weaponIcon": "img/weapon/T_Icon_Weapon_10019_00.webp",
+    "art": "img/bust/T_Bust_10019_30.webp",
+    "rarity": 3,
+    "spine": "SK_Avatar_Rina_Skin_01",
+    "mini": "SK_MiniAvatar_Rina_Skin_01"
    }
   ]
  },

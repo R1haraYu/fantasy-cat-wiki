@@ -112,7 +112,9 @@
   "P_UI_Avatar_10019_10": "SK_Avatar_YeYing_L2",
   "P_UI_NPC_BoyCheshire": "SK_NPC_BoyCheshire",
   "P_UI_Avatar_10023_30": "SK_Avatar_Winifred_Skin_01",
-  "P_MiniAvatar_10023_30": "SK_MiniAvatar_Winifred_Skin_01"
+  "P_MiniAvatar_10023_30": "SK_MiniAvatar_Winifred_Skin_01",
+  "P_UI_Avatar_10019_30": "SK_Avatar_Rina_Skin_01",
+  "P_MiniAvatar_10019_30": "SK_MiniAvatar_Rina_Skin_01"
  },
  "models": [
   "SK_Avatar_Aladdin_L1",
@@ -226,6 +228,9 @@
   "SK_MiniAvatar_Wolfgirl_01",
   "SK_NPC_BoyCheshire",
   "SK_Avatar_Winifred_Skin_01",
-  "SK_MiniAvatar_Winifred_Skin_01"
+  "SK_MiniAvatar_Winifred_Skin_01",
+  "SK_Avatar_Rina_Skin_01",
+  "SK_Avatar_Rina_Skin_01_bg",
+  "SK_MiniAvatar_Rina_Skin_01"
  ]
 }
