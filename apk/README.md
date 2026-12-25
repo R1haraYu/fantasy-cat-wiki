@@ -18,42 +18,42 @@ BlackCatRankCalculator
 ## 当前版本
 
 ```text
-站点版本         1.11.1
-App 版本         1.11.1
-App versionCode  19111
-最低 App 版本    1.11.1
+站点版本         1.12.0
+App 版本         1.12.0
+App versionCode  19120
+最低 App 版本    1.12.0
 发布方式         GitHub Actions（推送 v* tag 触发）
 Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 ```
 
-站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.11.1**。
+站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.12.0**。
 
-## 1.11.1 发布物（本地构建）
+## 1.12.0 发布物（本地构建）
 
 本地已构建：
 
 ```text
-app/release/app-release.apk        497,456,180 bytes
-app/release/wiki-site-1.11.1.zip   439,757,485 bytes
-app/release/site_manifest.json     2,286 files
+app/release/app-release.apk        509,077,791 bytes
+app/release/wiki-site-1.12.0.zip   451,290,090 bytes
+app/release/site_manifest.json     2,303 files
 app/release/latest.json
 ```
 
 哈希：
 
 ```text
-APK SHA-256       2ee1a45594d79995d8b063487135506867b8e32c4b863ee5b157a9b51d6c2fcd
-站点 zip SHA-256  6cb9d9b4b0a775cd7541ed49a9bab0c7e9c88eaa82fb93d67a81d598f19c7e84
-manifest SHA-256  c1bdf4abfa72ecd54f8fb6e1b41f7bbdc203a5286c0e2de98e49708301b41c2b
+APK SHA-256       468258c9873bcc14fa114180b3507c3797fe741c660b03c7f3fc4f21cf4a4482
+站点 zip SHA-256  952e7bfb66bac45dafeeaf5481d18d333c51b382fa9874cd83b4255ee52c626b
+manifest SHA-256  6c161540b9a3907e6c9b221761dc5fe5e1e13415dbc3b22b96ccefaa3bed024b
 latest.json       app/release/latest.json
 ```
 
-GitHub Release `v1.11.1`（CI 构建，已发布，tag `4861c3f`）：
+GitHub Release `v1.12.0`（CI 构建，已发布，tag `e010b9e`）：
 
 ```text
-app-release.apk           497,452,964 bytes  SHA-256 7aa7125bc4d406739e710bf5e962fdb4a4f6229345cd763b060dd4f6aeeebc22
-wiki-site-1.11.1.zip      439,754,249 bytes  SHA-256 85c4d659e8382c8cedb8605cef40dbd47292ab3b0d39c7b6bae58e2282a4a2cc
-site_manifest.json        394,382 bytes      SHA-256 77d277dee7f8a547908dfaac36597ed846e1c576d7e18495a54c2ed7fdd51a99
+app-release.apk           509,074,595 bytes  SHA-256 0bd63e2488a2d215474918151a54cd33282871f6e135fd6f420df7a00a63abc8
+wiki-site-1.12.0.zip      451,286,878 bytes  SHA-256 d2aba15362d872074692be04fe21dbfb46e8a03ab4295528c9281bb623616fb6
+site_manifest.json        398,573 bytes      SHA-256 fd5ed98593a6d6e70538b4b186af2a813c9ebbf8258518e21c404b09c237666a
 ```
 
 > CI 与本地产物哈希因行尾（本地 CRLF / CI LF）不同；各自与同批 `latest.json` 一致，分发以 GitHub Release 的 `latest.json` 为准。
@@ -79,6 +79,14 @@ APK 内置全部站点内容与媒体，不依赖外网读取：
 ```
 
 站点 `page-ultimates.js` 与抽卡均使用本地 `media/ultimate`；`gacha/media`、`gacha/audio` 与 `site/download` 的重复/旧资源已删除。除站内「下载 App」导航链接外，站点不再引用任何外部资源。
+
+## 1.12.0 同步 2026-12-25 热更（2026-12-25）
+
+- 莉娜「雪映晶心」上线：角色皮肤 3、重绘半身、Spine 立绘+背景+Q版；付费商店 880 紫晶
+- 终极大食花实装：3-9-3「怎么老是你？」Lv90 Boss；PIC_42 头像；67 关敌人等级调整；怪物 101、关卡 116、搜索 996
+- 全角色星阶系数 1.25/1.4/1.6/1.85/2.15/2.5；角色详情 0★ 面板 +25%；排行仍 11-30 快照
+- 10023_30 星夜华服增加背景层；贸易战新增欧米伽梦境水晶；阿尔法限定池数据（模拟器仅常规祈愿）
+- 道具 277（隐藏 13 / 可见 264）、付费商店 45、贸易战 46、角色 30、活动 2
 
 ## 1.11.1 隐藏未实装内容 + Spine（2026-12-23）
 
