@@ -3,7 +3,7 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "1.12.0";
+  const WIKI_VERSION = "1.12.1";
   const IN_APP = location.hostname === "appassets.androidplatform.net";
   const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
