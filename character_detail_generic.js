@@ -4,7 +4,7 @@
   const ASSETS = window.CHARACTER_ASSETS || {};
   const GROWTH = window.CHARACTER_GROWTH || {};
   // Voice data (data/characters_voice.js) is lazy-loaded when the 语音 tab opens.
-  const VOICE_SRC = 'data/characters_voice.js?v=21&r=1.12.1';
+  const VOICE_SRC = 'data/characters_voice.js?v=21&r=1.12.2';
   let voiceRequest = null;
   const query = new URLSearchParams(location.search);
   const id = Number(query.get('id') || 10001);
@@ -279,6 +279,12 @@
   }
   fitShowroom();
   window.addEventListener('resize', fitShowroom);
+  window.addEventListener('resize', () => {
+    // Switch manual desktop/phone values at the same breakpoint as the
+    // stylesheet.  The Q-version still uses its compact fit.
+    if (fullPlayer) applyManualShowroomVars();
+    if (currentMode === 'mini' && miniPlayer) scheduleStageNormalize(80);
+  });
   requestAnimationFrame(fitShowroom);
   setTimeout(fitShowroom, 250);
 
@@ -297,6 +303,53 @@
   function canSpine() { return !!(window.spine && typeof window.spine.SpinePlayer === 'function'); }
   const SPINE_ROOT = 'assets/spine/models/';
   function spinePath(base) { return base && base.indexOf('assets/') === 0 ? base : SPINE_ROOT + base + '/' + base; }
+  // The in-game SkeletonGraphic is always 640x1024 at spineRoot scale 1.2.
+  // Its native camera spans this fixed skeleton-coordinate rectangle; it is
+  // never fitted to the visible bounds of an individual model.  A 900x1950
+  // native view at 1.2 maps exactly onto the 1080x2340 showroom canvas, so the
+  // full stage can draw companions that extend outside the 640x1024 rect
+  // without clipping them at the RectTransform edge.
+  const FULL_STAGE_VIEW = {
+    x: -450, y: -475, width: 900, height: 1950,
+    padLeft: 0, padRight: 0, padTop: 0, padBottom: 0,
+    transitionTime: 0, animations: {}
+  };
+  function fullStageViewport() { return Object.assign({}, FULL_STAGE_VIEW, { animations: {} }); }
+  function manualFullLayout() {
+    const row = (window.STAGE_MANUAL || {})[String(c.id)] || {};
+    const phone = window.matchMedia('(max-width:900px)').matches;
+    return (phone && row.fullMobile) || row.full || { scale: 1, x: 0, y: 0 };
+  }
+  function applyManualShowroomVars() {
+    const room = document.getElementById('showroom');
+    if (!room) return null;
+    const cfg = manualFullLayout();
+    const scale = Number(cfg.scale) > 0 ? Number(cfg.scale) : 1;
+    room.style.setProperty('--stage-scale', String(scale));
+    room.style.setProperty('--stage-x', Number(cfg.x || 0) + 'px');
+    room.style.setProperty('--stage-y', Number(cfg.y || 0) + 'px');
+    room.dataset.stageLayout = 'manual';
+    window.__stageManual = {
+      id: String(c.id), name: c.name, mode: 'full',
+      source: 'data/stage_manual.js',
+      breakpoint: window.matchMedia('(max-width:900px)').matches ? 'mobile' : 'desktop',
+      scale, x: Number(cfg.x || 0), y: Number(cfg.y || 0),
+      view: { x: FULL_STAGE_VIEW.x, y: FULL_STAGE_VIEW.y, width: FULL_STAGE_VIEW.width, height: FULL_STAGE_VIEW.height },
+      gameFrame: { width: 640, height: 1024, scale: 1.2 }
+    };
+    return cfg;
+  }
+  function useFixedFullViewport(player) {
+    if (!player || !player.config) return false;
+    // All layers share the same skeleton origin in game.  Assigning the exact
+    // same fixed camera to main + companion players preserves their alignment.
+    player.config.viewport = Object.assign({}, player.config.viewport || {}, fullStageViewport());
+    const name = firstAnimation(player);
+    if (!name) return false;
+    const anim = player.skeleton && player.skeleton.data && player.skeleton.data.findAnimation(name);
+    if (anim && typeof player.setViewport === 'function') player.setViewport(anim);
+    return true;
+  }
   // Some showroom portraits composite separate companion skeletons
   // (*_BG / *_book / *_frame). Resolve all matches from the extracted list.
   function spineCompanionsFor(base) {
@@ -374,19 +427,10 @@
   }
   // A few mini skeletons only have valid bounds with the "wide" attachment
   // restore. Their bounds include effect slots, so the normal stage scale makes
-  // the character overflow the phone stage. Use a compact refit for those models.
+  // the character overflow the phone stage. Let the shared pixel fit normalize
+  // them together with every other model instead of applying a second scale.
   function refitWideMini(player) {
-    try {
-      if (!player || !player.canvas || !player.__stageBase) return;
-      if (!window.matchMedia('(max-width:900px)').matches) return;
-      const box = player.canvas.closest ? player.canvas.closest('#spine-mini') : null;
-      if (!box) return;
-      const cfg = (window.STAGE_LAYOUT || {})[player.__stageBase];
-      if (!cfg) return;
-      player.canvas.style.transformOrigin = '50% 100%';
-      player.canvas.style.transform = 'translate(' + cfg.dx + '%, ' + cfg.dy + '%) scale(' + (cfg.s * 0.5) + ')';
-      box.style.bottom = '40%';
-    } catch (e) {}
+    if (player === miniPlayer) scheduleStageNormalize(0);
   }
   function validViewport(v) {
     return !!(v && Number.isFinite(v.x) && Number.isFinite(v.y) &&
@@ -446,7 +490,12 @@
       if (typeof player.play === 'function') player.play();
       const track = player.animationState && player.animationState.getCurrent(0);
       if (track) track.loop = true;
-      if (player === fullPlayer || fullBgPlayers.indexOf(player) >= 0) scheduleCompanionViewportSync();
+      if (player === fullPlayer || fullBgPlayers.indexOf(player) >= 0) {
+        useFixedFullViewport(player);
+        scheduleCompanionViewportSync();
+      } else if (player === miniPlayer) {
+        scheduleStageNormalize(80);
+      }
       return true;
     } catch (e) { return false; }
   }
@@ -463,69 +512,17 @@
       return ['idle','Idle','idle_01','idle_02','idle_03','action_01','move','run'].find((n) => names.includes(n)) || names[0];
     } catch (e) { return null; }
   }
-  function animViewport(player) {
-    const name = firstAnimation(player);
-    if (!name || !player.calculateAnimationViewport) return null;
-    const anim = player.skeleton.data.findAnimation(name);
-    if (!anim) return null;
-    const vp = {};
-    player.calculateAnimationViewport(anim, vp);
-    return validViewport(vp) ? vp : null;
-  }
-  function unionViewport(a, b) {
-    const minX = Math.min(a.x, b.x);
-    const minY = Math.min(a.y, b.y);
-    const maxX = Math.max(a.x + a.width, b.x + b.width);
-    const maxY = Math.max(a.y + a.height, b.y + b.height);
-    return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
-  }
-  function applySharedViewport(player, shared) {
-    if (!player || !player.config) return;
-    player.config.viewport = Object.assign({}, player.config.viewport || {}, shared);
-    const name = firstAnimation(player);
-    if (!name) return;
-    try {
-      player.setAnimation(name, true);
-      if (typeof player.play === 'function') player.play();
-      const track = player.animationState && player.animationState.getCurrent(0);
-      if (track) track.loop = true;
-      if (typeof player.drawFrame === 'function') player.drawFrame(true);
-    } catch (e) {}
-  }
-  function resetAutoViewport(player) {
-    if (!player || !player.config || !player.config.viewport) return;
-    const vp = player.config.viewport;
-    delete vp.x; delete vp.y; delete vp.width; delete vp.height;
-    const name = firstAnimation(player);
-    if (!name) return;
-    try {
-      player.setAnimation(name, true);
-      if (typeof player.play === 'function') player.play();
-    } catch (e) {}
-  }
-  // Main + *_BG companions share one world space in-game. SpinePlayer otherwise
-  // auto-fits each skeleton independently, so dolls end up at the wrong scale.
+  // Main + *_BG companions share one world space in-game. Give every layer the
+  // same fixed game camera rather than letting SpinePlayer auto-fit each one.
   function maybeSyncCompanionViewport(force) {
-    if (!fullPlayer || !fullPlayer.skeleton || !fullPlayer.__skinApplied) return false;
-    const comps = fullBgPlayers.filter((p) => p && p.skeleton && p.__skinApplied);
-    if (!comps.length) return false;
+    if (!fullPlayer || !fullPlayer.config || !fullPlayer.skeleton) return false;
+    const group = [fullPlayer, ...fullBgPlayers.filter((p) => p && p.skeleton)];
     const key = fullBase + '|' + fullBgBases.join('+');
     if (!force && fullPlayer.__viewportSynced === key) return true;
-    const vpMain = animViewport(fullPlayer);
-    if (!vpMain) return false;
-    let sharedVp = vpMain;
-    for (const p of comps) {
-      const vp = animViewport(p);
-      if (!vp) return false;
-      sharedVp = unionViewport(sharedVp, vp);
-    }
-    const shared = Object.assign(sharedVp, {
-      padLeft: '6%', padRight: '6%', padTop: '6%', padBottom: '6%',
-      transitionTime: 0,
-      animations: {}
-    });
-    applySharedViewport(fullPlayer, shared);
-    for (const p of comps) applySharedViewport(p, shared);
+    // Fixed game-space camera for the main skeleton and every companion layer.
+    // Do not union animation bounds here: that was the old automatic fit and
+    // made the character scale/position drift away from the in-game prefab.
+    group.forEach(useFixedFullViewport);
     fullPlayer.__viewportSynced = key;
     return true;
   }
@@ -538,16 +535,266 @@
     };
     setTimeout(tick, 50);
   }
-  function applyStageLayout(player, base) {
+  // Compact Q-version fit only. Full-body portraits above use the fixed game
+  // camera plus the hand-authored table in data/stage_manual.js; this fallback
+  // is retained for the separate Q showroom whose wrappers have different
+  // native sizes. It is never invoked for a full-body character.
+  const STAGE_FIT = {
+    mini: { height: 0.46, width: 0.86, bottom: 0.80 },
+  };
+  const stageMeasureCanvas = document.createElement('canvas');
+  let stageMeasureCtx = null;
+  let stageFitTimer = 0;
+  let stageFitToken = 0;
+  let stageFitAttempts = 0;
+
+  function measureStagePlayer(player) {
+    try {
+      const canvas = player && player.canvas;
+      if (!canvas || !canvas.isConnected || !player.skeleton || !canvas.width || !canvas.height) return null;
+      if (typeof player.drawFrame !== 'function') return null;
+      // WebGL canvases are cleared after compositing. Draw and read in the same
+      // task so we measure the actual visible pixels, not a blank framebuffer.
+      player.drawFrame(false);
+      const w = canvas.width, h = canvas.height;
+      stageMeasureCanvas.width = w;
+      stageMeasureCanvas.height = h;
+      if (!stageMeasureCtx) stageMeasureCtx = stageMeasureCanvas.getContext('2d', { willReadFrequently: true });
+      if (!stageMeasureCtx) return null;
+      stageMeasureCtx.clearRect(0, 0, w, h);
+      stageMeasureCtx.drawImage(canvas, 0, 0);
+      const pixels = stageMeasureCtx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+      const step = 2;
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          if (pixels[(y * w + x) * 4 + 3] > 12) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < 0) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height || !canvas.clientWidth) return null;
+      const sx = rect.width / w, sy = rect.height / h;
+      return {
+        left: rect.left + minX * sx,
+        top: rect.top + minY * sy,
+        right: rect.left + (maxX + 1 + step - 1) * sx,
+        bottom: rect.top + (maxY + 1 + step - 1) * sy,
+        baseLeft: rect.left,
+        baseTop: rect.top,
+        parentScale: rect.width / canvas.clientWidth,
+      };
+    } catch (e) { return null; }
+  }
+
+  function sampleStageGroup(layers) {
+    const states = layers.map((player) => {
+      const entry = player.animationState && player.animationState.getCurrent(0);
+      return {
+        player, entry, paused: player.paused,
+        trackTime: entry ? entry.trackTime : 0,
+        animationLast: entry ? entry.animationLast : -1,
+        trackLast: entry ? entry.trackLast : -1,
+        nextTrackLast: entry ? entry.nextTrackLast : -1,
+      };
+    });
+    const frames = [];
+    try {
+      for (const s of states) if (s.entry) s.player.pause();
+      // Sample a whole idle loop before choosing the shared box. Idle poses in
+      // several skeletons swing hair/cape far to one side; fitting a single
+      // frame would otherwise make the character visibly drift.
+      const phaseCount = 12;
+      for (let j = 0; j < phaseCount; j++) {
+        for (const s of states) {
+          if (!s.entry) continue;
+          const duration = s.entry.animation && s.entry.animation.duration;
+          s.entry.trackTime = duration ? duration * j / phaseCount : 0;
+          s.entry.animationLast = -1;
+          s.entry.trackLast = -1;
+          s.entry.nextTrackLast = -1;
+          s.player.animationState.update(0);
+          s.player.animationState.apply(s.player.skeleton);
+          s.player.skeleton.updateWorldTransform();
+        }
+        const boxes = layers.map(measureStagePlayer);
+        if (boxes.some((b) => !b)) continue;
+        const union = boxes.reduce((b, x) => ({
+          left: Math.min(b.left, x.left), top: Math.min(b.top, x.top),
+          right: Math.max(b.right, x.right), bottom: Math.max(b.bottom, x.bottom),
+        }), { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity });
+        frames.push({
+          ...union,
+          main: boxes[0],
+          baseLeft: boxes[0].baseLeft, baseTop: boxes[0].baseTop,
+          parentScale: boxes[0].parentScale,
+        });
+      }
+    } finally {
+      for (const s of states) {
+        if (s.entry) {
+          s.entry.trackTime = s.trackTime;
+          s.entry.animationLast = s.animationLast;
+          s.entry.trackLast = s.trackLast;
+          s.entry.nextTrackLast = s.nextTrackLast;
+          s.player.animationState.update(0);
+          s.player.animationState.apply(s.player.skeleton);
+          s.player.skeleton.updateWorldTransform();
+        }
+        s.player.paused = s.paused;
+        if (s.entry && !s.paused) s.player.play();
+      }
+    }
+    return frames;
+  }
+
+  function fitStageGroup(players, base, kind) {
+    try {
+      const layers = (players || []).filter(Boolean);
+      if (!layers.length) return false;
+      if (layers.some((p) => !p.canvas || !p.skeleton || !p.__skinApplied || !p.canvas.isConnected)) return false;
+      const stage = document.querySelector('.stage');
+      if (!stage) return false;
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.width < 2 || stageRect.height < 2) return false;
+      // Measure from an untransformed canvas so repeated fits/resizes do not
+      // compound the previous transform.
+      for (const p of layers) {
+        p.canvas.style.transformOrigin = '0 0';
+        p.canvas.style.transform = 'none';
+      }
+      const frames = sampleStageGroup(layers);
+      if (!frames.length) return false;
+      const meanOf = (list) => list.reduce((acc, f) => ({
+        left: acc.left + f.left / list.length,
+        top: acc.top + f.top / list.length,
+        right: acc.right + f.right / list.length,
+        bottom: acc.bottom + f.bottom / list.length,
+      }), { left: 0, top: 0, right: 0, bottom: 0 });
+      const mean = meanOf(frames);
+      const mainFrames = frames.map((f) => f.main);
+      const mainMean = meanOf(mainFrames);
+      const unionWidth = mean.right - mean.left, unionHeight = mean.bottom - mean.top;
+      const mainWidth = mainMean.right - mainMean.left, mainHeight = mainMean.bottom - mainMean.top;
+      const mainWidthMax = Math.max(...mainFrames.map((f) => f.right - f.left));
+      const mainHeightMax = Math.max(...mainFrames.map((f) => f.bottom - f.top));
+      // A few showcase models add a huge ambient background/effect layer
+      // around a small character. Fitting that union would make the main
+      // character tiny, so switch to a character-focused box only when the
+      // background dominates both dimensions (e.g. FoxGirl's snow scene).
+      // Every layer still receives the same transform and keeps its world
+      // alignment; only the secondary art may leave the frame.
+      const mainFocused = mainWidth / unionWidth < 0.45 && mainHeight / unionHeight < 0.6;
+      const fitFrames = mainFocused ? mainFrames : frames;
+      const fitMean = mainFocused ? mainMean : mean;
+      const fitWidth = fitMean.right - fitMean.left, fitHeight = fitMean.bottom - fitMean.top;
+      // Fit against the largest silhouette in the loop so no pose is clipped;
+      // bow toward the average center and bottom so the character does not
+      // visibly bias to one side as hair/cape swings.
+      const widthMax = Math.max(...fitFrames.map((f) => f.right - f.left));
+      const heightMax = Math.max(...fitFrames.map((f) => f.bottom - f.top));
+      const meanCenterX = (fitMean.left + fitMean.right) / 2;
+      const cfg = STAGE_FIT[kind];
+      if (!cfg || !(unionWidth > 0) || !(unionHeight > 0) || !(fitWidth > 0) || !(fitHeight > 0)) return false;
+      const scale = Math.min((stageRect.height * cfg.height) / heightMax, (stageRect.width * cfg.width) / widthMax);
+      if (!Number.isFinite(scale) || scale <= 0) return false;
+      const primary = frames[0];
+      const desiredCenter = stageRect.left + stageRect.width / 2;
+      const desiredBottom = stageRect.top + stageRect.height * cfg.bottom;
+      const translateX = (desiredCenter - primary.baseLeft - scale * (meanCenterX - primary.baseLeft)) / primary.parentScale;
+      const translateY = (desiredBottom - primary.baseTop - scale * (fitMean.bottom - primary.baseTop)) / primary.parentScale;
+      if (!Number.isFinite(translateX) || !Number.isFinite(translateY)) return false;
+      const transform = 'translate(' + translateX.toFixed(3) + 'px,' + translateY.toFixed(3) + 'px) scale(' + scale.toFixed(5) + ')';
+      for (const p of layers) {
+        p.canvas.style.transformOrigin = '0 0';
+        p.canvas.style.transform = transform;
+        p.canvas.dataset.stageFit = kind;
+      }
+      window.__stageFit = window.__stageFit || {};
+      window.__stageFit[kind] = {
+        base, scale: Number(scale.toFixed(5)), transform,
+        focus: mainFocused ? 'main' : 'composition',
+        source: {
+          width: Number(fitWidth.toFixed(1)), height: Number(fitHeight.toFixed(1)),
+          widthMin: Number(Math.min(...fitFrames.map((f) => f.right - f.left)).toFixed(1)),
+          widthMax: Number(widthMax.toFixed(1)),
+          heightMin: Number(Math.min(...fitFrames.map((f) => f.bottom - f.top)).toFixed(1)),
+          heightMax: Number(heightMax.toFixed(1)),
+          frames: frames.length,
+        },
+        composition: {
+          width: Number(unionWidth.toFixed(1)), height: Number(unionHeight.toFixed(1)),
+        },
+        main: {
+          width: Number(mainWidth.toFixed(1)), height: Number(mainHeight.toFixed(1)),
+          widthMax: Number(mainWidthMax.toFixed(1)), heightMax: Number(mainHeightMax.toFixed(1)),
+          widthShare: Number((mainWidth / unionWidth).toFixed(3)),
+          heightShare: Number((mainHeight / unionHeight).toFixed(3)),
+        },
+        target: { height: Number((stageRect.height * cfg.height).toFixed(1)), maxWidth: Number((stageRect.width * cfg.width).toFixed(1)), bottom: Number((stageRect.height * cfg.bottom).toFixed(1)) },
+        layers: layers.length,
+      };
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function stageGroupReady(players, kind) {
+    if (!players.length || players.some((p) => !p || !p.canvas || !p.skeleton || !p.__skinApplied || !p.canvas.isConnected)) return false;
+    // Main + companion skeletons share one viewport. Wait for that sync before
+    // measuring; otherwise the union would use mismatched world spaces.
+    if (kind === 'full' && fullBgPlayers.length && !fullPlayer.__viewportSynced) return false;
+    // Animation changes pass through a short zoom/pan transition. Measuring
+    // during that transition captures a temporary frame and leaves the final
+    // pose off-center (e.g. IcePrince / Aurora on phones).
+    const now = performance.now();
+    for (const p of players) {
+      const transition = Number(p.config && p.config.viewport && p.config.viewport.transitionTime) || 0;
+      if (transition && p.currentViewport && now - (p.viewportTransitionStart || 0) < transition * 1000) return false;
+    }
+    return true;
+  }
+
+  function normalizeStageNow(token) {
+    if (token !== stageFitToken) return;
+    let active = false, ready = false;
+    if (currentMode === 'mini' && miniPlayer) {
+      active = true;
+      const group = [miniPlayer];
+      ready = stageGroupReady(group, 'mini');
+      if (ready) ready = fitStageGroup(group, miniBase, 'mini');
+    }
+    if (!active || !ready) {
+      if (stageFitAttempts++ < 30) stageFitTimer = setTimeout(() => normalizeStageNow(token), 200);
+      else stageFitAttempts = 0;
+    } else {
+      stageFitAttempts = 0;
+    }
+  }
+
+  function scheduleStageNormalize(delay) {
+    clearTimeout(stageFitTimer);
+    stageFitAttempts = 0;
+    const token = ++stageFitToken;
+    stageFitTimer = setTimeout(() => normalizeStageNow(token), typeof delay === 'number' ? delay : 80);
+  }
+
+  function applyStageLayout(player, base, kind) {
     if (!player || !player.canvas) return;
-    // Desktop keeps the fixed in-game showroom composition. Mobile applies
-    // per-model normalization because the extracted full-body skeletons use
-    // different native content sizes (e.g. Alpha/RedHat is much smaller).
-    if (!window.matchMedia('(max-width:900px)').matches) { player.canvas.style.transform = ''; return; }
-    const cfg = (window.STAGE_LAYOUT || {})[base];
-    player.canvas.style.transformOrigin = '50% 100%';
-    if (!cfg) { player.canvas.style.transform = ''; return; }
-    player.canvas.style.transform = 'translate(' + cfg.dx + '%, ' + cfg.dy + '%) scale(' + cfg.s + ')';
+    player.__stageBase = base;
+    if (kind === 'mini') {
+      scheduleStageNormalize(80);
+      return;
+    }
+    // Full-body portraits use the explicit, per-character manual layout.  The
+    // same native viewport and CSS variables are applied to every skeleton in
+    // the composition (main + _BG/_book/_frame companions).
+    applyManualShowroomVars();
+    useFixedFullViewport(player);
   }
   function clearFullBg() {
     for (const p of fullBgPlayers) disposePlayer(p);
@@ -561,10 +808,7 @@
       delete window.__charPlayers.fullBg;
       delete window.__charPlayers.fullBgs;
     }
-    if (fullPlayer) {
-      fullPlayer.__viewportSynced = '';
-      resetAutoViewport(fullPlayer);
-    }
+    if (fullPlayer) fullPlayer.__viewportSynced = '';
   }
   function createFullBg(base) {
     const box = $('#spine-full-bg');
@@ -592,9 +836,10 @@
         const player = new window.spine.SpinePlayer(id, {
           skelUrl: spinePath(comp) + '.skel', atlasUrl: spinePath(comp) + '.atlas',
           showControls: false, premultipliedAlpha: false, backgroundColor: '#00000000',
-          alpha: true, width: 640, height: 1024
+          alpha: true, width: 1080, height: 2340,
+          viewport: fullStageViewport()
         });
-        applyStageLayout(player, base);
+        applyStageLayout(player, base, 'full');
         fullBgPlayers.push(player);
         waitAndLoop(player);
       });
@@ -620,10 +865,11 @@
       fullPlayer = new window.spine.SpinePlayer('spine-full', {
         skelUrl: spinePath(base) + '.skel', atlasUrl: spinePath(base) + '.atlas',
         showControls: false, premultipliedAlpha: false, backgroundColor: '#00000000',
-        alpha: true, width: 640, height: 1024
+        alpha: true, width: 1080, height: 2340,
+        viewport: fullStageViewport()
       });
       fullBase = base;
-      applyStageLayout(fullPlayer, base);
+      applyStageLayout(fullPlayer, base, 'full');
       window.__charPlayers = window.__charPlayers || {}; window.__charPlayers.full = fullPlayer;
       waitAndLoop(fullPlayer);
       createFullBg(base);
@@ -642,7 +888,7 @@
       });
       miniPlayer.__stageBase = base;
       miniBase = base;
-      applyStageLayout(miniPlayer, base);
+      applyStageLayout(miniPlayer, base, 'mini');
       window.__charPlayers = window.__charPlayers || {}; window.__charPlayers.mini = miniPlayer;
       waitAndLoop(miniPlayer);
       setTimeout(buildActions, 900);

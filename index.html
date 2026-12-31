@@ -6,11 +6,11 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon.png">
   <title>首页 · 幻想之都的黑猫 Wiki</title>
-  <link rel="stylesheet" href="style.css?r=1.12.1">
-  <link rel="stylesheet" href="theme2.css?v=4&r=1.12.1">
-  <link rel="stylesheet" href="responsive.css?v=5&r=1.12.1">
-  <script src="site2.js?v=17&r=1.12.1" defer></script>
-  <link rel="stylesheet" href="home.css?v=2&r=1.12.1">
+  <link rel="stylesheet" href="style.css?r=1.12.2">
+  <link rel="stylesheet" href="theme2.css?v=4&r=1.12.2">
+  <link rel="stylesheet" href="responsive.css?v=5&r=1.12.2">
+  <script src="site2.js?v=17&r=1.12.2" defer></script>
+  <link rel="stylesheet" href="home.css?v=2&r=1.12.2">
 </head>
 <body class="v2 home-body">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -32,14 +32,14 @@
         <a href="story.html">剧情</a>
         <a href="quests.html">任务</a>
         <a href="systems.html">系统</a>
-        <a href="ranking.html">排行</a>
+        <a href="guides.html">攻略</a>
       </nav>
       <form class="pv-search" action="search.html" role="search">
         <span aria-hidden="true">⌕</span>
         <input name="q" type="search" placeholder="全站搜索" aria-label="全站搜索">
       </form>
       <div class="header-actions">
-        <span class="pv-version">1.12.1</span>
+        <span class="pv-version">1.12.2</span>
         <a class="app-download" href="https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk" title="下载离线 Wiki App">下载 App</a>
       </div>
     </div>
@@ -55,7 +55,7 @@
         </form>
       </div>
       <div class="v2-hero-art pv-birthday-art" id="birthdayHero">
-        <span class="v2-art-chip" id="heroChip">VERSION / 1.12.1</span>
+        <span class="v2-art-chip" id="heroChip">VERSION / 1.12.2</span>
         <div class="v2-hero-media" id="heroMedia"></div>
         <div class="v2-hero-dots pv-hero-dots" id="heroDots" aria-hidden="true"></div>
         <div class="v2-hero-caption" id="heroCaption"></div>
@@ -64,7 +64,7 @@
 
     <section class="pv-task-grid" aria-label="主要入口">
       <a class="pv-task" href="characters.html">
-        <span class="pv-task-icon"><img src="img/rank_avatar/10001.webp" alt=""></span>
+        <span class="pv-task-icon"><img src="img/icon/10001.webp" alt=""></span>
         <span><b>角色图鉴</b></span>
         <span class="count"><b>30</b> 位可见</span>
       </a>
@@ -83,10 +83,10 @@
         <span><b>关卡一览</b></span>
         <span class="count"><b>116</b> 关</span>
       </a>
-      <a class="pv-task" href="ranking.html">
-        <span class="pv-task-icon"><img src="img/rank_avatar/10025.webp" alt=""></span>
-        <span><b>模拟排行</b></span>
-        
+      <a class="pv-task" href="guides.html">
+        <span class="pv-task-icon"><img src="img/guides/card.webp" alt=""></span>
+        <span><b>攻略</b></span>
+        <span class="count"><b id="guideCount">2</b> 篇</span>
       </a>
       <a class="pv-task" href="map.html">
         <span class="pv-task-icon"><img src="img/map/arrow.webp" alt=""></span>
@@ -95,13 +95,8 @@
       </a>
     </section>
 
-    <a class="home-gacha-banner" href="gacha/index.html">
-      <span class="hgb-icon"><img src="img/item/T_Icon_Item_Gacha02.webp" alt=""></span>
-      <span class="hgb-copy"><b>许愿模拟器</b></span>
-      <span class="hgb-cta">进入抽卡 <i>→</i></span>
-    </a>
 
-    <a class="home-gacha-banner home-event-banner" href="events.html">
+    <a class="home-feature-banner home-event-banner" href="events.html">
       <span class="hgb-icon"><img src="img/event/christmas_gift.webp" alt=""></span>
       <span class="hgb-copy"><b>圣诞礼物屋</b></span>
       <span class="hgb-cta">查看活动 <i>→</i></span>
@@ -118,10 +113,11 @@
   </main>
 
 
-  <script src="data.js?v=22&r=1.12.1"></script>
-  <script src="data/character_assets.js?v=21&r=1.12.1"></script>
-  <script src="birthday_hero.js?v=6&r=1.12.1"></script>
-  <script src="home.js?v=1&r=1.12.1"></script>
+  <script src="data.js?v=22&r=1.12.2"></script>
+  <script src="data/character_assets.js?v=21&r=1.12.2"></script>
+  <script src="birthday_hero.js?v=6&r=1.12.2"></script>
+  <script src="data/guides-index.js?v=1&r=1.12.2"></script>
+  <script src="home.js?v=1&r=1.12.2"></script>
 </body>
 </html>
 

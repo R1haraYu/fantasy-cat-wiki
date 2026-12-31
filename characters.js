@@ -4,7 +4,6 @@
   const roster = (window.CODEX || []).filter((c) => !c.hidden);
   const assets = window.CHARACTER_ASSETS || {};
   const grid = document.getElementById("characterGrid");
-  const count = document.getElementById("visibleCount");
   const qInput = document.getElementById("pv-q");
   const raritySelect = document.getElementById("pv-rarity");
   const elementSelect = document.getElementById("pv-element");
@@ -47,7 +46,6 @@
       if (q && !`${c.name} ${c.rarity} ${c.element} ${c.job} ${c.race}`.includes(q)) return false;
       return true;
     });
-    count.textContent = String(rows.length);
     grid.innerHTML = rows.length ? rows.map((c) => `
       <a class="pv-index-card" href="${SITE}character_detail.html?id=${c.id}">
         <span class="pv-index-rarity">${esc(c.rarity)}</span>

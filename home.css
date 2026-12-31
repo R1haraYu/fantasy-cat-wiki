@@ -596,17 +596,6 @@ a { color: inherit; }
   color: var(--pv-muted);
   font: 12px/1.7 var(--v2-sans, sans-serif);
 }
-.pv-page-head .pv-total {
-  flex: none;
-  padding: 11px 15px;
-  border: 1px solid var(--pv-line);
-  border-radius: 10px;
-  background: rgba(255, 250, 241, .65);
-  color: var(--pv-muted);
-  font: 10px/1.2 var(--v2-sans, sans-serif);
-  white-space: nowrap;
-}
-.pv-page-head .pv-total b { color: var(--pv-green); font: 600 20px/1 var(--v2-serif, serif); }
 .pv-filter {
   display: grid;
   grid-template-columns: minmax(180px, 1.6fr) repeat(3, minmax(110px, .7fr)) auto;
@@ -791,7 +780,6 @@ body.v2 .app-download.app-download-hero { display: none; }
   .pv-community-card img { width: 64px; height: 64px; }
   .pv-page-head { flex-direction: column; gap: 12px; padding: 10px 0 14px; }
   .pv-page-head h1 { font-size: 36px; }
-  .pv-page-head .pv-total { padding: 8px 11px; }
   .pv-filter { padding: 8px; gap: 6px; grid-template-columns: 1fr 1fr; }
   .pv-filter label { font-size: 8px; }
   .pv-filter input, .pv-filter select { height: 30px; font-size: 10px; }
@@ -833,28 +821,16 @@ body.v2 .app-download.app-download-hero { display: none; }
 
 
 
-/* gacha simulator entry: full-width row under the six wiki cards */
-.pv-task-grid .gacha-entry{
-  grid-column:1 / -1;
-  min-height:66px;
-  justify-content:center;
-  gap:13px;
-  background:linear-gradient(100deg,rgba(255,250,240,.96),rgba(243,226,193,.9));
-  border-color:rgba(185,151,94,.55);
-}
-.pv-task-grid .gacha-entry:hover{background:linear-gradient(100deg,rgba(255,252,246,1),rgba(246,231,201,.98))}
-.pv-task-grid .gacha-entry .count{margin-left:0;color:#946a34;font-family:Georgia,serif;letter-spacing:.16em}
-@media(max-width:760px){.pv-task-grid .gacha-entry{grid-column:1 / -1;min-height:58px;justify-content:flex-start;padding-left:14px}}
 
-/* gacha simulator feature banner */
-.home-gacha-banner{
+/* feature banner */
+.home-feature-banner{
   display:flex;align-items:center;gap:14px;margin-top:12px;padding:15px 20px;
   border:1px solid rgba(185,151,94,.58);border-radius:13px;
   background:linear-gradient(100deg,rgba(255,250,240,.97),rgba(247,234,210,.94));
   box-shadow:0 8px 22px rgba(68,47,25,.08),inset 0 1px 0 rgba(255,255,255,.8);
   text-decoration:none;color:inherit;transition:.18s;
 }
-.home-gacha-banner:hover{transform:translateY(-2px);border-color:rgba(170,128,66,.8);box-shadow:0 11px 26px rgba(68,47,25,.12)}
+.home-feature-banner:hover{transform:translateY(-2px);border-color:rgba(170,128,66,.8);box-shadow:0 11px 26px rgba(68,47,25,.12)}
 .hgb-icon{width:50px;height:50px;flex:none;border:1px solid rgba(174,137,82,.55);border-radius:11px;background:rgba(255,251,242,.8);display:grid;place-items:center;overflow:hidden}
 .hgb-icon img{width:44px;height:44px;object-fit:contain}
 .hgb-copy{display:flex;flex-direction:column;min-width:0}
@@ -863,9 +839,9 @@ body.v2 .app-download.app-download-hero { display: none; }
 .hgb-copy em{font:normal 11px/1.4 var(--v2-sans,sans-serif);color:#887154;margin-top:3px}
 .hgb-cta{margin-left:auto;flex:none;color:#7d552b;font:600 12px/1 var(--v2-sans,sans-serif);letter-spacing:.06em}
 .hgb-cta i{font-style:normal;margin-left:3px;transition:transform .18s;display:inline-block}
-.home-gacha-banner:hover .hgb-cta i{transform:translateX(3px)}
+.home-feature-banner:hover .hgb-cta i{transform:translateX(3px)}
 @media(max-width:760px){
-  .home-gacha-banner{padding:12px 14px;gap:10px;border-radius:12px}
+  .home-feature-banner{padding:12px 14px;gap:10px;border-radius:12px}
   .hgb-icon{width:42px;height:42px}
   .hgb-icon img{width:37px;height:37px}
   .hgb-copy b{font-size:16px}
@@ -884,3 +860,30 @@ body.v2 .app-download.app-download-hero { display: none; }
 .home-event-banner .hgb-copy small{color:#4f7a66}
 .home-event-banner .hgb-copy b{color:#a23d32}
 .home-event-banner .hgb-cta{color:#2f6c55}
+
+/* BIRTHDAY_BUST_CROP: larger chest-up birthday portrait. */
+.pv-birthday-art.is-birthday .v2-hero-media img {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: auto;
+  left: 50%;
+  width: auto;
+  height: 130%;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center top;
+  padding: 0;
+}
+.pv-birthday-art.is-birthday .v2-hero-media img.pv-hero-slide-in {
+  animation-name: pvBirthdayBustIn;
+}
+.pv-birthday-art.is-birthday.pv-is-linked:hover .v2-hero-media img {
+  transform: translateX(-50%) scale(1.02);
+  transform-origin: 50% 22%;
+}
+@keyframes pvBirthdayBustIn {
+  from { opacity: 0; transform: translateX(calc(-50% + 16px)) scale(1.02); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}

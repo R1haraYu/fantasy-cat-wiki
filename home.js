@@ -11,6 +11,11 @@
     location.replace("characters.html");
     return;
   }
+  const guideCount = document.getElementById("guideCount");
+  if (guideCount && Array.isArray(window.GUIDES_INDEX)) {
+    guideCount.textContent = String(window.GUIDES_INDEX.length);
+  }
+
   const roster = window.CODEX || [];
   const assets = window.CHARACTER_ASSETS || {};
   const featuredIds = [10025, 10001, 10002, 10020, 10034, 10035];

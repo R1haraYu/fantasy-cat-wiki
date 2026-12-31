@@ -15,13 +15,15 @@ jobs:
     permissions:
       contents: write
     env:
-      VERSION: "1.12.1"
-      TAG: "v1.12.1"
-      MIN_APP_VERSION: "1.12.1"
+      VERSION: "1.12.2"
+      TAG: "v1.12.2"
+      MIN_APP_VERSION: "1.12.2"
       CHANGELOG: |
-        角色属性公式修正：移除 HP/ATK 的稀有度加成，按实机截图核对辛德瑞拉/凯茜/奈亚全部属性一致
-        角色详情移除移动端顶部角色概览摘要卡（名称/标签/四项数据/等级星级/查看完整资料）
-        站点与 App 版本统一 1.12.1；最低 App 1.12.1
+        角色详情立绘改为按游戏 P_UI_Avatar 原生舞台坐标固定显示，并逐角色锁定桌面/手机参数；不再运行时自动拟合
+        爱丽丝、欧米伽增加桌面端逐角色修正，十名多骨架角色的立绘与伴生背景/特效/书框层同步显示
+        首页生日轮播立绘放大至 130%，顶部对齐、仅保留半身构图
+        系统页移除家园、角色图鉴移除可见数量、活动页精简说明/统计行，攻略升级为独立列表与文章页并删除指定安利段
+        站点、Lite 与 App 版本统一 1.12.2；最低 App 1.12.2
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,4 +95,3 @@ jobs:
             build-release/wiki-site-${{ env.VERSION }}.zip
             build-release/site_manifest.json
             build-release/latest.json
-

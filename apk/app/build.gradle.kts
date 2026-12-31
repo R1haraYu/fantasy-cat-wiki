@@ -14,13 +14,13 @@ android {
         applicationId = "com.blackcat.wiki"
         minSdk = 26
         targetSdk = 34
-        versionCode = 19121
-        versionName = "1.12.1"
+        versionCode = 19122
+        versionName = "1.12.2"
 
         val updateUrl = (project.findProperty("updateManifestUrl") as String?)
             ?: "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/latest.json"
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$updateUrl\"")
-        buildConfigField("String", "APP_VERSION", "\"1.12.1\"")
+        buildConfigField("String", "APP_VERSION", "\"1.12.2\"")
     }
 
     buildFeatures {

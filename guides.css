@@ -1,0 +1,507 @@
+/* ==========================================================================
+   Guides page — two TapTap articles reproduced with the original reading
+   metrics (desktop 705px / mobile 358px content column, 15px/25px body).
+   Mounted only on guides.html; the rest of the wiki is unaffected.
+   ========================================================================== */
+
+body.guides-page #app.guide-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 26px 0 72px;
+}
+
+.guide-shell {
+  width: min(763px, 100%);
+  margin: 0 auto;
+}
+
+/* ---------- page heading ---------- */
+.guide-page-head {
+  padding: 4px 2px 18px;
+}
+.guide-kicker {
+  margin: 0 0 7px;
+  color: #a17a47;
+  font: 600 10px/1.4 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.guide-page-title {
+  margin: 0;
+  color: var(--v2-green, #123b2b);
+  font: 500 42px/1.05 var(--v2-serif, "Palatino Linotype", "Songti SC", serif);
+  letter-spacing: .08em;
+}
+/* ---------- guides index: cards scale to any number of guides ---------- */
+.guide-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.guide-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--v2-line, rgba(92, 72, 46, .18));
+  border-radius: 15px;
+  background: rgba(255, 252, 245, .92);
+  box-shadow: 0 6px 20px rgba(51, 40, 27, .05);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.guide-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 161, 94, .55);
+  box-shadow: 0 12px 28px rgba(51, 40, 27, .10);
+}
+.guide-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.guide-card-link:focus-visible {
+  outline: 2px solid rgba(18, 59, 43, .5);
+  outline-offset: -3px;
+}
+.guide-card-cover {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #efe5d5;
+  border-bottom: 1px solid rgba(92, 72, 46, .10);
+}
+.guide-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.guide-card:hover .guide-card-cover img { transform: scale(1.025); }
+.guide-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 17px;
+}
+body.v2 .guide-card-title {
+  margin: 0;
+  color: var(--v2-green, #123b2b);
+  font-family: var(--v2-serif, "Palatino Linotype", "Songti SC", serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+.guide-card-summary {
+  display: block;
+  flex: 1;
+  color: #776b5b;
+  font: 400 13px/1.75 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+}
+.guide-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.guide-tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid rgba(200, 161, 94, .35);
+  border-radius: 999px;
+  background: rgba(200, 161, 94, .08);
+  color: #8b6a3e;
+  font: 500 11px/1.2 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  letter-spacing: .02em;
+}
+.guide-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: #234a39;
+  font: 600 12px/1 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  letter-spacing: .04em;
+}
+.guide-card-more i {
+  font-style: normal;
+  transition: transform .18s ease;
+}
+.guide-card:hover .guide-card-more i { transform: translateX(3px); }
+.guide-index-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.guide-more {
+  appearance: none;
+  padding: 9px 20px;
+  border: 1px solid var(--v2-green, #123b2b);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--v2-green, #123b2b);
+  font: 600 12px/1.4 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.guide-more:hover {
+  background: var(--v2-green, #123b2b);
+  color: #fffdf7;
+}
+.guide-more:focus-visible {
+  outline: 2px solid rgba(18, 59, 43, .5);
+  outline-offset: 2px;
+}
+
+/* detail page: a simple back link above the article */
+.guide-crumb {
+  margin: 0 0 10px;
+  padding: 0 2px;
+  font: 600 12px/1.5 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+}
+.guide-crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6f5b42;
+  text-decoration: none;
+}
+.guide-crumb a:hover {
+  color: var(--v2-green, #123b2b);
+  text-decoration: underline;
+}
+
+/* ---------- white paper, as on TapTap ---------- */
+.guide-article {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26px 28px 32px;
+  border: 1px solid rgba(226, 213, 192, .95);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(51, 40, 27, .07);
+  color: #171b21;
+}
+/* article cover */
+.ga-cover {
+  padding: 20px 0;
+  margin: 0 0 16px;
+  line-height: 0;
+}
+.ga-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f1ece3;
+}
+
+/* title */
+body.v2 .ga-title {
+  margin: 0 0 18px;
+  color: #171b21;
+  font: 700 20px/28px -apple-system, system-ui, "Segoe UI", Helvetica, Arial, "PingFang SC", "Noto Sans", Roboto, "Microsoft Yahei", sans-serif;
+  letter-spacing: 0;
+}
+
+/* adjacent guides: pager sits above the source block so attribution stays last */
+.ga-pager {
+  display: flex;
+  gap: 10px;
+  margin: 26px 0 0;
+}
+.ga-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 50%;
+  max-width: 50%;
+  padding: 11px 14px;
+  border: 1px solid rgba(92, 72, 46, .16);
+  border-radius: 11px;
+  background: rgba(255, 252, 245, .55);
+  text-decoration: none;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+.ga-pager-link.next {
+  margin-left: auto;
+  text-align: right;
+}
+.ga-pager-link:hover {
+  border-color: rgba(200, 161, 94, .6);
+  background: #fffdf7;
+}
+.ga-pager-link:focus-visible {
+  outline: 2px solid rgba(18, 59, 43, .5);
+  outline-offset: 2px;
+}
+.ga-pager-label {
+  color: #a17a47;
+  font: 600 10px/1.4 var(--v2-sans, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  letter-spacing: .08em;
+}
+.ga-pager-title {
+  color: var(--v2-green, #123b2b);
+  font: 600 14px/1.45 var(--v2-serif, "Palatino Linotype", "Songti SC", serif);
+  overflow-wrap: anywhere;
+}
+
+/* original post + contributor credit, only at the end of an article */
+.ga-source {
+  margin: 28px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(23, 27, 33, .08);
+  color: #444d58;
+  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, "PingFang SC", "Noto Sans", Roboto, "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 14px;
+  line-height: 1.85;
+}
+.ga-source p {
+  margin: 0 0 4px;
+}
+.ga-source p:last-child { margin-bottom: 0; }
+.ga-source strong {
+  color: #171b21;
+  font-weight: 700;
+}
+.ga-source-link {
+  color: #1d669d;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.ga-source-link:hover { text-decoration: underline; }
+.ga-source-credit { color: #171b21; }
+.ga-pager + .ga-source { margin-top: 20px; }
+
+/* ==========================================================================
+   Article body — original TapTap metrics
+   ========================================================================== */
+.g-body {
+  margin: 0 0 16px;
+  color: #171b21;
+  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, "PingFang SC", "Noto Sans", Roboto, "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.g-body p {
+  margin: 12px 0;
+  color: #171b21;
+  font: inherit;
+  line-height: 25px;
+}
+body.v2 .g-body h2 {
+  margin: 28px 0 10px;
+  padding: 0;
+  border: 0;
+  color: #171b21;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+body.v2 .g-body h3 {
+  margin: 24px 0 8px;
+  padding: 0;
+  border: 0;
+  color: #171b21;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+.g-body h2 span,
+.g-body h3 span { font-weight: inherit; }
+.g-body strong { font-weight: 700; }
+.g-body a.g-link,
+.g-body .g-link-text {
+  color: #1d669d;
+  text-decoration: none;
+}
+.g-body a.g-link:hover { text-decoration: underline; }
+
+/* figures */
+.g-body .g-figure {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 24px 0;
+  padding: 0;
+  border-radius: 16px;
+}
+.g-body .g-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+.g-body .g-figure figcaption {
+  margin: 16px 0 0;
+  padding: 0 32px;
+  color: #444d58;
+  font: 400 15px/25px -apple-system, system-ui, "Segoe UI", Helvetica, Arial, "PingFang SC", "Noto Sans", Roboto, "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* tables */
+.g-body .g-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.g-body .g-table {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: auto;
+  color: #444d58;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 25px;
+}
+.g-body .g-table td {
+  min-width: 80px;
+  padding: 8px 12px;
+  border: 1px solid rgba(23, 27, 33, .06);
+  background: transparent;
+  color: #444d58;
+  font-weight: 400;
+  line-height: 25px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+}
+.g-body .g-table td strong { color: inherit; }
+
+/* lists: TapTap uses a 4px dot inside a flex row, not native list markers */
+.g-body .g-list {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.g-body .g-list li {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 8px;
+  padding: 0;
+  color: #171b21;
+  font: inherit;
+  line-height: 25px;
+}
+.g-body .g-list li::before {
+  content: "";
+  flex: 0 0 4px;
+  width: 4px;
+  height: 4px;
+  margin: 10.5px 10px 0 0;
+  border-radius: 50%;
+  background: #171b21;
+}
+
+/* inline emoji / large emoji gifs */
+.g-body .g-emoji-inline {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  vertical-align: text-bottom;
+  object-fit: contain;
+}
+.g-body .g-emoji {
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  max-width: 100%;
+  vertical-align: text-bottom;
+  object-fit: contain;
+}
+
+/* horizontal divider (desktop and mobile source images) */
+.g-body .g-hr { margin: 20px 0; }
+.g-body .g-hr img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+.g-body .g-hr .g-hr-mobile { display: none; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  body.guides-page #app.guide-page { padding: 16px 0 44px; }
+  .guide-shell { width: 100%; }
+  .guide-page-head {
+    padding: 2px 16px 14px;
+  }
+  .guide-kicker { margin-bottom: 5px; font-size: 9px; }
+  .guide-page-title { font-size: 32px; }
+  .guide-index {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 0 16px;
+  }
+  .guide-card-body { padding: 14px 16px 16px; }
+  body.v2 .guide-card-title { font-size: 18px; }
+  .guide-card-summary { font-size: 13px; }
+  .guide-index-foot { margin: 16px 16px 0; }
+  .guide-crumb { margin-bottom: 8px; padding: 0 16px; }
+  .guide-article {
+    padding: 12px 16px 28px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ga-cover { margin-bottom: 10px; }
+  body.v2 .ga-title { margin-bottom: 16px; }
+  .ga-pager { flex-direction: column; }
+  .ga-pager-link { width: 100%; max-width: 100%; }
+  .ga-pager-link.next { margin-left: 0; text-align: left; }
+  .ga-source { margin-top: 24px; padding-top: 16px; font-size: 13px; }
+  .g-body p { margin: 10px 0; }
+  .g-body .g-table-wrap { margin: 10px 0; }
+  .g-body .g-table td { padding: 6px 10px; }
+  .g-body .g-list { margin: 6px 0; }
+  .g-body .g-list li { margin-bottom: 6px; }
+  .g-body .g-hr .g-hr-pc { display: none; }
+  .g-body .g-hr .g-hr-mobile { display: block; }
+}
+/* The original six-column arena table becomes a 481px scroller on phones. */
+@media (max-width: 520px) {
+  .g-body .g-table.g-table--wide {
+    width: 481px;
+    min-width: 481px;
+    table-layout: fixed;
+  }
+}
+
+/* failure fallback */
+.guide-empty {
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--v2-line, rgba(92, 72, 46, .18));
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #776b5b;
+}

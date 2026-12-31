@@ -78,14 +78,6 @@ function tutorials(event) {
   </section>`;
 }
 
-function notes(event) {
-  const rows = event.notes || [];
-  if (!rows.length) return "";
-  return `<section class="ev-section"><div class="ev-section-head"><h3>说明</h3></div>
-    <ul class="ev-notes">${rows.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-  </section>`;
-}
-
 function renderEvent(event) {
   const titleId = `ev-title-${event.id}`;
   return `<article class="ev-event" id="${esc(event.id)}" aria-labelledby="${esc(titleId)}">
@@ -110,7 +102,6 @@ function renderEvent(event) {
     ${tutorials(event)}
     ${milestones(event)}
     ${rewards(event)}
-    ${notes(event)}
   </article>`;
 }
 
@@ -123,7 +114,6 @@ function render() {
       <div>
         <h1 class="page-title">活动</h1>
       </div>
-      <span class="ev-count">更新 ${esc(DATA.updated || "")} · 收录 ${order.length} 个</span>
     </div>
     ${order.map(renderEvent).join("")}`;
 

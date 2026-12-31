@@ -18,15 +18,21 @@ BlackCatRankCalculator
 ## 当前版本
 
 ```text
-站点版本         1.12.1
-App 版本         1.12.1
-App versionCode  19121
-最低 App 版本    1.12.1
+站点版本         1.12.2
+App 版本         1.12.2
+App versionCode  19122
+最低 App 版本    1.12.2
 发布方式         GitHub Actions（推送 v* tag 触发）
 Release          https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest
 ```
 
-站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.12.1**。
+站点、App、`latest.json`、`minAppVersion` 四者保持一致，均为 **1.12.2**。
+
+## 1.12.2 更新（2026-12-31）
+
+- 角色详情舞台改用游戏 `P_UI_Avatar_*` 原生坐标系，移除运行时自动拟合；30 个角色逐个锁定桌面/手机参数，立绘与伴生背景/特效/书框层同步。
+- 首页生日轮播放大到 130%，顶部对齐，只保留半身构图。
+- 系统页移除家园标签、角色图鉴移除可见数量、活动页移除独立说明与统计行；攻略升级为列表 + 独立文章页，移除指定安利段。
 
 ## 1.12.1 发布物（本地构建）
 

@@ -3,29 +3,21 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "1.12.1";
+  const WIKI_VERSION = "1.12.2";
   const IN_APP = location.hostname === "appassets.androidplatform.net";
   const APP_DOWNLOAD = "https://github.com/R1haraYu/fantasy-cat-wiki/releases/latest/download/app-release.apk";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
+  const isGuideDetail = /^guide-[a-z0-9-]+\.html$/i.test(here);
   document.querySelectorAll(".codex-nav a, .pv-nav a").forEach((a) => {
     const href = (a.getAttribute("href") || "").split("?")[0].toLowerCase();
-    if (href === here) {
+    if (href === here || (isGuideDetail && href === "guides.html")) {
       a.classList.add("on");
       a.setAttribute("aria-current", "page");
     }
   });
 
-  // Add the gacha simulator to the desktop shell without editing every page.
-  const siteNav = document.querySelector(".codex-nav, .pv-nav");
-  if (siteNav && !siteNav.querySelector('a[href="gacha/index.html"]')) {
-    const gachaLink = document.createElement("a");
-    gachaLink.href = "gacha/index.html";
-    gachaLink.textContent = "抽卡";
-    gachaLink.className = "nav-gacha";
-    siteNav.appendChild(gachaLink);
-  }
 
   function makeAppDownload(className, label) {
     const link = document.createElement("a");
@@ -117,8 +109,7 @@
       { href: "index.html", label: "首页", icon: "⌂" },
       { href: "characters.html", label: "角色", icon: "◈" },
       { href: "equipment.html", label: "装备", icon: "⚔" },
-      { href: "ranking.html", label: "排行", icon: "▥" },
-      { href: "gacha/index.html", label: "抽卡", icon: "✦" },
+      { href: "guides.html", label: "攻略", icon: "▤" },
     ];
     const more = [
       { href: "events.html", label: "活动" },
@@ -132,7 +123,7 @@
       { href: "systems.html", label: "系统" },
       { href: "search.html", label: "搜索" },
     ];
-    const current = (href) => here === href;
+    const current = (href) => here === href || (isGuideDetail && href === "guides.html");
     const moreActive = more.some((x) => current(x.href));
     const nav = document.createElement("nav");
     nav.className = "mobile-nav";

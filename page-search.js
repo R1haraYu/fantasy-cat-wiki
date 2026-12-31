@@ -8,7 +8,7 @@ let activeType = "";
 const initialParams = new URLSearchParams(location.search);
 activeType = initialParams.get("type") || "";
 
-const TYPE_ORDER = ["角色", "技能", "装备", "装备词条", "道具", "怪物", "关卡", "地图", "剧情", "资料库", "任务", "系统", "排行", "玩法", "工具"];
+const TYPE_ORDER = ["角色", "技能", "装备", "装备词条", "道具", "怪物", "关卡", "地图", "剧情", "资料库", "任务", "系统", "攻略", "玩法", "工具"];
 // Hot chips are validated against the live index so a dead term can never ship again.
 const HOT_TERMS = ["艾琳娜", "精神鼓舞", "升星", "回声之森", "战令", "主线", "宝箱"].filter((w) => {
   const word = w.toLowerCase();

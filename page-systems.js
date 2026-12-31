@@ -2,7 +2,7 @@ const SYSTEMS = window.SYSTEMS || {};
 const app = document.getElementById("app");
 const count = document.getElementById("count");
 
-const TABS = ["战令", "商店", "贸易补给", "养成", "竞技场", "家园", "雇员", "成就", "收藏"];
+const TABS = ["战令", "商店", "贸易补给", "养成", "竞技场", "雇员", "成就", "收藏"];
 
 function esc(text) {
   return String(text == null ? "" : text)
@@ -144,16 +144,6 @@ function renderArena() {
     + panel("竞技场兑换", table(["奖励", "消耗", "限购", "刷新周期"], exchange));
 }
 
-function renderHome() {
-  const slots = (SYSTEMS.home?.slots || []).filter((s) => s.isProduce);
-  const rows = slots.map((s) => {
-    const up = s.upgrades || {};
-    const lvText = [1, 2, 3, 4].map((lv) => (up[lv] && up[lv].length ? `${lv} 级：${up[lv].map((x) => `${x.name}×${x.amount}`).join("、")}` : "")).filter(Boolean).join("<br>");
-    return `<tr><td>${esc(s.furnitureTypeName || "")}</td><td class="num">${esc(fmt(s.produceValue))}</td><td class="num">${esc(fmt(s.maxLevel))}</td><td>${esc((s.produceStoreVals || []).join(" / "))}</td><td>${lvText}</td></tr>`;
-  }).join("");
-  return panel("家园生产位升级", table(["类型", "产出（/小时）", "等级上限", "仓储上限（等级 1~5）", "升级材料"], rows), "餐饮/休闲/工坊为普通位，无生产与升级数据，未列入表格；产出为每小时基础产出。");
-}
-
 function renderLabor() {
   const l = SYSTEMS.labor || {};
   const RARITY_LABEL = { 1: "稀有度 1", 2: "稀有度 2", 3: "稀有度 3", 4: "稀有度 4", 5: "稀有度 5" };
@@ -225,7 +215,7 @@ function renderCollection() {
 
 const RENDER = {
   "战令": renderBattlePass, "商店": renderShop, "贸易补给": renderTradeSupply, "养成": renderGrowth,
-  "竞技场": renderArena, "家园": renderHome, "雇员": renderLabor,
+  "竞技场": renderArena, "雇员": renderLabor,
   "成就": renderAchievements, "收藏": renderCollection,
 };
 
